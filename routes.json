@@ -1,0 +1,10 @@
+{
+  "/api/*": "/$1",
+  "/login": "/login",
+  "/logout": "/logout",
+  "/refresh-token": "/refresh-token",
+  "/me": "/me",
+  "/change-password": "/change-password",
+  "/forgot-password": "/forgot-password",
+  "/reset-password": "/reset-password"
+}

@@ -1,0 +1,5138 @@
+[
+  {
+    "id": "System-SALES-001",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 1: Login as ADMIN user",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-002",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 2: Create a new Lead",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-003",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 3: Assign Lead to a Sales Rep",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-004",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 4: Update Lead status to QUALIFIED",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-005",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 5: Convert Lead to Customer",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-006",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 6: Create Opportunity for Customer (stage Proposal)",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-007",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 7: Create Quote with line items",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-008",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 8: Approve Quote (set status=APPROVED)",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-009",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 9: Create Order from approved Quote",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-010",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 10: Create Invoice for the Order (status=DRAFT)",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-011",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 11: Update Invoice status to SENT",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-012",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 12: Record Payment (mode=UPI) against Invoice",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-013",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 13: Update Invoice status to PAID",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-014",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 14: Create Shipment for Order (carrier=DHL)",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-015",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 15: Update Shipment to DELIVERED",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-016",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 16: Update Opportunity stage to Won",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-017",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 17: Close all associated Tasks",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-018",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 18: Verify Customer full-profile shows all related data",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-019",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 19: Verify Dashboard reflects updated revenue and metrics",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SALES-020",
+    "type": "System",
+    "module": "SALES",
+    "submodule": "End-to-End Sales Cycle",
+    "feature": "Step 20: Generate Audit Logs report for the complete cycle",
+    "reqId": "REQ-SYS-SALES",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data for step",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step",
+      "Pass data to next step",
+      "Verify intermediate state"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state matches step expectation",
+    "expectedBiz": "Sales cycle progressing",
+    "cleanup": "Complete cleanup after all steps",
+    "autoCandidate": "Yes",
+    "tags": "system,sales,e2e"
+  },
+  {
+    "id": "System-SUPPORT-021",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 1: Login as Support Agent",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-022",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 2: Customer submits a Support Ticket (priority=HIGH, category=TECHNICAL)",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-023",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 3: Assign ticket to Support Agent",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-024",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 4: Add Comment to ticket: \"Investigating the issue\"",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-025",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 5: Upload Attachment to ticket (screenshot of error)",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-026",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 6: Update ticket status to IN_PROGRESS",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-027",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 7: Escalate ticket (status=ESCALATED, priority=CRITICAL)",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-028",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 8: Add Resolution Comment: \"Issue resolved by patch\"",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-029",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 9: Update ticket status to RESOLVED",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-030",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 10: Close the ticket (status=CLOSED)",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-031",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 11: Verify Ticket Timeline shows all events",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-SUPPORT-032",
+    "type": "System",
+    "module": "SUPPORT",
+    "submodule": "End-to-End Support Cycle",
+    "feature": "Step 12: Verify Dashboard openTickets decreased",
+    "reqId": "REQ-SYS-SUPPORT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test Ticket",
+      "channel": "EMAIL",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Execute step",
+      "Verify state"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Support cycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,support,e2e"
+  },
+  {
+    "id": "System-USER-033",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 1: Login as ADMIN",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-034",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 2: Create new User with role=SALES_REP, department=Sales",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-035",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 3: Verify user appears in GET /api/users",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-036",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 4: Assign Role (ADMIN) to the user",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-037",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 5: Assign Department (Engineering) to user",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-038",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 6: Login as the new user (verify access)",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-039",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 7: Create a Lead as new user",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-040",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 8: Update new user status to INACTIVE",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-041",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 9: Try login as inactive user (should fail - actually this mock allows login)",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-042",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 10: Delete the new user",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-USER-043",
+    "type": "System",
+    "module": "USER",
+    "submodule": "End-to-End User Lifecycle",
+    "feature": "Step 11: Verify user removed from GET /api/users",
+    "reqId": "REQ-SYS-USER",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "User lifecycle progressing",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,user,e2e"
+  },
+  {
+    "id": "System-CONCURRENT-044",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Multi-User",
+    "feature": "Concurrent lead creation by 5 users",
+    "reqId": "REQ-SYS-CONC",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "5 accessTokens",
+    "endpoint": "POST /api/leads (5 concurrent)",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "firstName": "Concurrent",
+      "lastName": "Test",
+      "email": "conc@test.com"
+    },
+    "steps": [
+      "Send 5 POST /api/leads concurrently",
+      "Verify all 5 return 201"
+    ],
+    "expectedResponse": "All 5 return Status 201 with unique IDs",
+    "expectedDB": "5 leads created",
+    "expectedBiz": "Concurrent creation works",
+    "cleanup": "Delete 5 leads",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent"
+  },
+  {
+    "id": "System-CONCURRENT-045",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Multi-User",
+    "feature": "Concurrent lead conversion",
+    "reqId": "REQ-SYS-CONC-2",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "5 leads and 5 auth sessions",
+    "testData": "leadIds, accessTokens",
+    "endpoint": "POST /api/leads/{id}/convert (5x)",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Convert 5 leads concurrently"
+    ],
+    "expectedResponse": "All 5 return Status 200",
+    "expectedDB": "5 customers created, 5 leads WON",
+    "expectedBiz": "Concurrent conversion works",
+    "cleanup": "Cleanup customers",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent"
+  },
+  {
+    "id": "System-CONCURRENT-046",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Multi-User",
+    "feature": "Concurrent read on dashboard",
+    "reqId": "REQ-SYS-CONC-3",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "System",
+    "preconditions": "20 authenticated sessions",
+    "testData": "20 accessTokens",
+    "endpoint": "GET /api/dashboard (20x)",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Send 20 concurrent GET /api/dashboard"
+    ],
+    "expectedResponse": "All 20 return Status 200",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Concurrent reads work",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent"
+  },
+  {
+    "id": "System-CONSISTENCY-047",
+    "type": "System",
+    "module": "CONSISTENCY",
+    "submodule": "Data Integrity",
+    "feature": "Verify customer count in dashboard equals customers collection size",
+    "reqId": "REQ-SYS-CONS",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + GET /api/customers",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard totalCustomers",
+      "Get customers list totalElements",
+      "Compare counts"
+    ],
+    "expectedResponse": "dashboard.totalCustomers === customers.pagination.totalElements",
+    "expectedDB": "Counts match",
+    "expectedBiz": "Data consistent",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,consistency"
+  },
+  {
+    "id": "System-CONSISTENCY-048",
+    "type": "System",
+    "module": "CONSISTENCY",
+    "submodule": "Data Integrity",
+    "feature": "Verify lead conversion creates matching customer",
+    "reqId": "REQ-SYS-CONS-2",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; lead exists",
+    "testData": "leadId, accessToken",
+    "endpoint": "POST /api/leads/{id}/convert",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadId}"
+      }
+    ],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Convert lead",
+      "Get new customer ID from response",
+      "GET /api/customers/{newId}",
+      "Verify customer fields match lead fields"
+    ],
+    "expectedResponse": "Customer name = `${lead.firstName} ${lead.lastName}`",
+    "expectedDB": "Customer matches lead data",
+    "expectedBiz": "Lead-to-customer data integrity",
+    "cleanup": "Cleanup customer",
+    "autoCandidate": "Yes",
+    "tags": "system,consistency"
+  },
+  {
+    "id": "System-FULFILLMENT-049",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 1: Login as Sales Rep",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-050",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 2: Create a Product (category=Electronics)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-051",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 3: Create a Customer",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-052",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 4: Create a Contact for Customer",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-053",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 5: Create an Opportunity for Customer (stage=Proposal)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-054",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 6: Create a Quote for Customer with the Product",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-055",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 7: Approve Quote (status=APPROVED)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-056",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 8: Create Order from Quote",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-057",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 9: Add Shipment to Order (carrier=FedEx)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-058",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 10: Update Order status to PROCESSING",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-059",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 11: Create Invoice for Order (status=DRAFT)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-060",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 12: Update Invoice status to SENT",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-061",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 13: Record Payment against Invoice (mode=CARD)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-062",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 14: Update Invoice status to PAID",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-063",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 15: Update Order status to SHIPPED",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-064",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 16: Update Shipment status to SHIPPED",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-065",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 17: Update Shipment status to DELIVERED",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-066",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 18: Update Order status to DELIVERED",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-067",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 19: Verify Dashboard reflects revenue increase",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-FULFILLMENT-068",
+    "type": "System",
+    "module": "FULFILLMENT",
+    "submodule": "Order Fulfillment E2E",
+    "feature": "Step 20: Generate and verify Invoice PDF (if available)",
+    "reqId": "REQ-SYS-FUL",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean starting state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute order fulfillment step",
+      "Chain data to next step"
+    ],
+    "expectedResponse": "Step completes successfully",
+    "expectedDB": "DB state progresses correctly",
+    "expectedBiz": "Order fulfillment in progress",
+    "cleanup": "Complete cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,fulfillment,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-069",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 1: Login as Marketing Manager",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-070",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 2: Create Campaign (type=EMAIL, status=ACTIVE)",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-071",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 3: Create Lead with campaign source",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-072",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 4: Create 10 Leads via bulk/campaign",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-073",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 5: Assign Lead to Sales Rep",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-074",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 6: Update Lead status to CONTACTED",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-075",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 7: Update Lead status to QUALIFIED",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-076",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 8: Convert Lead to Customer",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-077",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 9: Create Opportunity for converted Customer",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-078",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 10: Create Task to follow up on Opportunity",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-079",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 11: Close Task",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-080",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 12: Update Campaign status to COMPLETED",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-CAMPAIGN-081",
+    "type": "System",
+    "module": "CAMPAIGN",
+    "submodule": "Campaign-to-Sales E2E",
+    "feature": "Step 13: Verify Campaign statistics updated",
+    "reqId": "REQ-SYS-CAMP",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; clean state",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Execute campaign step"
+    ],
+    "expectedResponse": "Step completes",
+    "expectedDB": "DB state updated",
+    "expectedBiz": "Campaign-to-sales in progress",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,campaign,e2e"
+  },
+  {
+    "id": "System-ROLES-082",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 1: Admin creates department and roles",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-ROLES-083",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 2: Manager creates team and assigns users",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-ROLES-084",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 3: Sales Rep creates leads and opportunities",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-ROLES-085",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 4: Support Agent creates tickets for customers",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-ROLES-086",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 5: Viewer reads dashboard and reports",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-ROLES-087",
+    "type": "System",
+    "module": "ROLES",
+    "submodule": "Multi-Role Interaction",
+    "feature": "Role scenario 6: All roles access their permitted resources simultaneously",
+    "reqId": "REQ-SYS-ROLES",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions with different roles",
+    "testData": "role-specific tokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Execute role-based scenario",
+      "Verify proper access control per role"
+    ],
+    "expectedResponse": "Each role can only access permitted resources",
+    "expectedDB": "No unauthorized access",
+    "expectedBiz": "Role-based access works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "system,roles,multi-role"
+  },
+  {
+    "id": "System-CONCURRENT-088",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent bulk create of 100 leads by 10 users — 100 requests, 10 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-089",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent read on full-profile endpoint — 500 requests, 5 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-090",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent search across all resources — 200 requests, 10 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-091",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent status updates on same resource — 50 requests, 1 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-092",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent lead conversion — 30 requests, 5 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-093",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent ticket escalation — 20 requests, 5 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-094",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent payment recording against same invoice — 10 requests, 5 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-095",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent order creation and payment — 40 requests, 8 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-096",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent dashboard access — 200 requests, 20 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-CONCURRENT-097",
+    "type": "System",
+    "module": "CONCURRENT",
+    "submodule": "Concurrent Operations",
+    "feature": "Concurrent login attempts from different IPs — 100 requests, 10 concurrent users",
+    "reqId": "REQ-SYS-CONC-OP",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Multiple authenticated sessions",
+    "testData": "${concurrentUsers} accessTokens",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Setup ${concurrentUsers} concurrent sessions",
+      "Send ${totalReqs} total requests",
+      "Measure success rate",
+      "Verify DB consistency"
+    ],
+    "expectedResponse": "Success rate > 95%, no deadlocks",
+    "expectedDB": "DB consistent after concurrent ops",
+    "expectedBiz": "Concurrent operations verified",
+    "cleanup": "Cleanup resources",
+    "autoCandidate": "Yes",
+    "tags": "system,concurrent,operations"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-098",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 1: Verify sum of invoice totals matches dashboard totalRevenue",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-099",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 2: Verify lead count in lead list matches dashboard totalLeads",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-100",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 3: Verify order count in order list matches dashboard totalOrders (if present)",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-101",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 4: Verify open ticket count in filtered list matches dashboard openTickets",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-102",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 5: Verify pending task count matches dashboard pendingTasks",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-103",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 6: Verify customer count across all list pages sums to totalElements",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-104",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 7: Verify no orphaned payments reference deleted invoices",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-DATA-INTEGRITY-105",
+    "type": "System",
+    "module": "DATA-INTEGRITY",
+    "submodule": "System Data Integrity",
+    "feature": "Scenario 8: Verify no orphaned shipments reference deleted orders",
+    "reqId": "REQ-SYS-DATA-INT",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated; full dataset loaded",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Query source data",
+      "Query target data",
+      "Compare results"
+    ],
+    "expectedResponse": "Counts match across modules",
+    "expectedDB": "All data consistent",
+    "expectedBiz": "System-wide data integrity",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,data-integrity"
+  },
+  {
+    "id": "System-AUDIT-106",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify CREATE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "CREATE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform CREATE on a resource",
+      "Query audit log for CREATE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-107",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify UPDATE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "UPDATE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform UPDATE on a resource",
+      "Query audit log for UPDATE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-108",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify DELETE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "DELETE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Perform DELETE on a resource",
+      "Query audit log for DELETE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-109",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify LOGIN action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "LOGIN"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Perform LOGIN on a resource",
+      "Query audit log for LOGIN entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-110",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify LOGOUT action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "LOGOUT"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Perform LOGOUT on a resource",
+      "Query audit log for LOGOUT entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-111",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify ASSIGN action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "ASSIGN"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform ASSIGN on a resource",
+      "Query audit log for ASSIGN entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-112",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify CONVERT action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "CONVERT"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform CONVERT on a resource",
+      "Query audit log for CONVERT entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-113",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify MERGE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "MERGE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform MERGE on a resource",
+      "Query audit log for MERGE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-114",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify CLOSE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "CLOSE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform CLOSE on a resource",
+      "Query audit log for CLOSE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-115",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify ESCALATE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "ESCALATE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform ESCALATE on a resource",
+      "Query audit log for ESCALATE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-116",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify BULK_DELETE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "BULK_DELETE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform BULK_DELETE on a resource",
+      "Query audit log for BULK_DELETE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-117",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify BULK_UPDATE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "BULK_UPDATE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Perform BULK_UPDATE on a resource",
+      "Query audit log for BULK_UPDATE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-118",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify PASSWORD_CHANGE action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "PASSWORD_CHANGE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Perform PASSWORD_CHANGE on a resource",
+      "Query audit log for PASSWORD_CHANGE entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-119",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify EXPORT action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "EXPORT"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Perform EXPORT on a resource",
+      "Query audit log for EXPORT entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-AUDIT-120",
+    "type": "System",
+    "module": "AUDIT",
+    "submodule": "Audit Trail Coverage",
+    "feature": "Verify IMPORT action appears in audit logs",
+    "reqId": "REQ-SYS-AUDIT",
+    "priority": "P2",
+    "severity": "High",
+    "testType": "System",
+    "preconditions": "Authenticated; action performed",
+    "testData": "accessToken, action data",
+    "endpoint": "GET /api/audit-logs?action=${action}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "IMPORT"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Perform IMPORT on a resource",
+      "Query audit log for IMPORT entry"
+    ],
+    "expectedResponse": "Audit log contains entry with action=${action}",
+    "expectedDB": "Audit entry created in DB",
+    "expectedBiz": "Audit trail complete",
+    "cleanup": "Cleanup test data",
+    "autoCandidate": "Yes",
+    "tags": "system,audit"
+  },
+  {
+    "id": "System-RESILIENCE-121",
+    "type": "System",
+    "module": "RESILIENCE",
+    "submodule": "System Resilience/DR",
+    "feature": "System restart while creating resources",
+    "reqId": "REQ-SYS-DR",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Server running; backup available",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup system state",
+      "Induce failure scenario",
+      "Verify recovery",
+      "Verify data consistency"
+    ],
+    "expectedResponse": "System recovers gracefully, no data loss",
+    "expectedDB": "DB in consistent state after recovery",
+    "expectedBiz": "Resilience verified",
+    "cleanup": "Restore from backup if needed",
+    "autoCandidate": "Yes",
+    "tags": "system,resilience,dr"
+  },
+  {
+    "id": "System-RESILIENCE-122",
+    "type": "System",
+    "module": "RESILIENCE",
+    "submodule": "System Resilience/DR",
+    "feature": "Network interruption during bulk operation",
+    "reqId": "REQ-SYS-DR",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Server running; backup available",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Setup system state",
+      "Induce failure scenario",
+      "Verify recovery",
+      "Verify data consistency"
+    ],
+    "expectedResponse": "System recovers gracefully, no data loss",
+    "expectedDB": "DB in consistent state after recovery",
+    "expectedBiz": "Resilience verified",
+    "cleanup": "Restore from backup if needed",
+    "autoCandidate": "Yes",
+    "tags": "system,resilience,dr"
+  },
+  {
+    "id": "System-RESILIENCE-123",
+    "type": "System",
+    "module": "RESILIENCE",
+    "submodule": "System Resilience/DR",
+    "feature": "Database write failure simulation",
+    "reqId": "REQ-SYS-DR",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Server running; backup available",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup system state",
+      "Induce failure scenario",
+      "Verify recovery",
+      "Verify data consistency"
+    ],
+    "expectedResponse": "System recovers gracefully, no data loss",
+    "expectedDB": "DB in consistent state after recovery",
+    "expectedBiz": "Resilience verified",
+    "cleanup": "Restore from backup if needed",
+    "autoCandidate": "Yes",
+    "tags": "system,resilience,dr"
+  },
+  {
+    "id": "System-RESILIENCE-124",
+    "type": "System",
+    "module": "RESILIENCE",
+    "submodule": "System Resilience/DR",
+    "feature": "Server power loss recovery",
+    "reqId": "REQ-SYS-DR",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Server running; backup available",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup system state",
+      "Induce failure scenario",
+      "Verify recovery",
+      "Verify data consistency"
+    ],
+    "expectedResponse": "System recovers gracefully, no data loss",
+    "expectedDB": "DB in consistent state after recovery",
+    "expectedBiz": "Resilience verified",
+    "cleanup": "Restore from backup if needed",
+    "autoCandidate": "Yes",
+    "tags": "system,resilience,dr"
+  },
+  {
+    "id": "System-RESILIENCE-125",
+    "type": "System",
+    "module": "RESILIENCE",
+    "submodule": "System Resilience/DR",
+    "feature": "Graceful degradation under resource exhaustion",
+    "reqId": "REQ-SYS-DR",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Server running; backup available",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Setup system state",
+      "Induce failure scenario",
+      "Verify recovery",
+      "Verify data consistency"
+    ],
+    "expectedResponse": "System recovers gracefully, no data loss",
+    "expectedDB": "DB in consistent state after recovery",
+    "expectedBiz": "Resilience verified",
+    "cleanup": "Restore from backup if needed",
+    "autoCandidate": "Yes",
+    "tags": "system,resilience,dr"
+  },
+  {
+    "id": "System-CONFIG-126",
+    "type": "System",
+    "module": "CONFIG",
+    "submodule": "System Configuration",
+    "feature": "Change pagination default size via config and verify",
+    "reqId": "REQ-SYS-CONFIG",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "System",
+    "preconditions": "Admin access; config access",
+    "testData": "config parameters",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "key": "test.config",
+      "value": "test-value"
+    },
+    "steps": [
+      "Change configuration",
+      "Verify system behavior changes accordingly",
+      "Restore original config"
+    ],
+    "expectedResponse": "Configuration change reflected in system behavior",
+    "expectedDB": "Config applied",
+    "expectedBiz": "Configuration verified",
+    "cleanup": "Restore original config",
+    "autoCandidate": "Yes",
+    "tags": "system,configuration"
+  },
+  {
+    "id": "System-CONFIG-127",
+    "type": "System",
+    "module": "CONFIG",
+    "submodule": "System Configuration",
+    "feature": "Toggle feature flag and verify behavior change",
+    "reqId": "REQ-SYS-CONFIG",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "System",
+    "preconditions": "Admin access; config access",
+    "testData": "config parameters",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "key": "test.config",
+      "value": "test-value"
+    },
+    "steps": [
+      "Change configuration",
+      "Verify system behavior changes accordingly",
+      "Restore original config"
+    ],
+    "expectedResponse": "Configuration change reflected in system behavior",
+    "expectedDB": "Config applied",
+    "expectedBiz": "Configuration verified",
+    "cleanup": "Restore original config",
+    "autoCandidate": "Yes",
+    "tags": "system,configuration"
+  },
+  {
+    "id": "System-CONFIG-128",
+    "type": "System",
+    "module": "CONFIG",
+    "submodule": "System Configuration",
+    "feature": "Modify JWT expiry and verify token validity period",
+    "reqId": "REQ-SYS-CONFIG",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "System",
+    "preconditions": "Admin access; config access",
+    "testData": "config parameters",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "key": "test.config",
+      "value": "test-value"
+    },
+    "steps": [
+      "Change configuration",
+      "Verify system behavior changes accordingly",
+      "Restore original config"
+    ],
+    "expectedResponse": "Configuration change reflected in system behavior",
+    "expectedDB": "Config applied",
+    "expectedBiz": "Configuration verified",
+    "cleanup": "Restore original config",
+    "autoCandidate": "Yes",
+    "tags": "system,configuration"
+  },
+  {
+    "id": "System-CONFIG-129",
+    "type": "System",
+    "module": "CONFIG",
+    "submodule": "System Configuration",
+    "feature": "Enable/disable audit logging and verify log presence",
+    "reqId": "REQ-SYS-CONFIG",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "System",
+    "preconditions": "Admin access; config access",
+    "testData": "config parameters",
+    "endpoint": "varies",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "key": "test.config",
+      "value": "test-value"
+    },
+    "steps": [
+      "Change configuration",
+      "Verify system behavior changes accordingly",
+      "Restore original config"
+    ],
+    "expectedResponse": "Configuration change reflected in system behavior",
+    "expectedDB": "Config applied",
+    "expectedBiz": "Configuration verified",
+    "cleanup": "Restore original config",
+    "autoCandidate": "Yes",
+    "tags": "system,configuration"
+  },
+  {
+    "id": "System-MODULE-130",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "users module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/users?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-131",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "customers module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/customers?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/customers?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-132",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "contacts module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/contacts?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/contacts?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-133",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "addresses module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/addresses?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/addresses?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-134",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "leads module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/leads?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/leads?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-135",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "opportunities module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/opportunities?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/opportunities?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-136",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "products module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/products?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/products?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-137",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "quotes module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/quotes?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/quotes?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-138",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "orders module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/orders?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/orders?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-139",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "shipments module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/shipments?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/shipments?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-140",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "invoices module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/invoices?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/invoices?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-141",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "payments module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/payments?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/payments?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-142",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "tasks module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/tasks?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/tasks?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-143",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "meetings module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/meetings?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/meetings?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-144",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "calendarEvents module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/calendarEvents?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/calendarEvents?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-145",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "tickets module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/tickets?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/tickets?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-146",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "activities module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/activities?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/activities?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-147",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "notes module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/notes?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/notes?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-148",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "campaigns module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/campaigns?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/campaigns?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-149",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "emailTemplates module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/emailTemplates?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/emailTemplates?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-150",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "notifications module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/notifications?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/notifications?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-151",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "comments module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/comments?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/comments?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-152",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "roles module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/roles?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/roles?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-153",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "permissions module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/permissions?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/permissions?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-154",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "departments module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/departments?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/departments?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-155",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "teams module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/teams?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/teams?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  },
+  {
+    "id": "System-MODULE-156",
+    "type": "System",
+    "module": "MODULE",
+    "submodule": "Module Availability",
+    "feature": "attachments module is accessible and returns valid response",
+    "reqId": "REQ-SYS-MODULE",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "System",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/attachments?page=1&size=1",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "1"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/attachments?page=1&size=1"
+    ],
+    "expectedResponse": "Status 200, pagination metadata present",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Module accessible",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "system,module,availability"
+  }
+]

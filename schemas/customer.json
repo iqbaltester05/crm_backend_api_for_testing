@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": ["name", "email", "phone", "company", "industry"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 2, "maxLength": 200 },
+    "email": { "type": "string", "format": "email" },
+    "phone": { "type": "string", "pattern": "^\\+?[1-9]\\d{1,14}$" },
+    "company": { "type": "string" },
+    "industry": { "type": "string", "enum": ["Technology", "Healthcare", "Finance", "Education", "Manufacturing", "Retail", "Real Estate", "Energy", "Media", "Transportation"] },
+    "website": { "type": "string", "format": "uri" },
+    "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "LEAD", "VIP", "BLOCKED"] },
+    "source": { "type": "string", "enum": ["WEBSITE", "REFERRAL", "CAMPAIGN", "SOCIAL_MEDIA", "DIRECT", "PARTNER", "OTHER"] },
+    "annualRevenue": { "type": "number" },
+    "employeeCount": { "type": "integer" },
+    "description": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "socialMedia": {
+      "type": "object",
+      "properties": {
+        "linkedin": { "type": "string" },
+        "twitter": { "type": "string" },
+        "facebook": { "type": "string" }
+      }
+    },
+    "createdBy": { "type": "string" },
+    "modifiedBy": { "type": "string" },
+    "createdDate": { "type": "string", "format": "date-time" },
+    "modifiedDate": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer" }
+  }
+}

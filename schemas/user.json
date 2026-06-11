@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": ["username", "email", "password", "firstName", "lastName"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "username": { "type": "string", "minLength": 3, "maxLength": 50 },
+    "email": { "type": "string", "format": "email" },
+    "password": { "type": "string", "minLength": 6 },
+    "firstName": { "type": "string" },
+    "lastName": { "type": "string" },
+    "phone": { "type": "string" },
+    "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "SALES_REP", "SUPPORT", "VIEWER"] },
+    "department": { "type": "string", "enum": ["Sales", "Marketing", "Support", "Engineering", "HR", "Finance", "Operations"] },
+    "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "SUSPENDED", "LOCKED"] },
+    "avatar": { "type": "string", "format": "uri" },
+    "timezone": { "type": "string" },
+    "language": { "type": "string" },
+    "emailVerified": { "type": "boolean" },
+    "lastLogin": { "type": "string", "format": "date-time" },
+    "createdBy": { "type": "string" },
+    "modifiedBy": { "type": "string" },
+    "createdDate": { "type": "string", "format": "date-time" },
+    "modifiedDate": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer" }
+  }
+}

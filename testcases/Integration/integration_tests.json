@@ -1,0 +1,4608 @@
+[
+  {
+    "id": "Integration-CUSTOMERS_CONTACTS-001",
+    "type": "Integration",
+    "module": "CUSTOMERS_CONTACTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create contacts linked via customerId",
+    "reqId": "REQ-INT-CROSS-001",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/contacts",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/contacts with customerId=customers.id",
+      "Verify contacts created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, contacts.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/contacts/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ADDRESSES-002",
+    "type": "Integration",
+    "module": "CUSTOMERS_ADDRESSES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create addresses linked via customerId",
+    "reqId": "REQ-INT-CROSS-002",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/addresses",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/addresses with customerId=customers.id",
+      "Verify addresses created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, addresses.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/addresses/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_NOTES-003",
+    "type": "Integration",
+    "module": "CUSTOMERS_NOTES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create notes linked via customerId",
+    "reqId": "REQ-INT-CROSS-003",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/notes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/notes with customerId=customers.id",
+      "Verify notes created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, notes.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/notes/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ACTIVITIES-004",
+    "type": "Integration",
+    "module": "CUSTOMERS_ACTIVITIES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create activities linked via customerId",
+    "reqId": "REQ-INT-CROSS-004",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/activities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/activities with customerId=customers.id",
+      "Verify activities created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, activities.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/activities/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ORDERS-005",
+    "type": "Integration",
+    "module": "CUSTOMERS_ORDERS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create orders linked via customerId",
+    "reqId": "REQ-INT-CROSS-005",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/orders",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/orders with customerId=customers.id",
+      "Verify orders created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, orders.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/orders/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_INVOICES-006",
+    "type": "Integration",
+    "module": "CUSTOMERS_INVOICES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create invoices linked via customerId",
+    "reqId": "REQ-INT-CROSS-006",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/invoices",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/invoices with customerId=customers.id",
+      "Verify invoices created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, invoices.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/invoices/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_PAYMENTS-007",
+    "type": "Integration",
+    "module": "CUSTOMERS_PAYMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create payments linked via customerId",
+    "reqId": "REQ-INT-CROSS-007",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/payments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/payments with customerId=customers.id",
+      "Verify payments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, payments.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/payments/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_TICKETS-008",
+    "type": "Integration",
+    "module": "CUSTOMERS_TICKETS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create tickets linked via customerId",
+    "reqId": "REQ-INT-CROSS-008",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/tickets",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/tickets with customerId=customers.id",
+      "Verify tickets created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, tickets.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/tickets/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_OPPORTUNITIES-009",
+    "type": "Integration",
+    "module": "CUSTOMERS_OPPORTUNITIES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create opportunities linked via customerId",
+    "reqId": "REQ-INT-CROSS-009",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/opportunities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/opportunities with customerId=customers.id",
+      "Verify opportunities created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, opportunities.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/opportunities/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_QUOTES-010",
+    "type": "Integration",
+    "module": "CUSTOMERS_QUOTES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create quotes linked via customerId",
+    "reqId": "REQ-INT-CROSS-010",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/quotes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/quotes with customerId=customers.id",
+      "Verify quotes created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, quotes.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/quotes/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_CAMPAIGNS-011",
+    "type": "Integration",
+    "module": "CUSTOMERS_CAMPAIGNS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create campaigns linked via customerId",
+    "reqId": "REQ-INT-CROSS-011",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/campaigns",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/campaigns with customerId=customers.id",
+      "Verify campaigns created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, campaigns.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/campaigns/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_LEADS-012",
+    "type": "Integration",
+    "module": "CUSTOMERS_LEADS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create leads linked via customerId",
+    "reqId": "REQ-INT-CROSS-012",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/leads with customerId=customers.id",
+      "Verify leads created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, leads.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/leads/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-ORDERS_SHIPMENTS-013",
+    "type": "Integration",
+    "module": "ORDERS_SHIPMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create orders then create shipments linked via orderId",
+    "reqId": "REQ-INT-CROSS-013",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/orders then POST /api/shipments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/orders with valid data",
+      "Capture orders.id",
+      "POST /api/shipments with orderId=orders.id",
+      "Verify shipments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, shipments.orderId === orders.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/shipments/{id}, DELETE /api/orders/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-ORDERS_INVOICES-014",
+    "type": "Integration",
+    "module": "ORDERS_INVOICES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create orders then create invoices linked via orderId",
+    "reqId": "REQ-INT-CROSS-014",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/orders then POST /api/invoices",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/orders with valid data",
+      "Capture orders.id",
+      "POST /api/invoices with orderId=orders.id",
+      "Verify invoices created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, invoices.orderId === orders.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/invoices/{id}, DELETE /api/orders/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-ORDERS_PAYMENTS-015",
+    "type": "Integration",
+    "module": "ORDERS_PAYMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create orders then create payments linked via orderId",
+    "reqId": "REQ-INT-CROSS-015",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/orders then POST /api/payments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/orders with valid data",
+      "Capture orders.id",
+      "POST /api/payments with orderId=orders.id",
+      "Verify payments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, payments.orderId === orders.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/payments/{id}, DELETE /api/orders/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-INVOICES_PAYMENTS-016",
+    "type": "Integration",
+    "module": "INVOICES_PAYMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create invoices then create payments linked via invoiceId",
+    "reqId": "REQ-INT-CROSS-016",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/invoices then POST /api/payments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/invoices with valid data",
+      "Capture invoices.id",
+      "POST /api/payments with invoiceId=invoices.id",
+      "Verify payments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, payments.invoiceId === invoices.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/payments/{id}, DELETE /api/invoices/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-TASKS_COMMENTS-017",
+    "type": "Integration",
+    "module": "TASKS_COMMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create tasks then create comments linked via parentId",
+    "reqId": "REQ-INT-CROSS-017",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/tasks then POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/tasks with valid data",
+      "Capture tasks.id",
+      "POST /api/comments with parentId=tasks.id",
+      "Verify comments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, comments.parentId === tasks.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/comments/{id}, DELETE /api/tasks/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-TICKETS_COMMENTS-018",
+    "type": "Integration",
+    "module": "TICKETS_COMMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create tickets then create comments linked via parentId",
+    "reqId": "REQ-INT-CROSS-018",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/tickets then POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/tickets with valid data",
+      "Capture tickets.id",
+      "POST /api/comments with parentId=tickets.id",
+      "Verify comments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, comments.parentId === tickets.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/comments/{id}, DELETE /api/tickets/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-LEADS_COMMENTS-019",
+    "type": "Integration",
+    "module": "LEADS_COMMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create leads then create comments linked via parentId",
+    "reqId": "REQ-INT-CROSS-019",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/leads then POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/leads with valid data",
+      "Capture leads.id",
+      "POST /api/comments with parentId=leads.id",
+      "Verify comments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, comments.parentId === leads.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/comments/{id}, DELETE /api/leads/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_COMMENTS-020",
+    "type": "Integration",
+    "module": "CUSTOMERS_COMMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create comments linked via parentId",
+    "reqId": "REQ-INT-CROSS-020",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/comments with parentId=customers.id",
+      "Verify comments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, comments.parentId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/comments/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-ORDERS_COMMENTS-021",
+    "type": "Integration",
+    "module": "ORDERS_COMMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create orders then create comments linked via parentId",
+    "reqId": "REQ-INT-CROSS-021",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/orders then POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/orders with valid data",
+      "Capture orders.id",
+      "POST /api/comments with parentId=orders.id",
+      "Verify comments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, comments.parentId === orders.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/comments/{id}, DELETE /api/orders/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CONTACTS_ACTIVITIES-022",
+    "type": "Integration",
+    "module": "CONTACTS_ACTIVITIES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create contacts then create activities linked via contactId",
+    "reqId": "REQ-INT-CROSS-022",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/contacts then POST /api/activities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/contacts with valid data",
+      "Capture contacts.id",
+      "POST /api/activities with contactId=contacts.id",
+      "Verify activities created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, activities.contactId === contacts.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/activities/{id}, DELETE /api/contacts/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_TASKS-023",
+    "type": "Integration",
+    "module": "USERS_TASKS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create tasks linked via assignee",
+    "reqId": "REQ-INT-CROSS-023",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/tasks",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/tasks with assignee=users.id",
+      "Verify tasks created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, tasks.assignee === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/tasks/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_TICKETS-024",
+    "type": "Integration",
+    "module": "USERS_TICKETS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create tickets linked via assignee",
+    "reqId": "REQ-INT-CROSS-024",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/tickets",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/tickets with assignee=users.id",
+      "Verify tickets created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, tickets.assignee === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/tickets/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_LEADS-025",
+    "type": "Integration",
+    "module": "USERS_LEADS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create leads linked via ownerId",
+    "reqId": "REQ-INT-CROSS-025",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/leads with ownerId=users.id",
+      "Verify leads created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, leads.ownerId === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/leads/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-LEADS_OPPORTUNITIES-026",
+    "type": "Integration",
+    "module": "LEADS_OPPORTUNITIES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create leads then create opportunities linked via leadId",
+    "reqId": "REQ-INT-CROSS-026",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/leads then POST /api/opportunities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/leads with valid data",
+      "Capture leads.id",
+      "POST /api/opportunities with leadId=leads.id",
+      "Verify opportunities created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, opportunities.leadId === leads.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/opportunities/{id}, DELETE /api/leads/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CAMPAIGNS_LEADS-027",
+    "type": "Integration",
+    "module": "CAMPAIGNS_LEADS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create campaigns then create leads linked via campaignId",
+    "reqId": "REQ-INT-CROSS-027",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/campaigns then POST /api/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/campaigns with valid data",
+      "Capture campaigns.id",
+      "POST /api/leads with campaignId=campaigns.id",
+      "Verify leads created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, leads.campaignId === campaigns.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/leads/{id}, DELETE /api/campaigns/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-PRODUCTS_QUOTES-028",
+    "type": "Integration",
+    "module": "PRODUCTS_QUOTES",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create products then create quotes linked via productId",
+    "reqId": "REQ-INT-CROSS-028",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/products then POST /api/quotes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/products with valid data",
+      "Capture products.id",
+      "POST /api/quotes with productId=products.id",
+      "Verify quotes created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, quotes.productId === products.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/quotes/{id}, DELETE /api/products/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-PRODUCTS_ORDERS-029",
+    "type": "Integration",
+    "module": "PRODUCTS_ORDERS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create products then create orders linked via productId",
+    "reqId": "REQ-INT-CROSS-029",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/products then POST /api/orders",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/products with valid data",
+      "Capture products.id",
+      "POST /api/orders with productId=products.id",
+      "Verify orders created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, orders.productId === products.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/orders/{id}, DELETE /api/products/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CONTACTS_LEADS-030",
+    "type": "Integration",
+    "module": "CONTACTS_LEADS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create contacts then create leads linked via contactId",
+    "reqId": "REQ-INT-CROSS-030",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/contacts then POST /api/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/contacts with valid data",
+      "Capture contacts.id",
+      "POST /api/leads with contactId=contacts.id",
+      "Verify leads created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, leads.contactId === contacts.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/leads/{id}, DELETE /api/contacts/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_MEETINGS-031",
+    "type": "Integration",
+    "module": "USERS_MEETINGS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create meetings linked via organizerId",
+    "reqId": "REQ-INT-CROSS-031",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/meetings",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/meetings with organizerId=users.id",
+      "Verify meetings created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, meetings.organizerId === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/meetings/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_CALENDAREVENTS-032",
+    "type": "Integration",
+    "module": "USERS_CALENDAREVENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create calendarEvents linked via userId",
+    "reqId": "REQ-INT-CROSS-032",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/calendarEvents",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/calendarEvents with userId=users.id",
+      "Verify calendarEvents created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, calendarEvents.userId === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/calendarEvents/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_SHIPMENTS-033",
+    "type": "Integration",
+    "module": "CUSTOMERS_SHIPMENTS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create customers then create shipments linked via customerId",
+    "reqId": "REQ-INT-CROSS-033",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers then POST /api/shipments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/customers with valid data",
+      "Capture customers.id",
+      "POST /api/shipments with customerId=customers.id",
+      "Verify shipments created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, shipments.customerId === customers.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/shipments/{id}, DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-LEADS_TASKS-034",
+    "type": "Integration",
+    "module": "LEADS_TASKS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create leads then create tasks linked via leadId",
+    "reqId": "REQ-INT-CROSS-034",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/leads then POST /api/tasks",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/leads with valid data",
+      "Capture leads.id",
+      "POST /api/tasks with leadId=leads.id",
+      "Verify tasks created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, tasks.leadId === leads.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/tasks/{id}, DELETE /api/leads/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-TICKETS_TASKS-035",
+    "type": "Integration",
+    "module": "TICKETS_TASKS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create tickets then create tasks linked via ticketId",
+    "reqId": "REQ-INT-CROSS-035",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/tickets then POST /api/tasks",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/tickets with valid data",
+      "Capture tickets.id",
+      "POST /api/tasks with ticketId=tickets.id",
+      "Verify tasks created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, tasks.ticketId === tickets.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/tasks/{id}, DELETE /api/tickets/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-USERS_NOTIFICATIONS-036",
+    "type": "Integration",
+    "module": "USERS_NOTIFICATIONS",
+    "submodule": "Cross-Resource Create-Link",
+    "feature": "Create users then create notifications linked via userId",
+    "reqId": "REQ-INT-CROSS-036",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users then POST /api/notifications",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/users with valid data",
+      "Capture users.id",
+      "POST /api/notifications with userId=users.id",
+      "Verify notifications created with correct link"
+    ],
+    "expectedResponse": "Status 201 for both, notifications.userId === users.id",
+    "expectedDB": "Both resources created and linked in DB",
+    "expectedBiz": "Resources integrated correctly",
+    "cleanup": "DELETE /api/notifications/{id}, DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,flow"
+  },
+  {
+    "id": "Integration-CUSTOMERS_CONTACTS-037",
+    "type": "Integration",
+    "module": "CUSTOMERS_CONTACTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify contacts linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-037",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/contacts/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{contactsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/contacts/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ADDRESSES-038",
+    "type": "Integration",
+    "module": "CUSTOMERS_ADDRESSES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify addresses linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-038",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/addresses/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{addressesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/addresses/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_NOTES-039",
+    "type": "Integration",
+    "module": "CUSTOMERS_NOTES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify notes linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-039",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/notes/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{notesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/notes/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ACTIVITIES-040",
+    "type": "Integration",
+    "module": "CUSTOMERS_ACTIVITIES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify activities linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-040",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/activities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{activitiesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/activities/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_ORDERS-041",
+    "type": "Integration",
+    "module": "CUSTOMERS_ORDERS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify orders linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-041",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/orders/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ordersId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/orders/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_INVOICES-042",
+    "type": "Integration",
+    "module": "CUSTOMERS_INVOICES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify invoices linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-042",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/invoices/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{invoicesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/invoices/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_PAYMENTS-043",
+    "type": "Integration",
+    "module": "CUSTOMERS_PAYMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify payments linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-043",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/payments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{paymentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/payments/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_TICKETS-044",
+    "type": "Integration",
+    "module": "CUSTOMERS_TICKETS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify tickets linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-044",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/tickets/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/tickets/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_OPPORTUNITIES-045",
+    "type": "Integration",
+    "module": "CUSTOMERS_OPPORTUNITIES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify opportunities linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-045",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/opportunities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{opportunitiesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/opportunities/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_QUOTES-046",
+    "type": "Integration",
+    "module": "CUSTOMERS_QUOTES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify quotes linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-046",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/quotes/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{quotesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/quotes/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_CAMPAIGNS-047",
+    "type": "Integration",
+    "module": "CUSTOMERS_CAMPAIGNS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify campaigns linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-047",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/campaigns/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{campaignsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/campaigns/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_LEADS-048",
+    "type": "Integration",
+    "module": "CUSTOMERS_LEADS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify leads linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-048",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/leads/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/leads/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-ORDERS_SHIPMENTS-049",
+    "type": "Integration",
+    "module": "ORDERS_SHIPMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify shipments linked to orders via GET",
+    "reqId": "REQ-INT-CROSS-049",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/shipments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{shipmentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/shipments/{id}",
+      "Verify orderId matches orders.id"
+    ],
+    "expectedResponse": "Status 200, body.data.orderId === expected ordersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-ORDERS_INVOICES-050",
+    "type": "Integration",
+    "module": "ORDERS_INVOICES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify invoices linked to orders via GET",
+    "reqId": "REQ-INT-CROSS-050",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/invoices/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{invoicesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/invoices/{id}",
+      "Verify orderId matches orders.id"
+    ],
+    "expectedResponse": "Status 200, body.data.orderId === expected ordersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-ORDERS_PAYMENTS-051",
+    "type": "Integration",
+    "module": "ORDERS_PAYMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify payments linked to orders via GET",
+    "reqId": "REQ-INT-CROSS-051",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/payments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{paymentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/payments/{id}",
+      "Verify orderId matches orders.id"
+    ],
+    "expectedResponse": "Status 200, body.data.orderId === expected ordersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-INVOICES_PAYMENTS-052",
+    "type": "Integration",
+    "module": "INVOICES_PAYMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify payments linked to invoices via GET",
+    "reqId": "REQ-INT-CROSS-052",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/payments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{paymentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/payments/{id}",
+      "Verify invoiceId matches invoices.id"
+    ],
+    "expectedResponse": "Status 200, body.data.invoiceId === expected invoicesId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-TASKS_COMMENTS-053",
+    "type": "Integration",
+    "module": "TASKS_COMMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify comments linked to tasks via GET",
+    "reqId": "REQ-INT-CROSS-053",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{commentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/comments/{id}",
+      "Verify parentId matches tasks.id"
+    ],
+    "expectedResponse": "Status 200, body.data.parentId === expected tasksId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-TICKETS_COMMENTS-054",
+    "type": "Integration",
+    "module": "TICKETS_COMMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify comments linked to tickets via GET",
+    "reqId": "REQ-INT-CROSS-054",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{commentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/comments/{id}",
+      "Verify parentId matches tickets.id"
+    ],
+    "expectedResponse": "Status 200, body.data.parentId === expected ticketsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-LEADS_COMMENTS-055",
+    "type": "Integration",
+    "module": "LEADS_COMMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify comments linked to leads via GET",
+    "reqId": "REQ-INT-CROSS-055",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{commentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/comments/{id}",
+      "Verify parentId matches leads.id"
+    ],
+    "expectedResponse": "Status 200, body.data.parentId === expected leadsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_COMMENTS-056",
+    "type": "Integration",
+    "module": "CUSTOMERS_COMMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify comments linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-056",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{commentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/comments/{id}",
+      "Verify parentId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.parentId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-ORDERS_COMMENTS-057",
+    "type": "Integration",
+    "module": "ORDERS_COMMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify comments linked to orders via GET",
+    "reqId": "REQ-INT-CROSS-057",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{commentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/comments/{id}",
+      "Verify parentId matches orders.id"
+    ],
+    "expectedResponse": "Status 200, body.data.parentId === expected ordersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CONTACTS_ACTIVITIES-058",
+    "type": "Integration",
+    "module": "CONTACTS_ACTIVITIES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify activities linked to contacts via GET",
+    "reqId": "REQ-INT-CROSS-058",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/activities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{activitiesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/activities/{id}",
+      "Verify contactId matches contacts.id"
+    ],
+    "expectedResponse": "Status 200, body.data.contactId === expected contactsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_TASKS-059",
+    "type": "Integration",
+    "module": "USERS_TASKS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify tasks linked to users via GET",
+    "reqId": "REQ-INT-CROSS-059",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/tasks/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{tasksId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/tasks/{id}",
+      "Verify assignee matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.assignee === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_TICKETS-060",
+    "type": "Integration",
+    "module": "USERS_TICKETS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify tickets linked to users via GET",
+    "reqId": "REQ-INT-CROSS-060",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/tickets/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/tickets/{id}",
+      "Verify assignee matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.assignee === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_LEADS-061",
+    "type": "Integration",
+    "module": "USERS_LEADS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify leads linked to users via GET",
+    "reqId": "REQ-INT-CROSS-061",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/leads/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/leads/{id}",
+      "Verify ownerId matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.ownerId === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-LEADS_OPPORTUNITIES-062",
+    "type": "Integration",
+    "module": "LEADS_OPPORTUNITIES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify opportunities linked to leads via GET",
+    "reqId": "REQ-INT-CROSS-062",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/opportunities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{opportunitiesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/opportunities/{id}",
+      "Verify leadId matches leads.id"
+    ],
+    "expectedResponse": "Status 200, body.data.leadId === expected leadsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CAMPAIGNS_LEADS-063",
+    "type": "Integration",
+    "module": "CAMPAIGNS_LEADS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify leads linked to campaigns via GET",
+    "reqId": "REQ-INT-CROSS-063",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/leads/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/leads/{id}",
+      "Verify campaignId matches campaigns.id"
+    ],
+    "expectedResponse": "Status 200, body.data.campaignId === expected campaignsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-PRODUCTS_QUOTES-064",
+    "type": "Integration",
+    "module": "PRODUCTS_QUOTES",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify quotes linked to products via GET",
+    "reqId": "REQ-INT-CROSS-064",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/quotes/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{quotesId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/quotes/{id}",
+      "Verify productId matches products.id"
+    ],
+    "expectedResponse": "Status 200, body.data.productId === expected productsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-PRODUCTS_ORDERS-065",
+    "type": "Integration",
+    "module": "PRODUCTS_ORDERS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify orders linked to products via GET",
+    "reqId": "REQ-INT-CROSS-065",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/orders/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ordersId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/orders/{id}",
+      "Verify productId matches products.id"
+    ],
+    "expectedResponse": "Status 200, body.data.productId === expected productsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CONTACTS_LEADS-066",
+    "type": "Integration",
+    "module": "CONTACTS_LEADS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify leads linked to contacts via GET",
+    "reqId": "REQ-INT-CROSS-066",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/leads/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/leads/{id}",
+      "Verify contactId matches contacts.id"
+    ],
+    "expectedResponse": "Status 200, body.data.contactId === expected contactsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_MEETINGS-067",
+    "type": "Integration",
+    "module": "USERS_MEETINGS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify meetings linked to users via GET",
+    "reqId": "REQ-INT-CROSS-067",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/meetings/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{meetingsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/meetings/{id}",
+      "Verify organizerId matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.organizerId === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_CALENDAREVENTS-068",
+    "type": "Integration",
+    "module": "USERS_CALENDAREVENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify calendarEvents linked to users via GET",
+    "reqId": "REQ-INT-CROSS-068",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/calendarEvents/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{calendarEventsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/calendarEvents/{id}",
+      "Verify userId matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.userId === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-CUSTOMERS_SHIPMENTS-069",
+    "type": "Integration",
+    "module": "CUSTOMERS_SHIPMENTS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify shipments linked to customers via GET",
+    "reqId": "REQ-INT-CROSS-069",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/shipments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{shipmentsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/shipments/{id}",
+      "Verify customerId matches customers.id"
+    ],
+    "expectedResponse": "Status 200, body.data.customerId === expected customersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-LEADS_TASKS-070",
+    "type": "Integration",
+    "module": "LEADS_TASKS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify tasks linked to leads via GET",
+    "reqId": "REQ-INT-CROSS-070",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/tasks/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{tasksId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/tasks/{id}",
+      "Verify leadId matches leads.id"
+    ],
+    "expectedResponse": "Status 200, body.data.leadId === expected leadsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-TICKETS_TASKS-071",
+    "type": "Integration",
+    "module": "TICKETS_TASKS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify tasks linked to tickets via GET",
+    "reqId": "REQ-INT-CROSS-071",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/tasks/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{tasksId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/tasks/{id}",
+      "Verify ticketId matches tickets.id"
+    ],
+    "expectedResponse": "Status 200, body.data.ticketId === expected ticketsId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-USERS_NOTIFICATIONS-072",
+    "type": "Integration",
+    "module": "USERS_NOTIFICATIONS",
+    "submodule": "Cross-Resource Read-Verify",
+    "feature": "Verify notifications linked to users via GET",
+    "reqId": "REQ-INT-CROSS-072",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; both resources exist",
+    "testData": "${parent}Id, ${child}Id, accessToken",
+    "endpoint": "GET /api/notifications/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{notificationsId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "GET /api/notifications/{id}",
+      "Verify userId matches users.id"
+    ],
+    "expectedResponse": "Status 200, body.data.userId === expected usersId",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Link relationship verified via read",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross-resource,read"
+  },
+  {
+    "id": "Integration-SALES-073",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Create Lead (source=WEBSITE)",
+    "reqId": "REQ-INT-SALES-073",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Lead (source=WEBSITE)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 1/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-074",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Assign Lead to Sales Rep",
+    "reqId": "REQ-INT-SALES-074",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Assign Lead to Sales Rep",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 2/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-075",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Convert Lead to Customer",
+    "reqId": "REQ-INT-SALES-075",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Convert Lead to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 3/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-076",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Create Opportunity (stage=Proposal)",
+    "reqId": "REQ-INT-SALES-076",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Opportunity (stage=Proposal)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 4/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-077",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Create Quote with line items",
+    "reqId": "REQ-INT-SALES-077",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Quote with line items",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 5/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-078",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Create Order linked to Customer",
+    "reqId": "REQ-INT-SALES-078",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Order linked to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 6/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-079",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Create Invoice linked to Order",
+    "reqId": "REQ-INT-SALES-079",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Invoice linked to Order",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 7/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-080",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Standard)",
+    "feature": "Record UPI Payment against Invoice",
+    "reqId": "REQ-INT-SALES-080",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Record UPI Payment against Invoice",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 8/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-081",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Create Lead (source=REFERRAL)",
+    "reqId": "REQ-INT-SALES-081",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Lead (source=REFERRAL)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 1/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-082",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Assign Lead to Sales Rep",
+    "reqId": "REQ-INT-SALES-082",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Assign Lead to Sales Rep",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 2/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-083",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Convert Lead to Customer",
+    "reqId": "REQ-INT-SALES-083",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Convert Lead to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 3/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-084",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Create Opportunity (stage=Proposal)",
+    "reqId": "REQ-INT-SALES-084",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Opportunity (stage=Proposal)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 4/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-085",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Create Quote with line items",
+    "reqId": "REQ-INT-SALES-085",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Quote with line items",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 5/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-086",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Create Order linked to Customer",
+    "reqId": "REQ-INT-SALES-086",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Order linked to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 6/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-087",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Create Invoice linked to Order",
+    "reqId": "REQ-INT-SALES-087",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Invoice linked to Order",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 7/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-088",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Referral Flow)",
+    "feature": "Record CARD Payment against Invoice",
+    "reqId": "REQ-INT-SALES-088",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Record CARD Payment against Invoice",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 8/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-089",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Create Lead (source=PARTNER)",
+    "reqId": "REQ-INT-SALES-089",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Lead (source=PARTNER)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 1/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-090",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Assign Lead to Sales Rep",
+    "reqId": "REQ-INT-SALES-090",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Assign Lead to Sales Rep",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 2/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-091",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Convert Lead to Customer",
+    "reqId": "REQ-INT-SALES-091",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Convert Lead to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 3/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-092",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Create Opportunity (stage=Proposal)",
+    "reqId": "REQ-INT-SALES-092",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Opportunity (stage=Proposal)",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 4/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-093",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Create Quote with line items",
+    "reqId": "REQ-INT-SALES-093",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Quote with line items",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 5/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-094",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Create Order linked to Customer",
+    "reqId": "REQ-INT-SALES-094",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Order linked to Customer",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 6/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-095",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Create Invoice linked to Order",
+    "reqId": "REQ-INT-SALES-095",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Create Invoice linked to Order",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 7/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SALES-096",
+    "type": "Integration",
+    "module": "SALES",
+    "submodule": "Lead-to-Payment (Partner Flow)",
+    "feature": "Record BANK_TRANSFER Payment against Invoice",
+    "reqId": "REQ-INT-SALES-096",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; previous step data chained",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Integration"
+    },
+    "steps": [
+      "Execute: Record BANK_TRANSFER Payment against Invoice",
+      "Chain data from previous step"
+    ],
+    "expectedResponse": "Status 2xx, data passes to next step",
+    "expectedDB": "DB updated per flow",
+    "expectedBiz": "Sales process step 8/8 complete",
+    "cleanup": "Rollback all if needed",
+    "autoCandidate": "Yes",
+    "tags": "integration,sales"
+  },
+  {
+    "id": "Integration-SUPPORT-097",
+    "type": "Integration",
+    "module": "SUPPORT",
+    "submodule": "Ticket Flow (HIGH/BUG)",
+    "feature": "Create HIGH BUG ticket, add comment, escalate",
+    "reqId": "REQ-INT-SUPPORT-097",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test",
+      "priority": "HIGH",
+      "category": "BUG"
+    },
+    "steps": [
+      "Create ticket with priority=HIGH category=BUG",
+      "Add comment to ticket",
+      "Escalate ticket",
+      "Get timeline"
+    ],
+    "expectedResponse": "All operations succeed, timeline shows all events",
+    "expectedDB": "Ticket, comments, escalation entries in DB",
+    "expectedBiz": "Support flow complete",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,support"
+  },
+  {
+    "id": "Integration-SUPPORT-098",
+    "type": "Integration",
+    "module": "SUPPORT",
+    "submodule": "Ticket Flow (MEDIUM/FEATURE_REQUEST)",
+    "feature": "Create MEDIUM FEATURE_REQUEST ticket, add comment, escalate",
+    "reqId": "REQ-INT-SUPPORT-098",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test",
+      "priority": "MEDIUM",
+      "category": "FEATURE_REQUEST"
+    },
+    "steps": [
+      "Create ticket with priority=MEDIUM category=FEATURE_REQUEST",
+      "Add comment to ticket",
+      "Escalate ticket",
+      "Get timeline"
+    ],
+    "expectedResponse": "All operations succeed, timeline shows all events",
+    "expectedDB": "Ticket, comments, escalation entries in DB",
+    "expectedBiz": "Support flow complete",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,support"
+  },
+  {
+    "id": "Integration-SUPPORT-099",
+    "type": "Integration",
+    "module": "SUPPORT",
+    "submodule": "Ticket Flow (CRITICAL/ACCOUNT)",
+    "feature": "Create CRITICAL ACCOUNT ticket, add comment, escalate",
+    "reqId": "REQ-INT-SUPPORT-099",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test",
+      "priority": "CRITICAL",
+      "category": "ACCOUNT"
+    },
+    "steps": [
+      "Create ticket with priority=CRITICAL category=ACCOUNT",
+      "Add comment to ticket",
+      "Escalate ticket",
+      "Get timeline"
+    ],
+    "expectedResponse": "All operations succeed, timeline shows all events",
+    "expectedDB": "Ticket, comments, escalation entries in DB",
+    "expectedBiz": "Support flow complete",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,support"
+  },
+  {
+    "id": "Integration-SUPPORT-100",
+    "type": "Integration",
+    "module": "SUPPORT",
+    "submodule": "Ticket Flow (LOW/BILLING)",
+    "feature": "Create LOW BILLING ticket, add comment, escalate",
+    "reqId": "REQ-INT-SUPPORT-100",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test",
+      "priority": "LOW",
+      "category": "BILLING"
+    },
+    "steps": [
+      "Create ticket with priority=LOW category=BILLING",
+      "Add comment to ticket",
+      "Escalate ticket",
+      "Get timeline"
+    ],
+    "expectedResponse": "All operations succeed, timeline shows all events",
+    "expectedDB": "Ticket, comments, escalation entries in DB",
+    "expectedBiz": "Support flow complete",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,support"
+  },
+  {
+    "id": "Integration-SUPPORT-101",
+    "type": "Integration",
+    "module": "SUPPORT",
+    "submodule": "Ticket Flow (HIGH/TECHNICAL)",
+    "feature": "Create HIGH TECHNICAL ticket, add comment, escalate",
+    "reqId": "REQ-INT-SUPPORT-101",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "varies",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "subject": "Test",
+      "priority": "HIGH",
+      "category": "TECHNICAL"
+    },
+    "steps": [
+      "Create ticket with priority=HIGH category=TECHNICAL",
+      "Add comment to ticket",
+      "Escalate ticket",
+      "Get timeline"
+    ],
+    "expectedResponse": "All operations succeed, timeline shows all events",
+    "expectedDB": "Ticket, comments, escalation entries in DB",
+    "expectedBiz": "Support flow complete",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,support"
+  },
+  {
+    "id": "Integration-DASHBOARD-102",
+    "type": "Integration",
+    "module": "DASHBOARD",
+    "submodule": "Dashboard Data Consistency",
+    "feature": "Create resource then verify totalCustomers reflects change",
+    "reqId": "REQ-INT-DASH-102",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial dashboard state known",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + Create customer",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard before (baseline)",
+      "Perform: Create customer",
+      "Get dashboard after",
+      "Compare totalCustomers values"
+    ],
+    "expectedResponse": "Dashboard totalCustomers increments by 1",
+    "expectedDB": "DB and dashboard consistent",
+    "expectedBiz": "Dashboard reflects real-time data",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,dashboard"
+  },
+  {
+    "id": "Integration-DASHBOARD-103",
+    "type": "Integration",
+    "module": "DASHBOARD",
+    "submodule": "Dashboard Data Consistency",
+    "feature": "Create resource then verify totalLeads reflects change",
+    "reqId": "REQ-INT-DASH-103",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial dashboard state known",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + Create lead",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard before (baseline)",
+      "Perform: Create lead",
+      "Get dashboard after",
+      "Compare totalLeads values"
+    ],
+    "expectedResponse": "Dashboard totalLeads increments by 1",
+    "expectedDB": "DB and dashboard consistent",
+    "expectedBiz": "Dashboard reflects real-time data",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,dashboard"
+  },
+  {
+    "id": "Integration-DASHBOARD-104",
+    "type": "Integration",
+    "module": "DASHBOARD",
+    "submodule": "Dashboard Data Consistency",
+    "feature": "Create resource then verify totalRevenue reflects change",
+    "reqId": "REQ-INT-DASH-104",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial dashboard state known",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + Create order",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard before (baseline)",
+      "Perform: Create order",
+      "Get dashboard after",
+      "Compare totalRevenue values"
+    ],
+    "expectedResponse": "Dashboard totalRevenue increments by 1",
+    "expectedDB": "DB and dashboard consistent",
+    "expectedBiz": "Dashboard reflects real-time data",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,dashboard"
+  },
+  {
+    "id": "Integration-DASHBOARD-105",
+    "type": "Integration",
+    "module": "DASHBOARD",
+    "submodule": "Dashboard Data Consistency",
+    "feature": "Create resource then verify openTickets reflects change",
+    "reqId": "REQ-INT-DASH-105",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial dashboard state known",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + Create open ticket",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard before (baseline)",
+      "Perform: Create open ticket",
+      "Get dashboard after",
+      "Compare openTickets values"
+    ],
+    "expectedResponse": "Dashboard openTickets increments by 1",
+    "expectedDB": "DB and dashboard consistent",
+    "expectedBiz": "Dashboard reflects real-time data",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,dashboard"
+  },
+  {
+    "id": "Integration-DASHBOARD-106",
+    "type": "Integration",
+    "module": "DASHBOARD",
+    "submodule": "Dashboard Data Consistency",
+    "feature": "Create resource then verify pendingTasks reflects change",
+    "reqId": "REQ-INT-DASH-106",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial dashboard state known",
+    "testData": "accessToken",
+    "endpoint": "GET /api/dashboard + Create task",
+    "method": "varies",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Get dashboard before (baseline)",
+      "Perform: Create task",
+      "Get dashboard after",
+      "Compare pendingTasks values"
+    ],
+    "expectedResponse": "Dashboard pendingTasks increments by 1",
+    "expectedDB": "DB and dashboard consistent",
+    "expectedBiz": "Dashboard reflects real-time data",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,dashboard"
+  },
+  {
+    "id": "Integration-LIFECYCLE-107",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Lead lifecycle Integration",
+    "feature": "POST /api/leads, assign, convert, verify customer created",
+    "reqId": "REQ-INT-LIFE-107",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for leads",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-108",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Task lifecycle Integration",
+    "feature": "POST /api/tasks, assign, close, verify completedDate",
+    "reqId": "REQ-INT-LIFE-108",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for tasks",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-109",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Ticket lifecycle Integration",
+    "feature": "POST /api/tickets, assign, escalate, close, verify timeline",
+    "reqId": "REQ-INT-LIFE-109",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for tickets",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-110",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Order lifecycle Integration",
+    "feature": "POST /api/orders, create shipment, create invoice, record payment",
+    "reqId": "REQ-INT-LIFE-110",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for orders",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-111",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Invoice lifecycle Integration",
+    "feature": "POST /api/invoices, record payment, verify status change",
+    "reqId": "REQ-INT-LIFE-111",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for invoices",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-112",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "User lifecycle Integration",
+    "feature": "POST /api/users, assign role, assign dept, update, verify",
+    "reqId": "REQ-INT-LIFE-112",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for users",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-113",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Campaign lifecycle Integration",
+    "feature": "POST /api/campaigns, associate leads, update status, verify",
+    "reqId": "REQ-INT-LIFE-113",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for campaigns",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-LIFECYCLE-114",
+    "type": "Integration",
+    "module": "LIFECYCLE",
+    "submodule": "Opportunity lifecycle Integration",
+    "feature": "POST /api/opportunities, update stage, create quote, verify",
+    "reqId": "REQ-INT-LIFE-114",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; initial data seeded",
+    "testData": "test data",
+    "endpoint": "varies",
+    "method": "POST/GET/PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute multi-step lifecycle for opportunities",
+      "Verify state at each step"
+    ],
+    "expectedResponse": "All steps complete successfully",
+    "expectedDB": "DB state transitions correct",
+    "expectedBiz": "Lifecycle flow verified",
+    "cleanup": "Cleanup all resources",
+    "autoCandidate": "Yes",
+    "tags": "integration,lifecycle"
+  },
+  {
+    "id": "Integration-ATTACH-115",
+    "type": "Integration",
+    "module": "ATTACH",
+    "submodule": "File-Notification Flow",
+    "feature": "Upload file then verify user notified",
+    "reqId": "REQ-INT-ATTACH-115",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "test file, accessToken",
+    "endpoint": "POST /api/attachments/upload then GET /api/notifications",
+    "method": "POST/GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": "multipart",
+    "steps": [
+      "Upload file via POST /api/attachments/upload",
+      "Verify attachment created",
+      "Check user notifications for upload confirmation"
+    ],
+    "expectedResponse": "Status 201 for upload, notification present",
+    "expectedDB": "File saved, notification created",
+    "expectedBiz": "Upload triggers notification",
+    "cleanup": "Delete attachment",
+    "autoCandidate": "Yes",
+    "tags": "integration,attachment"
+  },
+  {
+    "id": "Integration-CROSS-116",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Cross-Resource Listing",
+    "feature": "Get customers list then get contacts for first customer",
+    "reqId": "REQ-INT-CROSS-LIST-116",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; multiple customers exist",
+    "testData": "accessToken",
+    "endpoint": "GET /api/customers then GET /api/customers/{id}/contacts",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/customers?size=1",
+      "Capture first customer ID",
+      "GET /api/customers/{id}/contacts",
+      "Verify contacts belong to that customer"
+    ],
+    "expectedResponse": "Contacts filtered by customerId match",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Nested listing works correctly",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,cross,listing"
+  },
+  {
+    "id": "Integration-CROSS-117",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create order with non-existent customerId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-117",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create order with non-existent customerId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-118",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create invoice with non-existent orderId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-118",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create invoice with non-existent orderId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-119",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create contact with non-existent customerId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-119",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create contact with non-existent customerId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-120",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create payment with non-existent invoiceId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-120",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create payment with non-existent invoiceId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-121",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create ticket with non-existent customerId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-121",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create ticket with non-existent customerId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-122",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create opportunity with non-existent customerId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-122",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create opportunity with non-existent customerId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-123",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create shipment with non-existent orderId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-123",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create shipment with non-existent orderId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-CROSS-124",
+    "type": "Integration",
+    "module": "CROSS",
+    "submodule": "Orphan Record Creation",
+    "feature": "Create comment with non-existent parentId (orphan allowed)",
+    "reqId": "REQ-INT-ORPHAN-124",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated",
+    "testData": "non-existent UUID, accessToken",
+    "endpoint": "POST /api/...",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Execute: Create comment with non-existent parentId (orphan allowed)",
+      "Verify resource created despite missing parent"
+    ],
+    "expectedResponse": "Status 201 (no FK enforcement)",
+    "expectedDB": "Orphan resource created in DB",
+    "expectedBiz": "No cascade constraints enforced",
+    "cleanup": "Delete created resource",
+    "autoCandidate": "Yes",
+    "tags": "integration,orphan"
+  },
+  {
+    "id": "Integration-BULK-125",
+    "type": "Integration",
+    "module": "BULK",
+    "submodule": "Bulk Cross-Resource",
+    "feature": "Bulk delete customers after verifying related contacts survive",
+    "reqId": "REQ-INT-BULK-125",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; data exists",
+    "testData": "accessToken",
+    "endpoint": "POST /api/bulk",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "ID001",
+        "ID002"
+      ],
+      "data": {
+        "status": "DONE"
+      }
+    },
+    "steps": [
+      "Execute: Bulk delete customers after verifying related contacts survive",
+      "Verify state across resources"
+    ],
+    "expectedResponse": "Bulk operation succeeds, related resources unaffected",
+    "expectedDB": "Correct DB state after bulk op",
+    "expectedBiz": "Bulk cross-resource integrity maintained",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,bulk"
+  },
+  {
+    "id": "Integration-BULK-126",
+    "type": "Integration",
+    "module": "BULK",
+    "submodule": "Bulk Cross-Resource",
+    "feature": "Bulk update tasks after closing related tickets",
+    "reqId": "REQ-INT-BULK-126",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; data exists",
+    "testData": "accessToken",
+    "endpoint": "POST /api/bulk",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "ID001",
+        "ID002"
+      ],
+      "data": {
+        "status": "DONE"
+      }
+    },
+    "steps": [
+      "Execute: Bulk update tasks after closing related tickets",
+      "Verify state across resources"
+    ],
+    "expectedResponse": "Bulk operation succeeds, related resources unaffected",
+    "expectedDB": "Correct DB state after bulk op",
+    "expectedBiz": "Bulk cross-resource integrity maintained",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,bulk"
+  },
+  {
+    "id": "Integration-BULK-127",
+    "type": "Integration",
+    "module": "BULK",
+    "submodule": "Bulk Cross-Resource",
+    "feature": "Bulk update lead statuses then verify opportunity counts",
+    "reqId": "REQ-INT-BULK-127",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; data exists",
+    "testData": "accessToken",
+    "endpoint": "POST /api/bulk",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "ID001",
+        "ID002"
+      ],
+      "data": {
+        "status": "DONE"
+      }
+    },
+    "steps": [
+      "Execute: Bulk update lead statuses then verify opportunity counts",
+      "Verify state across resources"
+    ],
+    "expectedResponse": "Bulk operation succeeds, related resources unaffected",
+    "expectedDB": "Correct DB state after bulk op",
+    "expectedBiz": "Bulk cross-resource integrity maintained",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,bulk"
+  },
+  {
+    "id": "Integration-BULK-128",
+    "type": "Integration",
+    "module": "BULK",
+    "submodule": "Bulk Cross-Resource",
+    "feature": "Bulk reassign tickets from one user to another",
+    "reqId": "REQ-INT-BULK-128",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; data exists",
+    "testData": "accessToken",
+    "endpoint": "POST /api/bulk",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "ID001",
+        "ID002"
+      ],
+      "data": {
+        "status": "DONE"
+      }
+    },
+    "steps": [
+      "Execute: Bulk reassign tickets from one user to another",
+      "Verify state across resources"
+    ],
+    "expectedResponse": "Bulk operation succeeds, related resources unaffected",
+    "expectedDB": "Correct DB state after bulk op",
+    "expectedBiz": "Bulk cross-resource integrity maintained",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,bulk"
+  },
+  {
+    "id": "Integration-CUSTOMERS-129",
+    "type": "Integration",
+    "module": "CUSTOMERS",
+    "submodule": "customers Full-Profile Integration",
+    "feature": "Get full-profile for customers and verify nested associations",
+    "reqId": "REQ-INT-PROFILE-129",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; customers with related data exists",
+    "testData": "customersId, accessToken",
+    "endpoint": "GET /api/customers/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{customersId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Customer",
+      "email": "customer@test.com",
+      "status": "ACTIVE",
+      "source": "WEBSITE",
+      "industry": "Technology"
+    },
+    "steps": [
+      "GET /api/customers/{id}/full-profile",
+      "Verify all nested associations present"
+    ],
+    "expectedResponse": "Status 200, nested data arrays valid",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full-profile aggregation works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,fullprofile"
+  },
+  {
+    "id": "Integration-LEADS-130",
+    "type": "Integration",
+    "module": "LEADS",
+    "submodule": "leads Full-Profile Integration",
+    "feature": "Get full-profile for leads and verify nested associations",
+    "reqId": "REQ-INT-PROFILE-130",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; leads with related data exists",
+    "testData": "leadsId, accessToken",
+    "endpoint": "GET /api/leads/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "GET /api/leads/{id}/full-profile",
+      "Verify all nested associations present"
+    ],
+    "expectedResponse": "Status 200, nested data arrays valid",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full-profile aggregation works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,fullprofile"
+  },
+  {
+    "id": "Integration-ORDERS-131",
+    "type": "Integration",
+    "module": "ORDERS",
+    "submodule": "orders Full-Profile Integration",
+    "feature": "Get full-profile for orders and verify nested associations",
+    "reqId": "REQ-INT-PROFILE-131",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; orders with related data exists",
+    "testData": "ordersId, accessToken",
+    "endpoint": "GET /api/orders/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ordersId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "status": "PENDING",
+      "items": [
+        {
+          "productName": "Test",
+          "quantity": 1,
+          "unitPrice": 10,
+          "total": 10
+        }
+      ],
+      "total": 10
+    },
+    "steps": [
+      "GET /api/orders/{id}/full-profile",
+      "Verify all nested associations present"
+    ],
+    "expectedResponse": "Status 200, nested data arrays valid",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full-profile aggregation works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,fullprofile"
+  },
+  {
+    "id": "Integration-INVOICES-132",
+    "type": "Integration",
+    "module": "INVOICES",
+    "submodule": "invoices Full-Profile Integration",
+    "feature": "Get full-profile for invoices and verify nested associations",
+    "reqId": "REQ-INT-PROFILE-132",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; invoices with related data exists",
+    "testData": "invoicesId, accessToken",
+    "endpoint": "GET /api/invoices/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{invoicesId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "orderId": "ORD001",
+      "status": "DRAFT",
+      "total": 100,
+      "dueDate": "2025-12-31"
+    },
+    "steps": [
+      "GET /api/invoices/{id}/full-profile",
+      "Verify all nested associations present"
+    ],
+    "expectedResponse": "Status 200, nested data arrays valid",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full-profile aggregation works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,fullprofile"
+  },
+  {
+    "id": "Integration-TICKETS-133",
+    "type": "Integration",
+    "module": "TICKETS",
+    "submodule": "tickets Full-Profile Integration",
+    "feature": "Get full-profile for tickets and verify nested associations",
+    "reqId": "REQ-INT-PROFILE-133",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Integration",
+    "preconditions": "Authenticated; tickets with related data exists",
+    "testData": "ticketsId, accessToken",
+    "endpoint": "GET /api/tickets/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketsId}"
+      }
+    ],
+    "payload": {
+      "subject": "Test Ticket",
+      "description": "Test",
+      "priority": "MEDIUM",
+      "category": "TECHNICAL",
+      "status": "OPEN"
+    },
+    "steps": [
+      "GET /api/tickets/{id}/full-profile",
+      "Verify all nested associations present"
+    ],
+    "expectedResponse": "Status 200, nested data arrays valid",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full-profile aggregation works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,fullprofile"
+  },
+  {
+    "id": "Integration-CUSTOMERS-134",
+    "type": "Integration",
+    "module": "CUSTOMERS",
+    "submodule": "customers Timeline Integration",
+    "feature": "Get timeline for customers and verify chronological order",
+    "reqId": "REQ-INT-TIMELINE-134",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; customers with multiple events",
+    "testData": "customersId, accessToken",
+    "endpoint": "GET /api/customers/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{customersId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Customer",
+      "email": "customer@test.com",
+      "status": "ACTIVE",
+      "source": "WEBSITE",
+      "industry": "Technology"
+    },
+    "steps": [
+      "GET /api/customers/{id}/timeline",
+      "Verify events sorted chronologically",
+      "Verify multiple event types present"
+    ],
+    "expectedResponse": "Status 200, data array sorted by date",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline correctly aggregated",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,timeline"
+  },
+  {
+    "id": "Integration-LEADS-135",
+    "type": "Integration",
+    "module": "LEADS",
+    "submodule": "leads Timeline Integration",
+    "feature": "Get timeline for leads and verify chronological order",
+    "reqId": "REQ-INT-TIMELINE-135",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; leads with multiple events",
+    "testData": "leadsId, accessToken",
+    "endpoint": "GET /api/leads/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadsId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "GET /api/leads/{id}/timeline",
+      "Verify events sorted chronologically",
+      "Verify multiple event types present"
+    ],
+    "expectedResponse": "Status 200, data array sorted by date",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline correctly aggregated",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,timeline"
+  },
+  {
+    "id": "Integration-TICKETS-136",
+    "type": "Integration",
+    "module": "TICKETS",
+    "submodule": "tickets Timeline Integration",
+    "feature": "Get timeline for tickets and verify chronological order",
+    "reqId": "REQ-INT-TIMELINE-136",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; tickets with multiple events",
+    "testData": "ticketsId, accessToken",
+    "endpoint": "GET /api/tickets/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketsId}"
+      }
+    ],
+    "payload": {
+      "subject": "Test Ticket",
+      "description": "Test",
+      "priority": "MEDIUM",
+      "category": "TECHNICAL",
+      "status": "OPEN"
+    },
+    "steps": [
+      "GET /api/tickets/{id}/timeline",
+      "Verify events sorted chronologically",
+      "Verify multiple event types present"
+    ],
+    "expectedResponse": "Status 200, data array sorted by date",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline correctly aggregated",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "integration,timeline"
+  },
+  {
+    "id": "Integration-ACTIVITY-137",
+    "type": "Integration",
+    "module": "ACTIVITY",
+    "submodule": "Activity-Note Correlation",
+    "feature": "Create activity, add note to customer, verify both in timeline",
+    "reqId": "REQ-INT-ACTNOTE-137",
+    "priority": "P2",
+    "severity": "Medium",
+    "testType": "Integration",
+    "preconditions": "Authenticated; customer exists",
+    "testData": "customerId, accessToken",
+    "endpoint": "POST /api/activities then POST /api/notes then GET timeline",
+    "method": "POST/GET",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "POST /api/activities with customerId",
+      "POST /api/notes with customerId",
+      "GET /api/customers/{id}/timeline",
+      "Verify both activity and note in timeline"
+    ],
+    "expectedResponse": "Status 201 for creates, timeline contains both",
+    "expectedDB": "Activity and note created",
+    "expectedBiz": "Timeline reflects both activity types",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "integration,activity,note"
+  }
+]

@@ -1,0 +1,1618 @@
+openapi: 3.0.3
+info:
+  title: CRM Mock Backend API
+  description: Production-grade mock CRM backend for API automation testing. Supports 200+ REST endpoints for practicing RestAssured + Cucumber automation frameworks.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: api@crm-mock.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: http://localhost:3000/api
+    description: API base path
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        timestamp: { type: string, format: date-time }
+        status: { type: integer }
+        error: { type: string }
+        message: { type: string }
+        path: { type: string }
+        traceId: { type: string, format: uuid }
+
+    Pagination:
+      type: object
+      properties:
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer }
+        totalPages: { type: integer }
+        offset: { type: integer }
+        sort: { type: string }
+        order: { type: string }
+        first: { type: boolean }
+        last: { type: boolean }
+        empty: { type: boolean }
+
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        username: { type: string }
+        email: { type: string, format: email }
+        firstName: { type: string }
+        lastName: { type: string }
+        role: { type: string, enum: [ADMIN, MANAGER, SALES_REP, SUPPORT, VIEWER] }
+        department: { type: string }
+        status: { type: string, enum: [ACTIVE, INACTIVE, SUSPENDED, LOCKED] }
+        createdDate: { type: string, format: date-time }
+        modifiedDate: { type: string, format: date-time }
+        version: { type: integer }
+
+    Customer:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        company: { type: string }
+        industry: { type: string }
+        status: { type: string, enum: [ACTIVE, INACTIVE, LEAD, VIP, BLOCKED] }
+        source: { type: string }
+        ownerId: { type: string }
+        createdDate: { type: string, format: date-time }
+        modifiedDate: { type: string, format: date-time }
+
+    Lead:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        company: { type: string }
+        source: { type: string }
+        status: { type: string, enum: [NEW, CONTACTED, QUALIFIED, PROPOSAL, NEGOTIATION, WON, LOST, DISQUALIFIED] }
+        owner: { type: string }
+        expectedRevenue: { type: number }
+        score: { type: integer }
+        convertedToCustomerId: { type: string }
+        createdDate: { type: string, format: date-time }
+
+    Order:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        orderNumber: { type: string }
+        customerId: { type: string }
+        status: { type: string }
+        items: { type: array, items: { $ref: '#/components/schemas/OrderItem' } }
+        subtotal: { type: number }
+        discount: { type: number }
+        tax: { type: number }
+        total: { type: number }
+        createdDate: { type: string, format: date-time }
+
+    OrderItem:
+      type: object
+      properties:
+        productId: { type: string }
+        productName: { type: string }
+        quantity: { type: integer }
+        unitPrice: { type: number }
+        discount: { type: number }
+        tax: { type: number }
+        totalPrice: { type: number }
+
+    Invoice:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        invoiceNumber: { type: string }
+        customerId: { type: string }
+        status: { type: string }
+        total: { type: number }
+        amountPaid: { type: number }
+        amountDue: { type: number }
+        issueDate: { type: string, format: date }
+        dueDate: { type: string, format: date }
+
+    Product:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        sku: { type: string }
+        category: { type: string }
+        price: { type: number }
+        stock: { type: integer }
+        status: { type: string }
+        createdDate: { type: string, format: date-time }
+
+    Ticket:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ticketNumber: { type: string }
+        subject: { type: string }
+        status: { type: string }
+        priority: { type: string }
+        customerId: { type: string }
+        assignee: { type: string }
+        createdDate: { type: string, format: date-time }
+
+    Task:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        status: { type: string }
+        priority: { type: string }
+        assignee: { type: string }
+        dueDate: { type: string, format: date-time }
+        createdDate: { type: string, format: date-time }
+
+    LoginRequest:
+      type: object
+      required: [password]
+      properties:
+        email: { type: string, format: email }
+        username: { type: string }
+        password: { type: string, format: password }
+
+    LoginResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            accessToken: { type: string }
+            refreshToken: { type: string }
+            expiresIn: { type: integer }
+            tokenType: { type: string }
+            user: { $ref: '#/components/schemas/User' }
+
+    DashboardResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            summary:
+              type: object
+              properties:
+                totalRevenue: { type: number }
+                totalCustomers: { type: integer }
+                totalLeads: { type: integer }
+                conversionRate: { type: number }
+                openTickets: { type: integer }
+                pendingTasks: { type: integer }
+            topSales: { type: array, items: { type: object } }
+            topProducts: { type: array, items: { type: object } }
+            monthlyRevenue: { type: array, items: { type: object } }
+            quarterlyRevenue: { type: array, items: { type: object } }
+            yearlyRevenue: { type: array, items: { type: object } }
+
+security:
+  - BearerAuth: []
+
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        '200':
+          description: System healthy
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/login:
+    post:
+      tags: [Authentication]
+      summary: Login with credentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/logout:
+    post:
+      tags: [Authentication]
+      summary: Logout and invalidate token
+      responses:
+        '200':
+          description: Logout successful
+
+  /api/refresh-token:
+    post:
+      tags: [Authentication]
+      summary: Refresh access token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: Token refreshed
+
+  /api/me:
+    get:
+      tags: [Authentication]
+      summary: Get current user profile
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+
+  /api/change-password:
+    post:
+      tags: [Authentication]
+      summary: Change password
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currentPassword: { type: string }
+                newPassword: { type: string }
+      responses:
+        '200':
+          description: Password changed
+
+  /api/forgot-password:
+    post:
+      tags: [Authentication]
+      summary: Request password reset
+      responses:
+        '200':
+          description: Reset link sent
+
+  /api/reset-password:
+    post:
+      tags: [Authentication]
+      summary: Reset password with token
+      responses:
+        '200':
+          description: Password reset
+
+  /api/dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Get dashboard summary
+      responses:
+        '200':
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardResponse'
+
+  /api/users:
+    get:
+      tags: [Users]
+      summary: List users with pagination, filtering, search
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: sort, in: query, schema: { type: string, default: createdDate } }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: role, in: query, schema: { type: string } }
+        - { name: department, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated users list
+    post:
+      tags: [Users]
+      summary: Create user
+      responses:
+        '201':
+          description: User created
+
+  '/api/users/{id}':
+    get:
+      tags: [Users]
+      summary: Get user by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: User details
+    put:
+      tags: [Users]
+      summary: Update user
+      responses:
+        '200':
+          description: User updated
+    patch:
+      tags: [Users]
+      summary: Partial update user
+      responses:
+        '200':
+          description: User patched
+    delete:
+      tags: [Users]
+      summary: Delete user
+      responses:
+        '200':
+          description: User deleted
+
+  '/api/customers':
+    get:
+      tags: [Customers]
+      summary: List customers
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: sort, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: industry, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated customers
+    post:
+      tags: [Customers]
+      summary: Create customer
+      responses:
+        '201':
+          description: Customer created
+
+  '/api/customers/{id}':
+    get:
+      tags: [Customers]
+      summary: Get customer by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Customer details
+    put:
+      tags: [Customers]
+      summary: Update customer
+      responses:
+        '200':
+          description: Customer updated
+    delete:
+      tags: [Customers]
+      summary: Delete customer
+      responses:
+        '200':
+          description: Customer deleted
+
+  '/api/customers/{id}/full-profile':
+    get:
+      tags: [Customers]
+      summary: Get full customer profile with all nested resources
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Full customer profile
+
+  '/api/customers/{id}/contacts':
+    get:
+      tags: [Customers]
+      summary: Get customer contacts
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Customer contacts
+
+  '/api/customers/{id}/addresses':
+    get:
+      tags: [Customers]
+      summary: Get customer addresses
+      responses:
+        '200':
+          description: Customer addresses
+
+  '/api/customers/{id}/orders':
+    get:
+      tags: [Customers]
+      summary: Get customer orders
+      responses:
+        '200':
+          description: Customer orders
+
+  '/api/customers/{id}/invoices':
+    get:
+      tags: [Customers]
+      summary: Get customer invoices
+      responses:
+        '200':
+          description: Customer invoices
+
+  '/api/customers/{id}/payments':
+    get:
+      tags: [Customers]
+      summary: Get customer payments
+      responses:
+        '200':
+          description: Customer payments
+
+  '/api/customers/{id}/tickets':
+    get:
+      tags: [Customers]
+      summary: Get customer support tickets
+      responses:
+        '200':
+          description: Customer tickets
+
+  '/api/customers/{id}/timeline':
+    get:
+      tags: [Customers]
+      summary: Get customer timeline
+      responses:
+        '200':
+          description: Customer timeline
+
+  '/api/customers/{id}/history':
+    get:
+      tags: [Customers]
+      summary: Get customer audit history
+      responses:
+        '200':
+          description: Customer audit history
+
+  '/api/contacts':
+    get:
+      tags: [Contacts]
+      summary: List contacts
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: search, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated contacts
+    post:
+      tags: [Contacts]
+      summary: Create contact
+      responses:
+        '201':
+          description: Contact created
+
+  '/api/contacts/{id}':
+    get:
+      tags: [Contacts]
+      summary: Get contact by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Contact details
+    put:
+      tags: [Contacts]
+      summary: Update contact
+      responses:
+        '200':
+          description: Contact updated
+    delete:
+      tags: [Contacts]
+      summary: Delete contact
+      responses:
+        '200':
+          description: Contact deleted
+
+  '/api/addresses':
+    get:
+      tags: [Addresses]
+      summary: List addresses
+      responses:
+        '200':
+          description: Paginated addresses
+    post:
+      tags: [Addresses]
+      summary: Create address
+      responses:
+        '201':
+          description: Address created
+
+  '/api/addresses/{id}':
+    get:
+      tags: [Addresses]
+      summary: Get address by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Address details
+    delete:
+      tags: [Addresses]
+      summary: Delete address
+      responses:
+        '200':
+          description: Address deleted
+
+  '/api/leads':
+    get:
+      tags: [Leads]
+      summary: List leads with filtering
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: source, in: query, schema: { type: string } }
+        - { name: owner, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated leads
+    post:
+      tags: [Leads]
+      summary: Create lead
+      responses:
+        '201':
+          description: Lead created
+
+  '/api/leads/{id}':
+    get:
+      tags: [Leads]
+      summary: Get lead by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Lead details
+
+  '/api/leads/{id}/assign':
+    post:
+      tags: [Leads]
+      summary: Assign lead to user
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ownerId: { type: string }
+      responses:
+        '200':
+          description: Lead assigned
+
+  '/api/leads/{id}/convert':
+    post:
+      tags: [Leads]
+      summary: Convert lead to customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Lead converted to customer
+
+  '/api/leads/{id}/merge':
+    post:
+      tags: [Leads]
+      summary: Merge leads
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                targetLeadId: { type: string }
+      responses:
+        '200':
+          description: Leads merged
+
+  '/api/leads/{id}/duplicate-check':
+    get:
+      tags: [Leads]
+      summary: Check for duplicate leads
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Duplicate check result
+
+  '/api/leads/{id}/timeline':
+    get:
+      tags: [Leads]
+      summary: Get lead timeline
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Lead timeline
+
+  '/api/leads/{id}/history':
+    get:
+      tags: [Leads]
+      summary: Get lead history
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Lead history
+
+  '/api/opportunities':
+    get:
+      tags: [Opportunities]
+      summary: List opportunities
+      responses:
+        '200':
+          description: Paginated opportunities
+    post:
+      tags: [Opportunities]
+      summary: Create opportunity
+      responses:
+        '201':
+          description: Opportunity created
+
+  '/api/opportunities/{id}':
+    get:
+      tags: [Opportunities]
+      summary: Get opportunity by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Opportunity details
+    put:
+      tags: [Opportunities]
+      summary: Update opportunity
+      responses:
+        '200':
+          description: Opportunity updated
+    delete:
+      tags: [Opportunities]
+      summary: Delete opportunity
+      responses:
+        '200':
+          description: Opportunity deleted
+
+  '/api/products':
+    get:
+      tags: [Products]
+      summary: List products
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated products
+    post:
+      tags: [Products]
+      summary: Create product
+      responses:
+        '201':
+          description: Product created
+
+  '/api/products/{id}':
+    get:
+      tags: [Products]
+      summary: Get product by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Product details
+    put:
+      tags: [Products]
+      summary: Update product
+      responses:
+        '200':
+          description: Product updated
+    delete:
+      tags: [Products]
+      summary: Delete product
+      responses:
+        '200':
+          description: Product deleted
+
+  '/api/quotes':
+    get:
+      tags: [Quotes]
+      summary: List quotes
+      responses:
+        '200':
+          description: Paginated quotes
+    post:
+      tags: [Quotes]
+      summary: Create quote
+      responses:
+        '201':
+          description: Quote created
+
+  '/api/quotes/{id}':
+    get:
+      tags: [Quotes]
+      summary: Get quote by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Quote details
+    put:
+      tags: [Quotes]
+      summary: Update quote
+      responses:
+        '200':
+          description: Quote updated
+    delete:
+      tags: [Quotes]
+      summary: Delete quote
+      responses:
+        '200':
+          description: Quote deleted
+
+  '/api/orders':
+    get:
+      tags: [Orders]
+      summary: List orders with filtering
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated orders
+    post:
+      tags: [Orders]
+      summary: Create order
+      responses:
+        '201':
+          description: Order created
+
+  '/api/orders/{id}':
+    get:
+      tags: [Orders]
+      summary: Get order by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Order details
+    put:
+      tags: [Orders]
+      summary: Update order
+      responses:
+        '200':
+          description: Order updated
+    delete:
+      tags: [Orders]
+      summary: Delete order
+      responses:
+        '200':
+          description: Order deleted
+
+  '/api/shipments':
+    get:
+      tags: [Shipments]
+      summary: List shipments
+      responses:
+        '200':
+          description: Paginated shipments
+    post:
+      tags: [Shipments]
+      summary: Create shipment
+      responses:
+        '201':
+          description: Shipment created
+
+  '/api/shipments/{id}':
+    get:
+      tags: [Shipments]
+      summary: Get shipment by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Shipment details
+    put:
+      tags: [Shipments]
+      summary: Update shipment
+      responses:
+        '200':
+          description: Shipment updated
+    delete:
+      tags: [Shipments]
+      summary: Delete shipment
+      responses:
+        '200':
+          description: Shipment deleted
+
+  '/api/invoices':
+    get:
+      tags: [Invoices]
+      summary: List invoices
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated invoices
+    post:
+      tags: [Invoices]
+      summary: Create invoice
+      responses:
+        '201':
+          description: Invoice created
+
+  '/api/invoices/{id}':
+    get:
+      tags: [Invoices]
+      summary: Get invoice by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Invoice details
+    put:
+      tags: [Invoices]
+      summary: Update invoice
+      responses:
+        '200':
+          description: Invoice updated
+    delete:
+      tags: [Invoices]
+      summary: Delete invoice
+      responses:
+        '200':
+          description: Invoice deleted
+
+  '/api/payments':
+    get:
+      tags: [Payments]
+      summary: List payments
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: mode, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated payments
+    post:
+      tags: [Payments]
+      summary: Record payment
+      responses:
+        '201':
+          description: Payment recorded
+
+  '/api/payments/{id}':
+    get:
+      tags: [Payments]
+      summary: Get payment by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Payment details
+
+  '/api/tasks':
+    get:
+      tags: [Tasks]
+      summary: List tasks
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: priority, in: query, schema: { type: string } }
+        - { name: assignee, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated tasks
+    post:
+      tags: [Tasks]
+      summary: Create task
+      responses:
+        '201':
+          description: Task created
+
+  '/api/tasks/{id}':
+    get:
+      tags: [Tasks]
+      summary: Get task by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Task details
+    put:
+      tags: [Tasks]
+      summary: Update task
+      responses:
+        '200':
+          description: Task updated
+    delete:
+      tags: [Tasks]
+      summary: Delete task
+      responses:
+        '200':
+          description: Task deleted
+
+  '/api/tasks/{id}/assign':
+    post:
+      tags: [Tasks]
+      summary: Assign task to user
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Task assigned
+
+  '/api/tasks/{id}/close':
+    post:
+      tags: [Tasks]
+      summary: Close task
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Task closed
+
+  '/api/tasks/{id}/comments':
+    get:
+      tags: [Tasks]
+      summary: Get task comments
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Task comments
+
+  '/api/tickets':
+    get:
+      tags: [Support Tickets]
+      summary: List support tickets
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: priority, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated tickets
+    post:
+      tags: [Support Tickets]
+      summary: Create ticket
+      responses:
+        '201':
+          description: Ticket created
+
+  '/api/tickets/{id}':
+    get:
+      tags: [Support Tickets]
+      summary: Get ticket by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Ticket details
+    put:
+      tags: [Support Tickets]
+      summary: Update ticket
+      responses:
+        '200':
+          description: Ticket updated
+    delete:
+      tags: [Support Tickets]
+      summary: Delete ticket
+      responses:
+        '200':
+          description: Ticket deleted
+
+  '/api/tickets/{id}/escalate':
+    post:
+      tags: [Support Tickets]
+      summary: Escalate ticket
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Ticket escalated
+
+  '/api/tickets/{id}/comments':
+    get:
+      tags: [Support Tickets]
+      summary: Get ticket comments
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Ticket comments
+
+  '/api/tickets/{id}/timeline':
+    get:
+      tags: [Support Tickets]
+      summary: Get ticket timeline
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Ticket timeline
+
+  '/api/activities':
+    get:
+      tags: [Activities]
+      summary: List activities
+      responses:
+        '200':
+          description: Paginated activities
+    post:
+      tags: [Activities]
+      summary: Create activity
+      responses:
+        '201':
+          description: Activity created
+
+  '/api/activities/{id}':
+    get:
+      tags: [Activities]
+      summary: Get activity by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Activity details
+    put:
+      tags: [Activities]
+      summary: Update activity
+      responses:
+        '200':
+          description: Activity updated
+    delete:
+      tags: [Activities]
+      summary: Delete activity
+      responses:
+        '200':
+          description: Activity deleted
+
+  '/api/notes':
+    get:
+      tags: [Notes]
+      summary: List notes
+      responses:
+        '200':
+          description: Paginated notes
+    post:
+      tags: [Notes]
+      summary: Create note
+      responses:
+        '201':
+          description: Note created
+
+  '/api/notes/{id}':
+    get:
+      tags: [Notes]
+      summary: Get note by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Note details
+    put:
+      tags: [Notes]
+      summary: Update note
+      responses:
+        '200':
+          description: Note updated
+    delete:
+      tags: [Notes]
+      summary: Delete note
+      responses:
+        '200':
+          description: Note deleted
+
+  '/api/campaigns':
+    get:
+      tags: [Campaigns]
+      summary: List campaigns
+      responses:
+        '200':
+          description: Paginated campaigns
+    post:
+      tags: [Campaigns]
+      summary: Create campaign
+      responses:
+        '201':
+          description: Campaign created
+
+  '/api/campaigns/{id}':
+    get:
+      tags: [Campaigns]
+      summary: Get campaign by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Campaign details
+    put:
+      tags: [Campaigns]
+      summary: Update campaign
+      responses:
+        '200':
+          description: Campaign updated
+    delete:
+      tags: [Campaigns]
+      summary: Delete campaign
+      responses:
+        '200':
+          description: Campaign deleted
+
+  '/api/emailTemplates':
+    get:
+      tags: [Email Templates]
+      summary: List email templates
+      responses:
+        '200':
+          description: Paginated templates
+    post:
+      tags: [Email Templates]
+      summary: Create email template
+      responses:
+        '201':
+          description: Template created
+
+  '/api/emailTemplates/{id}':
+    get:
+      tags: [Email Templates]
+      summary: Get template by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Template details
+    put:
+      tags: [Email Templates]
+      summary: Update template
+      responses:
+        '200':
+          description: Template updated
+    delete:
+      tags: [Email Templates]
+      summary: Delete template
+      responses:
+        '200':
+          description: Template deleted
+
+  '/api/notifications':
+    get:
+      tags: [Notifications]
+      summary: List notifications
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: read, in: query, schema: { type: boolean } }
+      responses:
+        '200':
+          description: Paginated notifications
+    post:
+      tags: [Notifications]
+      summary: Create notification
+      responses:
+        '201':
+          description: Notification created
+
+  '/api/notifications/{id}':
+    get:
+      tags: [Notifications]
+      summary: Get notification by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Notification details
+    put:
+      tags: [Notifications]
+      summary: Update notification
+      responses:
+        '200':
+          description: Notification updated
+    delete:
+      tags: [Notifications]
+      summary: Delete notification
+      responses:
+        '200':
+          description: Notification deleted
+
+  '/api/meetings':
+    get:
+      tags: [Meetings]
+      summary: List meetings
+      responses:
+        '200':
+          description: Paginated meetings
+    post:
+      tags: [Meetings]
+      summary: Schedule meeting
+      responses:
+        '201':
+          description: Meeting scheduled
+
+  '/api/meetings/{id}':
+    get:
+      tags: [Meetings]
+      summary: Get meeting by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Meeting details
+    put:
+      tags: [Meetings]
+      summary: Update meeting
+      responses:
+        '200':
+          description: Meeting updated
+    delete:
+      tags: [Meetings]
+      summary: Cancel meeting
+      responses:
+        '200':
+          description: Meeting cancelled
+
+  '/api/calendarEvents':
+    get:
+      tags: [Calendar]
+      summary: List calendar events
+      responses:
+        '200':
+          description: Paginated events
+    post:
+      tags: [Calendar]
+      summary: Create event
+      responses:
+        '201':
+          description: Event created
+
+  '/api/calendarEvents/{id}':
+    get:
+      tags: [Calendar]
+      summary: Get event by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Event details
+    put:
+      tags: [Calendar]
+      summary: Update event
+      responses:
+        '200':
+          description: Event updated
+    delete:
+      tags: [Calendar]
+      summary: Delete event
+      responses:
+        '200':
+          description: Event deleted
+
+  '/api/comments':
+    get:
+      tags: [Comments]
+      summary: List comments
+      responses:
+        '200':
+          description: Paginated comments
+    post:
+      tags: [Comments]
+      summary: Create comment
+      responses:
+        '201':
+          description: Comment created
+
+  '/api/comments/{id}':
+    get:
+      tags: [Comments]
+      summary: Get comment by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Comment details
+    put:
+      tags: [Comments]
+      summary: Update comment
+      responses:
+        '200':
+          description: Comment updated
+    delete:
+      tags: [Comments]
+      summary: Delete comment
+      responses:
+        '200':
+          description: Comment deleted
+
+  '/api/attachments/upload':
+    post:
+      tags: [Attachments]
+      summary: Upload file attachment
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: File uploaded
+
+  '/api/attachments/upload-multiple':
+    post:
+      tags: [Attachments]
+      summary: Upload multiple files
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        '201':
+          description: Files uploaded
+
+  '/api/attachments/{id}/download':
+    get:
+      tags: [Attachments]
+      summary: Download attachment
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: File download
+
+  '/api/attachments/{id}':
+    delete:
+      tags: [Attachments]
+      summary: Delete attachment
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Attachment deleted
+
+  '/api/roles':
+    get:
+      tags: [Roles]
+      summary: List roles
+      responses:
+        '200':
+          description: Paginated roles
+    post:
+      tags: [Roles]
+      summary: Create role
+      responses:
+        '201':
+          description: Role created
+
+  '/api/roles/{id}':
+    get:
+      tags: [Roles]
+      summary: Get role by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Role details
+    put:
+      tags: [Roles]
+      summary: Update role
+      responses:
+        '200':
+          description: Role updated
+    delete:
+      tags: [Roles]
+      summary: Delete role
+      responses:
+        '200':
+          description: Role deleted
+
+  '/api/permissions':
+    get:
+      tags: [Permissions]
+      summary: List permissions
+      responses:
+        '200':
+          description: Paginated permissions
+    post:
+      tags: [Permissions]
+      summary: Create permission
+      responses:
+        '201':
+          description: Permission created
+
+  '/api/permissions/{id}':
+    get:
+      tags: [Permissions]
+      summary: Get permission by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Permission details
+    put:
+      tags: [Permissions]
+      summary: Update permission
+      responses:
+        '200':
+          description: Permission updated
+    delete:
+      tags: [Permissions]
+      summary: Delete permission
+      responses:
+        '200':
+          description: Permission deleted
+
+  '/api/departments':
+    get:
+      tags: [Departments]
+      summary: List departments
+      responses:
+        '200':
+          description: Paginated departments
+    post:
+      tags: [Departments]
+      summary: Create department
+      responses:
+        '201':
+          description: Department created
+
+  '/api/departments/{id}':
+    get:
+      tags: [Departments]
+      summary: Get department by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Department details
+    put:
+      tags: [Departments]
+      summary: Update department
+      responses:
+        '200':
+          description: Department updated
+    delete:
+      tags: [Departments]
+      summary: Delete department
+      responses:
+        '200':
+          description: Department deleted
+
+  '/api/teams':
+    get:
+      tags: [Teams]
+      summary: List teams
+      responses:
+        '200':
+          description: Paginated teams
+    post:
+      tags: [Teams]
+      summary: Create team
+      responses:
+        '201':
+          description: Team created
+
+  '/api/teams/{id}':
+    get:
+      tags: [Teams]
+      summary: Get team by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Team details
+    put:
+      tags: [Teams]
+      summary: Update team
+      responses:
+        '200':
+          description: Team updated
+    delete:
+      tags: [Teams]
+      summary: Delete team
+      responses:
+        '200':
+          description: Team deleted
+
+  '/api/audit-logs':
+    get:
+      tags: [Audit Logs]
+      summary: List audit logs
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: action, in: query, schema: { type: string } }
+        - { name: resourceType, in: query, schema: { type: string } }
+        - { name: performedBy, in: query, schema: { type: string } }
+        - { name: startDate, in: query, schema: { type: string, format: date } }
+        - { name: endDate, in: query, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: Paginated audit logs
+
+  '/api/login-history':
+    get:
+      tags: [Login History]
+      summary: List login history
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: size, in: query, schema: { type: integer } }
+        - { name: userId, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Paginated login history
+
+  '/api/bulk/{resource}':
+    post:
+      tags: [Bulk Operations]
+      summary: Bulk operation on resources
+      parameters:
+        - { name: resource, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids: { type: array, items: { type: string } }
+                action: { type: string, enum: [delete, update] }
+                data: { type: object }
+      responses:
+        '200':
+          description: Bulk operation completed

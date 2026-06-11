@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": ["firstName", "lastName", "email", "source"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "firstName": { "type": "string" },
+    "lastName": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "phone": { "type": "string" },
+    "company": { "type": "string" },
+    "jobTitle": { "type": "string" },
+    "source": { "type": "string", "enum": ["WEBSITE", "REFERRAL", "CAMPAIGN", "SOCIAL_MEDIA", "COLD_CALL", "EVENT", "PARTNER", "OTHER"] },
+    "status": { "type": "string", "enum": ["NEW", "CONTACTED", "QUALIFIED", "PROPOSAL", "NEGOTIATION", "WON", "LOST", "DISQUALIFIED"] },
+    "owner": { "type": "string" },
+    "expectedRevenue": { "type": "number" },
+    "campaign": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "industry": { "type": "string" },
+    "budget": { "type": "number" },
+    "timeline": { "type": "string" },
+    "decisionMaker": { "type": "boolean" },
+    "notes": { "type": "string" },
+    "createdBy": { "type": "string" },
+    "modifiedBy": { "type": "string" },
+    "createdDate": { "type": "string", "format": "date-time" },
+    "modifiedDate": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer" }
+  }
+}

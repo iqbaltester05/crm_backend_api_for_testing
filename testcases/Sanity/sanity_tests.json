@@ -1,0 +1,5414 @@
+[
+  {
+    "id": "Sanity-USERS-001",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Create",
+    "feature": "Create Users - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/users",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/users with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Users created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/users/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-USERS-002",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Get",
+    "feature": "Get Users by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/users/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test User",
+      "email": "test@test.com",
+      "role": "VIEWER",
+      "department": "Engineering",
+      "status": "ACTIVE"
+    },
+    "steps": [
+      "Send GET to /api/users/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Users exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-USERS-003",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Update",
+    "feature": "Update Users - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/users/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/users/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Users updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-USERS-004",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Delete",
+    "feature": "Delete Users",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/users/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test User",
+      "email": "test@test.com",
+      "role": "VIEWER",
+      "department": "Engineering",
+      "status": "ACTIVE"
+    },
+    "steps": [
+      "Send DELETE to /api/users/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Users removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-CUSTOMERS-005",
+    "type": "Sanity",
+    "module": "CUSTOMERS",
+    "submodule": "Create",
+    "feature": "Create Customers - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/customers",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/customers with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Customers created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/customers/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-CUSTOMERS-006",
+    "type": "Sanity",
+    "module": "CUSTOMERS",
+    "submodule": "Get",
+    "feature": "Get Customers by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/customers/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Customer",
+      "email": "customer@test.com",
+      "status": "ACTIVE",
+      "source": "WEBSITE",
+      "industry": "Technology"
+    },
+    "steps": [
+      "Send GET to /api/customers/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Customers exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-CUSTOMERS-007",
+    "type": "Sanity",
+    "module": "CUSTOMERS",
+    "submodule": "Update",
+    "feature": "Update Customers - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/customers/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/customers/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Customers updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-CUSTOMERS-008",
+    "type": "Sanity",
+    "module": "CUSTOMERS",
+    "submodule": "Delete",
+    "feature": "Delete Customers",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/customers/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Customer",
+      "email": "customer@test.com",
+      "status": "ACTIVE",
+      "source": "WEBSITE",
+      "industry": "Technology"
+    },
+    "steps": [
+      "Send DELETE to /api/customers/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Customers removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-CONTACTS-009",
+    "type": "Sanity",
+    "module": "CONTACTS",
+    "submodule": "Create",
+    "feature": "Create Contacts - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/contacts",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/contacts with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Contacts created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/contacts/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-CONTACTS-010",
+    "type": "Sanity",
+    "module": "CONTACTS",
+    "submodule": "Get",
+    "feature": "Get Contacts by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/contacts/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john@test.com",
+      "phone": "+1234567890"
+    },
+    "steps": [
+      "Send GET to /api/contacts/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Contacts exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-CONTACTS-011",
+    "type": "Sanity",
+    "module": "CONTACTS",
+    "submodule": "Update",
+    "feature": "Update Contacts - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/contacts/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/contacts/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Contacts updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-CONTACTS-012",
+    "type": "Sanity",
+    "module": "CONTACTS",
+    "submodule": "Delete",
+    "feature": "Delete Contacts",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/contacts/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john@test.com",
+      "phone": "+1234567890"
+    },
+    "steps": [
+      "Send DELETE to /api/contacts/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Contacts removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-ADDRESSES-013",
+    "type": "Sanity",
+    "module": "ADDRESSES",
+    "submodule": "Create",
+    "feature": "Create Addresses - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/addresses",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/addresses with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Addresses created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/addresses/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-ADDRESSES-014",
+    "type": "Sanity",
+    "module": "ADDRESSES",
+    "submodule": "Get",
+    "feature": "Get Addresses by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/addresses/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "addressLine1": "123 Test St",
+      "city": "TestCity",
+      "state": "TS",
+      "zipCode": "12345",
+      "country": "Testland"
+    },
+    "steps": [
+      "Send GET to /api/addresses/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Addresses exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-ADDRESSES-015",
+    "type": "Sanity",
+    "module": "ADDRESSES",
+    "submodule": "Update",
+    "feature": "Update Addresses - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/addresses/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/addresses/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Addresses updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-ADDRESSES-016",
+    "type": "Sanity",
+    "module": "ADDRESSES",
+    "submodule": "Delete",
+    "feature": "Delete Addresses",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/addresses/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "addressLine1": "123 Test St",
+      "city": "TestCity",
+      "state": "TS",
+      "zipCode": "12345",
+      "country": "Testland"
+    },
+    "steps": [
+      "Send DELETE to /api/addresses/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Addresses removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-LEADS-017",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Create",
+    "feature": "Create Leads - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/leads with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Leads created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/leads/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-LEADS-018",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Get",
+    "feature": "Get Leads by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/leads/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Send GET to /api/leads/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Leads exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-LEADS-019",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Update",
+    "feature": "Update Leads - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/leads/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/leads/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Leads updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-LEADS-020",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Delete",
+    "feature": "Delete Leads",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/leads/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Send DELETE to /api/leads/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Leads removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-OPPORTUNITIES-021",
+    "type": "Sanity",
+    "module": "OPPORTUNITIES",
+    "submodule": "Create",
+    "feature": "Create Opportunities - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/opportunities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/opportunities with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Opportunities created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/opportunities/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-OPPORTUNITIES-022",
+    "type": "Sanity",
+    "module": "OPPORTUNITIES",
+    "submodule": "Get",
+    "feature": "Get Opportunities by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/opportunities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Opp",
+      "customerId": "CUST001",
+      "stage": "Qualified",
+      "amount": 5000,
+      "probability": 50
+    },
+    "steps": [
+      "Send GET to /api/opportunities/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Opportunities exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-OPPORTUNITIES-023",
+    "type": "Sanity",
+    "module": "OPPORTUNITIES",
+    "submodule": "Update",
+    "feature": "Update Opportunities - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/opportunities/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/opportunities/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Opportunities updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-OPPORTUNITIES-024",
+    "type": "Sanity",
+    "module": "OPPORTUNITIES",
+    "submodule": "Delete",
+    "feature": "Delete Opportunities",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/opportunities/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Opp",
+      "customerId": "CUST001",
+      "stage": "Qualified",
+      "amount": 5000,
+      "probability": 50
+    },
+    "steps": [
+      "Send DELETE to /api/opportunities/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Opportunities removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-PRODUCTS-025",
+    "type": "Sanity",
+    "module": "PRODUCTS",
+    "submodule": "Create",
+    "feature": "Create Products - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/products",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/products with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Products created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/products/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-PRODUCTS-026",
+    "type": "Sanity",
+    "module": "PRODUCTS",
+    "submodule": "Get",
+    "feature": "Get Products by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/products/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Product",
+      "category": "Electronics",
+      "price": 99.99,
+      "quantity": 100
+    },
+    "steps": [
+      "Send GET to /api/products/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Products exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-PRODUCTS-027",
+    "type": "Sanity",
+    "module": "PRODUCTS",
+    "submodule": "Update",
+    "feature": "Update Products - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/products/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/products/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Products updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-PRODUCTS-028",
+    "type": "Sanity",
+    "module": "PRODUCTS",
+    "submodule": "Delete",
+    "feature": "Delete Products",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/products/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Product",
+      "category": "Electronics",
+      "price": 99.99,
+      "quantity": 100
+    },
+    "steps": [
+      "Send DELETE to /api/products/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Products removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-QUOTES-029",
+    "type": "Sanity",
+    "module": "QUOTES",
+    "submodule": "Create",
+    "feature": "Create Quotes - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/quotes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/quotes with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Quotes created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/quotes/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-QUOTES-030",
+    "type": "Sanity",
+    "module": "QUOTES",
+    "submodule": "Get",
+    "feature": "Get Quotes by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/quotes/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "status": "DRAFT",
+      "items": [
+        {
+          "productName": "Test",
+          "quantity": 1,
+          "unitPrice": 100
+        }
+      ]
+    },
+    "steps": [
+      "Send GET to /api/quotes/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Quotes exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-QUOTES-031",
+    "type": "Sanity",
+    "module": "QUOTES",
+    "submodule": "Update",
+    "feature": "Update Quotes - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/quotes/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/quotes/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Quotes updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-QUOTES-032",
+    "type": "Sanity",
+    "module": "QUOTES",
+    "submodule": "Delete",
+    "feature": "Delete Quotes",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/quotes/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "status": "DRAFT",
+      "items": [
+        {
+          "productName": "Test",
+          "quantity": 1,
+          "unitPrice": 100
+        }
+      ]
+    },
+    "steps": [
+      "Send DELETE to /api/quotes/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Quotes removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-ORDERS-033",
+    "type": "Sanity",
+    "module": "ORDERS",
+    "submodule": "Create",
+    "feature": "Create Orders - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/orders",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/orders with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Orders created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/orders/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-ORDERS-034",
+    "type": "Sanity",
+    "module": "ORDERS",
+    "submodule": "Get",
+    "feature": "Get Orders by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/orders/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "status": "PENDING",
+      "items": [
+        {
+          "productName": "Test",
+          "quantity": 1,
+          "unitPrice": 10,
+          "total": 10
+        }
+      ],
+      "total": 10
+    },
+    "steps": [
+      "Send GET to /api/orders/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Orders exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-ORDERS-035",
+    "type": "Sanity",
+    "module": "ORDERS",
+    "submodule": "Update",
+    "feature": "Update Orders - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/orders/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/orders/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Orders updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-ORDERS-036",
+    "type": "Sanity",
+    "module": "ORDERS",
+    "submodule": "Delete",
+    "feature": "Delete Orders",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/orders/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "status": "PENDING",
+      "items": [
+        {
+          "productName": "Test",
+          "quantity": 1,
+          "unitPrice": 10,
+          "total": 10
+        }
+      ],
+      "total": 10
+    },
+    "steps": [
+      "Send DELETE to /api/orders/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Orders removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-SHIPMENTS-037",
+    "type": "Sanity",
+    "module": "SHIPMENTS",
+    "submodule": "Create",
+    "feature": "Create Shipments - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/shipments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/shipments with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Shipments created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/shipments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-SHIPMENTS-038",
+    "type": "Sanity",
+    "module": "SHIPMENTS",
+    "submodule": "Get",
+    "feature": "Get Shipments by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/shipments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "orderId": "ORD001",
+      "carrier": "FedEx",
+      "trackingNumber": "TRK001",
+      "status": "PENDING"
+    },
+    "steps": [
+      "Send GET to /api/shipments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Shipments exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-SHIPMENTS-039",
+    "type": "Sanity",
+    "module": "SHIPMENTS",
+    "submodule": "Update",
+    "feature": "Update Shipments - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/shipments/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/shipments/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Shipments updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-SHIPMENTS-040",
+    "type": "Sanity",
+    "module": "SHIPMENTS",
+    "submodule": "Delete",
+    "feature": "Delete Shipments",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/shipments/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "orderId": "ORD001",
+      "carrier": "FedEx",
+      "trackingNumber": "TRK001",
+      "status": "PENDING"
+    },
+    "steps": [
+      "Send DELETE to /api/shipments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Shipments removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-INVOICES-041",
+    "type": "Sanity",
+    "module": "INVOICES",
+    "submodule": "Create",
+    "feature": "Create Invoices - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/invoices",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/invoices with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Invoices created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/invoices/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-INVOICES-042",
+    "type": "Sanity",
+    "module": "INVOICES",
+    "submodule": "Get",
+    "feature": "Get Invoices by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/invoices/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "orderId": "ORD001",
+      "status": "DRAFT",
+      "total": 100,
+      "dueDate": "2025-12-31"
+    },
+    "steps": [
+      "Send GET to /api/invoices/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Invoices exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-INVOICES-043",
+    "type": "Sanity",
+    "module": "INVOICES",
+    "submodule": "Update",
+    "feature": "Update Invoices - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/invoices/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/invoices/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Invoices updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-INVOICES-044",
+    "type": "Sanity",
+    "module": "INVOICES",
+    "submodule": "Delete",
+    "feature": "Delete Invoices",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/invoices/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "orderId": "ORD001",
+      "status": "DRAFT",
+      "total": 100,
+      "dueDate": "2025-12-31"
+    },
+    "steps": [
+      "Send DELETE to /api/invoices/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Invoices removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-PAYMENTS-045",
+    "type": "Sanity",
+    "module": "PAYMENTS",
+    "submodule": "Create",
+    "feature": "Create Payments - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/payments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/payments with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Payments created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/payments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-PAYMENTS-046",
+    "type": "Sanity",
+    "module": "PAYMENTS",
+    "submodule": "Get",
+    "feature": "Get Payments by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/payments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "invoiceId": "INV001",
+      "customerId": "CUST001",
+      "amount": 100,
+      "mode": "UPI",
+      "status": "SUCCESS"
+    },
+    "steps": [
+      "Send GET to /api/payments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Payments exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-PAYMENTS-047",
+    "type": "Sanity",
+    "module": "PAYMENTS",
+    "submodule": "Update",
+    "feature": "Update Payments - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/payments/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/payments/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Payments updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-PAYMENTS-048",
+    "type": "Sanity",
+    "module": "PAYMENTS",
+    "submodule": "Delete",
+    "feature": "Delete Payments",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/payments/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "invoiceId": "INV001",
+      "customerId": "CUST001",
+      "amount": 100,
+      "mode": "UPI",
+      "status": "SUCCESS"
+    },
+    "steps": [
+      "Send DELETE to /api/payments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Payments removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-TASKS-049",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Create",
+    "feature": "Create Tasks - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/tasks",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/tasks with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Tasks created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/tasks/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-TASKS-050",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Get",
+    "feature": "Get Tasks by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/tasks/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Task",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "description": "Test description"
+    },
+    "steps": [
+      "Send GET to /api/tasks/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Tasks exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-TASKS-051",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Update",
+    "feature": "Update Tasks - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/tasks/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/tasks/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Tasks updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-TASKS-052",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Delete",
+    "feature": "Delete Tasks",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/tasks/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Task",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "description": "Test description"
+    },
+    "steps": [
+      "Send DELETE to /api/tasks/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Tasks removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-MEETINGS-053",
+    "type": "Sanity",
+    "module": "MEETINGS",
+    "submodule": "Create",
+    "feature": "Create Meetings - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/meetings",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/meetings with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Meetings created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/meetings/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-MEETINGS-054",
+    "type": "Sanity",
+    "module": "MEETINGS",
+    "submodule": "Get",
+    "feature": "Get Meetings by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/meetings/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Meeting",
+      "type": "INTERNAL",
+      "startTime": "2025-01-01T10:00:00.000Z",
+      "endTime": "2025-01-01T11:00:00.000Z"
+    },
+    "steps": [
+      "Send GET to /api/meetings/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Meetings exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-MEETINGS-055",
+    "type": "Sanity",
+    "module": "MEETINGS",
+    "submodule": "Update",
+    "feature": "Update Meetings - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/meetings/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/meetings/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Meetings updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-MEETINGS-056",
+    "type": "Sanity",
+    "module": "MEETINGS",
+    "submodule": "Delete",
+    "feature": "Delete Meetings",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/meetings/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Meeting",
+      "type": "INTERNAL",
+      "startTime": "2025-01-01T10:00:00.000Z",
+      "endTime": "2025-01-01T11:00:00.000Z"
+    },
+    "steps": [
+      "Send DELETE to /api/meetings/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Meetings removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-CALENDAREVENTS-057",
+    "type": "Sanity",
+    "module": "CALENDAREVENTS",
+    "submodule": "Create",
+    "feature": "Create CalendarEvents - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/calendarEvents",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/calendarEvents with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "CalendarEvents created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/calendarEvents/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-CALENDAREVENTS-058",
+    "type": "Sanity",
+    "module": "CALENDAREVENTS",
+    "submodule": "Get",
+    "feature": "Get CalendarEvents by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/calendarEvents/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Event",
+      "startDate": "2025-01-01",
+      "endDate": "2025-01-01",
+      "type": "MEETING"
+    },
+    "steps": [
+      "Send GET to /api/calendarEvents/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "CalendarEvents exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-CALENDAREVENTS-059",
+    "type": "Sanity",
+    "module": "CALENDAREVENTS",
+    "submodule": "Update",
+    "feature": "Update CalendarEvents - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/calendarEvents/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/calendarEvents/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "CalendarEvents updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-CALENDAREVENTS-060",
+    "type": "Sanity",
+    "module": "CALENDAREVENTS",
+    "submodule": "Delete",
+    "feature": "Delete CalendarEvents",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/calendarEvents/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Event",
+      "startDate": "2025-01-01",
+      "endDate": "2025-01-01",
+      "type": "MEETING"
+    },
+    "steps": [
+      "Send DELETE to /api/calendarEvents/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "CalendarEvents removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-TICKETS-061",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Create",
+    "feature": "Create Tickets - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/tickets",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/tickets with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Tickets created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/tickets/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-TICKETS-062",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Get",
+    "feature": "Get Tickets by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/tickets/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "subject": "Test Ticket",
+      "description": "Test",
+      "priority": "MEDIUM",
+      "category": "TECHNICAL",
+      "status": "OPEN"
+    },
+    "steps": [
+      "Send GET to /api/tickets/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Tickets exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-TICKETS-063",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Update",
+    "feature": "Update Tickets - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/tickets/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/tickets/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Tickets updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-TICKETS-064",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Delete",
+    "feature": "Delete Tickets",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/tickets/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "subject": "Test Ticket",
+      "description": "Test",
+      "priority": "MEDIUM",
+      "category": "TECHNICAL",
+      "status": "OPEN"
+    },
+    "steps": [
+      "Send DELETE to /api/tickets/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Tickets removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-ACTIVITIES-065",
+    "type": "Sanity",
+    "module": "ACTIVITIES",
+    "submodule": "Create",
+    "feature": "Create Activities - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/activities",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/activities with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Activities created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/activities/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-ACTIVITIES-066",
+    "type": "Sanity",
+    "module": "ACTIVITIES",
+    "submodule": "Get",
+    "feature": "Get Activities by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/activities/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "type": "CALL",
+      "subject": "Test Call",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Send GET to /api/activities/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Activities exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-ACTIVITIES-067",
+    "type": "Sanity",
+    "module": "ACTIVITIES",
+    "submodule": "Update",
+    "feature": "Update Activities - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/activities/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/activities/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Activities updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-ACTIVITIES-068",
+    "type": "Sanity",
+    "module": "ACTIVITIES",
+    "submodule": "Delete",
+    "feature": "Delete Activities",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/activities/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "type": "CALL",
+      "subject": "Test Call",
+      "customerId": "CUST001"
+    },
+    "steps": [
+      "Send DELETE to /api/activities/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Activities removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-NOTES-069",
+    "type": "Sanity",
+    "module": "NOTES",
+    "submodule": "Create",
+    "feature": "Create Notes - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/notes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/notes with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Notes created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/notes/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-NOTES-070",
+    "type": "Sanity",
+    "module": "NOTES",
+    "submodule": "Get",
+    "feature": "Get Notes by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/notes/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "title": "Test Note",
+      "content": "Test content",
+      "type": "GENERAL"
+    },
+    "steps": [
+      "Send GET to /api/notes/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Notes exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-NOTES-071",
+    "type": "Sanity",
+    "module": "NOTES",
+    "submodule": "Update",
+    "feature": "Update Notes - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/notes/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/notes/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Notes updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-NOTES-072",
+    "type": "Sanity",
+    "module": "NOTES",
+    "submodule": "Delete",
+    "feature": "Delete Notes",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/notes/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "customerId": "CUST001",
+      "title": "Test Note",
+      "content": "Test content",
+      "type": "GENERAL"
+    },
+    "steps": [
+      "Send DELETE to /api/notes/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Notes removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-CAMPAIGNS-073",
+    "type": "Sanity",
+    "module": "CAMPAIGNS",
+    "submodule": "Create",
+    "feature": "Create Campaigns - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/campaigns",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/campaigns with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Campaigns created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/campaigns/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-CAMPAIGNS-074",
+    "type": "Sanity",
+    "module": "CAMPAIGNS",
+    "submodule": "Get",
+    "feature": "Get Campaigns by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/campaigns/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Campaign",
+      "type": "EMAIL",
+      "status": "ACTIVE",
+      "budget": 5000
+    },
+    "steps": [
+      "Send GET to /api/campaigns/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Campaigns exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-CAMPAIGNS-075",
+    "type": "Sanity",
+    "module": "CAMPAIGNS",
+    "submodule": "Update",
+    "feature": "Update Campaigns - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/campaigns/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/campaigns/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Campaigns updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-CAMPAIGNS-076",
+    "type": "Sanity",
+    "module": "CAMPAIGNS",
+    "submodule": "Delete",
+    "feature": "Delete Campaigns",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/campaigns/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Campaign",
+      "type": "EMAIL",
+      "status": "ACTIVE",
+      "budget": 5000
+    },
+    "steps": [
+      "Send DELETE to /api/campaigns/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Campaigns removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-EMAILTEMPLATES-077",
+    "type": "Sanity",
+    "module": "EMAILTEMPLATES",
+    "submodule": "Create",
+    "feature": "Create EmailTemplates - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/emailTemplates",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/emailTemplates with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "EmailTemplates created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/emailTemplates/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-EMAILTEMPLATES-078",
+    "type": "Sanity",
+    "module": "EMAILTEMPLATES",
+    "submodule": "Get",
+    "feature": "Get EmailTemplates by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/emailTemplates/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Template",
+      "subject": "Test Subject",
+      "body": "<p>Test</p>"
+    },
+    "steps": [
+      "Send GET to /api/emailTemplates/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "EmailTemplates exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-EMAILTEMPLATES-079",
+    "type": "Sanity",
+    "module": "EMAILTEMPLATES",
+    "submodule": "Update",
+    "feature": "Update EmailTemplates - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/emailTemplates/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/emailTemplates/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "EmailTemplates updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-EMAILTEMPLATES-080",
+    "type": "Sanity",
+    "module": "EMAILTEMPLATES",
+    "submodule": "Delete",
+    "feature": "Delete EmailTemplates",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/emailTemplates/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Template",
+      "subject": "Test Subject",
+      "body": "<p>Test</p>"
+    },
+    "steps": [
+      "Send DELETE to /api/emailTemplates/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "EmailTemplates removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-NOTIFICATIONS-081",
+    "type": "Sanity",
+    "module": "NOTIFICATIONS",
+    "submodule": "Create",
+    "feature": "Create Notifications - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/notifications",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/notifications with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Notifications created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/notifications/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-NOTIFICATIONS-082",
+    "type": "Sanity",
+    "module": "NOTIFICATIONS",
+    "submodule": "Get",
+    "feature": "Get Notifications by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/notifications/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "userId": "USER001",
+      "title": "Test Notification",
+      "message": "Test",
+      "type": "INFO"
+    },
+    "steps": [
+      "Send GET to /api/notifications/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Notifications exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-NOTIFICATIONS-083",
+    "type": "Sanity",
+    "module": "NOTIFICATIONS",
+    "submodule": "Update",
+    "feature": "Update Notifications - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/notifications/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/notifications/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Notifications updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-NOTIFICATIONS-084",
+    "type": "Sanity",
+    "module": "NOTIFICATIONS",
+    "submodule": "Delete",
+    "feature": "Delete Notifications",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/notifications/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "userId": "USER001",
+      "title": "Test Notification",
+      "message": "Test",
+      "type": "INFO"
+    },
+    "steps": [
+      "Send DELETE to /api/notifications/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Notifications removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-COMMENTS-085",
+    "type": "Sanity",
+    "module": "COMMENTS",
+    "submodule": "Create",
+    "feature": "Create Comments - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/comments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/comments with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Comments created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/comments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-COMMENTS-086",
+    "type": "Sanity",
+    "module": "COMMENTS",
+    "submodule": "Get",
+    "feature": "Get Comments by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/comments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "parentId": "PARENT001",
+      "parentType": "task",
+      "content": "Test comment"
+    },
+    "steps": [
+      "Send GET to /api/comments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Comments exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-COMMENTS-087",
+    "type": "Sanity",
+    "module": "COMMENTS",
+    "submodule": "Update",
+    "feature": "Update Comments - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/comments/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/comments/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Comments updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-COMMENTS-088",
+    "type": "Sanity",
+    "module": "COMMENTS",
+    "submodule": "Delete",
+    "feature": "Delete Comments",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/comments/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "parentId": "PARENT001",
+      "parentType": "task",
+      "content": "Test comment"
+    },
+    "steps": [
+      "Send DELETE to /api/comments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Comments removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-ROLES-089",
+    "type": "Sanity",
+    "module": "ROLES",
+    "submodule": "Create",
+    "feature": "Create Roles - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/roles",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/roles with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Roles created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/roles/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-ROLES-090",
+    "type": "Sanity",
+    "module": "ROLES",
+    "submodule": "Get",
+    "feature": "Get Roles by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/roles/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Send GET to /api/roles/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Roles exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-ROLES-091",
+    "type": "Sanity",
+    "module": "ROLES",
+    "submodule": "Update",
+    "feature": "Update Roles - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/roles/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/roles/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Roles updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-ROLES-092",
+    "type": "Sanity",
+    "module": "ROLES",
+    "submodule": "Delete",
+    "feature": "Delete Roles",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/roles/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "TEST_ROLE",
+      "description": "Test role"
+    },
+    "steps": [
+      "Send DELETE to /api/roles/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Roles removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-PERMISSIONS-093",
+    "type": "Sanity",
+    "module": "PERMISSIONS",
+    "submodule": "Create",
+    "feature": "Create Permissions - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/permissions",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/permissions with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Permissions created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/permissions/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-PERMISSIONS-094",
+    "type": "Sanity",
+    "module": "PERMISSIONS",
+    "submodule": "Get",
+    "feature": "Get Permissions by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/permissions/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "test:permission",
+      "description": "Test permission"
+    },
+    "steps": [
+      "Send GET to /api/permissions/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Permissions exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-PERMISSIONS-095",
+    "type": "Sanity",
+    "module": "PERMISSIONS",
+    "submodule": "Update",
+    "feature": "Update Permissions - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/permissions/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/permissions/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Permissions updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-PERMISSIONS-096",
+    "type": "Sanity",
+    "module": "PERMISSIONS",
+    "submodule": "Delete",
+    "feature": "Delete Permissions",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/permissions/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "test:permission",
+      "description": "Test permission"
+    },
+    "steps": [
+      "Send DELETE to /api/permissions/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Permissions removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-DEPARTMENTS-097",
+    "type": "Sanity",
+    "module": "DEPARTMENTS",
+    "submodule": "Create",
+    "feature": "Create Departments - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/departments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/departments with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Departments created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/departments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-DEPARTMENTS-098",
+    "type": "Sanity",
+    "module": "DEPARTMENTS",
+    "submodule": "Get",
+    "feature": "Get Departments by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/departments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Dept",
+      "code": "TEST",
+      "budget": 100000
+    },
+    "steps": [
+      "Send GET to /api/departments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Departments exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-DEPARTMENTS-099",
+    "type": "Sanity",
+    "module": "DEPARTMENTS",
+    "submodule": "Update",
+    "feature": "Update Departments - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/departments/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/departments/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Departments updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-DEPARTMENTS-100",
+    "type": "Sanity",
+    "module": "DEPARTMENTS",
+    "submodule": "Delete",
+    "feature": "Delete Departments",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/departments/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Dept",
+      "code": "TEST",
+      "budget": 100000
+    },
+    "steps": [
+      "Send DELETE to /api/departments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Departments removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-TEAMS-101",
+    "type": "Sanity",
+    "module": "TEAMS",
+    "submodule": "Create",
+    "feature": "Create Teams - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/teams",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/teams with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Teams created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/teams/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-TEAMS-102",
+    "type": "Sanity",
+    "module": "TEAMS",
+    "submodule": "Get",
+    "feature": "Get Teams by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/teams/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Team",
+      "department": "Sales",
+      "members": []
+    },
+    "steps": [
+      "Send GET to /api/teams/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Teams exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-TEAMS-103",
+    "type": "Sanity",
+    "module": "TEAMS",
+    "submodule": "Update",
+    "feature": "Update Teams - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/teams/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/teams/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Teams updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-TEAMS-104",
+    "type": "Sanity",
+    "module": "TEAMS",
+    "submodule": "Delete",
+    "feature": "Delete Teams",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/teams/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Test Team",
+      "department": "Sales",
+      "members": []
+    },
+    "steps": [
+      "Send DELETE to /api/teams/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Teams removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-ATTACHMENTS-105",
+    "type": "Sanity",
+    "module": "ATTACHMENTS",
+    "submodule": "Create",
+    "feature": "Create Attachments - Valid Payload",
+    "reqId": "REQ-SAN-001",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/attachments",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test"
+    },
+    "steps": [
+      "Send POST to /api/attachments with valid body",
+      "Verify 201 Created"
+    ],
+    "expectedResponse": "Status 201, body.data.id exists",
+    "expectedDB": "Attachments created in DB",
+    "expectedBiz": "Resource created successfully",
+    "cleanup": "DELETE /api/attachments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,create"
+  },
+  {
+    "id": "Sanity-ATTACHMENTS-106",
+    "type": "Sanity",
+    "module": "ATTACHMENTS",
+    "submodule": "Get",
+    "feature": "Get Attachments by ID",
+    "reqId": "REQ-SAN-002",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "GET /api/attachments/{id}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "fileName": "test.txt",
+      "fileType": "txt",
+      "fileSize": 1024
+    },
+    "steps": [
+      "Send GET to /api/attachments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.id matches path param",
+    "expectedDB": "Attachments exists in DB",
+    "expectedBiz": "Resource retrieved",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,read"
+  },
+  {
+    "id": "Sanity-ATTACHMENTS-107",
+    "type": "Sanity",
+    "module": "ATTACHMENTS",
+    "submodule": "Update",
+    "feature": "Update Attachments - Full Update",
+    "reqId": "REQ-SAN-003",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "PUT /api/attachments/{id}",
+    "method": "PUT",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "name": "Updated"
+    },
+    "steps": [
+      "Send PUT to /api/attachments/{id} with updated body",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, body.data.version incremented",
+    "expectedDB": "Attachments updated in DB",
+    "expectedBiz": "Resource updated",
+    "cleanup": "Revert changes if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,update"
+  },
+  {
+    "id": "Sanity-ATTACHMENTS-108",
+    "type": "Sanity",
+    "module": "ATTACHMENTS",
+    "submodule": "Delete",
+    "feature": "Delete Attachments",
+    "reqId": "REQ-SAN-004",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; existing resource ID",
+    "testData": "resourceId, accessToken",
+    "endpoint": "DELETE /api/attachments/{id}",
+    "method": "DELETE",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{resourceId}"
+      }
+    ],
+    "payload": {
+      "fileName": "test.txt",
+      "fileType": "txt",
+      "fileSize": 1024
+    },
+    "steps": [
+      "Send DELETE to /api/attachments/{id}",
+      "Verify 200 OK"
+    ],
+    "expectedResponse": "Status 200, message contains deleted",
+    "expectedDB": "Attachments removed from DB",
+    "expectedBiz": "Resource deleted",
+    "cleanup": "Re-create if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,crud,delete"
+  },
+  {
+    "id": "Sanity-LEADS-109",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Convert",
+    "feature": "Convert Lead to Customer",
+    "reqId": "REQ-SAN-050",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; lead with status != WON/LOST/DISQUALIFIED",
+    "testData": "leadId, accessToken",
+    "endpoint": "POST /api/leads/{id}/convert",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Send POST to /api/leads/{id}/convert",
+      "Verify lead converted"
+    ],
+    "expectedResponse": "Status 200, body.data.customer.id exists",
+    "expectedDB": "Customer created, lead status=WON",
+    "expectedBiz": "Lead converted to customer",
+    "cleanup": "DELETE /api/customers/{customerId}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,business"
+  },
+  {
+    "id": "Sanity-LEADS-110",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Assign",
+    "feature": "Assign Lead to User",
+    "reqId": "REQ-SAN-051",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; lead and user exist",
+    "testData": "leadId, userId, accessToken",
+    "endpoint": "POST /api/leads/{id}/assign",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadId}"
+      }
+    ],
+    "payload": {
+      "ownerId": "{userId}"
+    },
+    "steps": [
+      "Send POST to /api/leads/{id}/assign"
+    ],
+    "expectedResponse": "Status 200, body.data.owner = userId",
+    "expectedDB": "Lead owner updated",
+    "expectedBiz": "Lead assigned",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,business"
+  },
+  {
+    "id": "Sanity-LEADS-111",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Merge",
+    "feature": "Merge Two Leads",
+    "reqId": "REQ-SAN-052",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; two leads exist",
+    "testData": "sourceLeadId, targetLeadId, accessToken",
+    "endpoint": "POST /api/leads/{id}/merge",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{sourceLeadId}"
+      }
+    ],
+    "payload": {
+      "targetLeadId": "{targetLeadId}"
+    },
+    "steps": [
+      "Send POST to /api/leads/{id}/merge"
+    ],
+    "expectedResponse": "Status 200, body.data.mergedFrom contains source ID",
+    "expectedDB": "Source lead deleted, target updated",
+    "expectedBiz": "Leads merged",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,business"
+  },
+  {
+    "id": "Sanity-LEADS-112",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "DupCheck",
+    "feature": "Lead Duplicate Check",
+    "reqId": "REQ-SAN-053",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; lead exists",
+    "testData": "leadId, accessToken",
+    "endpoint": "GET /api/leads/{id}/duplicate-check",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Send GET to /api/leads/{id}/duplicate-check"
+    ],
+    "expectedResponse": "Status 200, body.data.isDuplicate is boolean",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Duplicate check executed",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,business"
+  },
+  {
+    "id": "Sanity-TASKS-113",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Assign",
+    "feature": "Assign Task to User",
+    "reqId": "REQ-SAN-054",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; task and user exist",
+    "testData": "taskId, userId, accessToken",
+    "endpoint": "POST /api/tasks/{id}/assign",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{taskId}"
+      }
+    ],
+    "payload": {
+      "assignee": "{userId}"
+    },
+    "steps": [
+      "Send POST to /api/tasks/{id}/assign"
+    ],
+    "expectedResponse": "Status 200, body.data.assignee = userId",
+    "expectedDB": "Task assignee updated",
+    "expectedBiz": "Task assigned",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tasks,business"
+  },
+  {
+    "id": "Sanity-TASKS-114",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Close",
+    "feature": "Close Task",
+    "reqId": "REQ-SAN-055",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; task with status != DONE",
+    "testData": "taskId, accessToken",
+    "endpoint": "POST /api/tasks/{id}/close",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{taskId}"
+      }
+    ],
+    "payload": {
+      "title": "Test Task",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "description": "Test description"
+    },
+    "steps": [
+      "Send POST to /api/tasks/{id}/close"
+    ],
+    "expectedResponse": "Status 200, body.data.status = DONE, completedDate present",
+    "expectedDB": "Task status=DONE",
+    "expectedBiz": "Task closed",
+    "cleanup": "Reopen if needed",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tasks,business"
+  },
+  {
+    "id": "Sanity-TICKETS-115",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Escalate",
+    "feature": "Escalate Support Ticket",
+    "reqId": "REQ-SAN-056",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; ticket exists",
+    "testData": "ticketId, accessToken",
+    "endpoint": "POST /api/tickets/{id}/escalate",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketId}"
+      }
+    ],
+    "payload": {
+      "subject": "Test Ticket",
+      "description": "Test",
+      "priority": "MEDIUM",
+      "category": "TECHNICAL",
+      "status": "OPEN"
+    },
+    "steps": [
+      "Send POST to /api/tickets/{id}/escalate"
+    ],
+    "expectedResponse": "Status 200, body.data.status=ESCALATED, priority=CRITICAL",
+    "expectedDB": "Ticket escalated",
+    "expectedBiz": "Ticket escalated",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tickets,business"
+  },
+  {
+    "id": "Sanity-CUSTOMERS-116",
+    "type": "Sanity",
+    "module": "CUSTOMERS",
+    "submodule": "Bulk",
+    "feature": "Bulk Delete customers",
+    "reqId": "REQ-SAN-060",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; resource IDs exist",
+    "testData": "ids, accessToken",
+    "endpoint": "POST /api/bulk/customers",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "id1",
+        "id2"
+      ],
+      "action": "delete"
+    },
+    "steps": [
+      "Send POST to /api/bulk/customers"
+    ],
+    "expectedResponse": "Status 200, body.successCount present",
+    "expectedDB": "Resources deleted",
+    "expectedBiz": "Bulk delete executed",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,bulk"
+  },
+  {
+    "id": "Sanity-LEADS-117",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Bulk",
+    "feature": "Bulk Delete leads",
+    "reqId": "REQ-SAN-060",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; resource IDs exist",
+    "testData": "ids, accessToken",
+    "endpoint": "POST /api/bulk/leads",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "id1",
+        "id2"
+      ],
+      "action": "delete"
+    },
+    "steps": [
+      "Send POST to /api/bulk/leads"
+    ],
+    "expectedResponse": "Status 200, body.successCount present",
+    "expectedDB": "Resources deleted",
+    "expectedBiz": "Bulk delete executed",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,bulk"
+  },
+  {
+    "id": "Sanity-TASKS-118",
+    "type": "Sanity",
+    "module": "TASKS",
+    "submodule": "Bulk",
+    "feature": "Bulk Delete tasks",
+    "reqId": "REQ-SAN-060",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; resource IDs exist",
+    "testData": "ids, accessToken",
+    "endpoint": "POST /api/bulk/tasks",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "id1",
+        "id2"
+      ],
+      "action": "delete"
+    },
+    "steps": [
+      "Send POST to /api/bulk/tasks"
+    ],
+    "expectedResponse": "Status 200, body.successCount present",
+    "expectedDB": "Resources deleted",
+    "expectedBiz": "Bulk delete executed",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,bulk"
+  },
+  {
+    "id": "Sanity-TICKETS-119",
+    "type": "Sanity",
+    "module": "TICKETS",
+    "submodule": "Bulk",
+    "feature": "Bulk Delete tickets",
+    "reqId": "REQ-SAN-060",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; resource IDs exist",
+    "testData": "ids, accessToken",
+    "endpoint": "POST /api/bulk/tickets",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "ids": [
+        "id1",
+        "id2"
+      ],
+      "action": "delete"
+    },
+    "steps": [
+      "Send POST to /api/bulk/tickets"
+    ],
+    "expectedResponse": "Status 200, body.successCount present",
+    "expectedDB": "Resources deleted",
+    "expectedBiz": "Bulk delete executed",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,bulk"
+  },
+  {
+    "id": "Sanity-ATTACH-120",
+    "type": "Sanity",
+    "module": "ATTACH",
+    "submodule": "Upload",
+    "feature": "File Upload",
+    "reqId": "REQ-SAN-070",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "test file, accessToken",
+    "endpoint": "POST /api/attachments/upload",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": "multipart with file",
+    "steps": [
+      "Upload a test file via multipart"
+    ],
+    "expectedResponse": "Status 201, body.data.id present",
+    "expectedDB": "Attachment saved to DB and disk",
+    "expectedBiz": "File uploaded",
+    "cleanup": "DELETE /api/attachments/{id}",
+    "autoCandidate": "Yes",
+    "tags": "sanity,attachments"
+  },
+  {
+    "id": "Sanity-ATTACH-121",
+    "type": "Sanity",
+    "module": "ATTACH",
+    "submodule": "Upload",
+    "feature": "Multiple File Upload",
+    "reqId": "REQ-SAN-071",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "multiple test files, accessToken",
+    "endpoint": "POST /api/attachments/upload-multiple",
+    "method": "POST",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": "multipart with files[]",
+    "steps": [
+      "Upload multiple files"
+    ],
+    "expectedResponse": "Status 201, body.data is array",
+    "expectedDB": "Attachments saved",
+    "expectedBiz": "Multiple files uploaded",
+    "cleanup": "Cleanup attachments",
+    "autoCandidate": "Yes",
+    "tags": "sanity,attachments"
+  },
+  {
+    "id": "Sanity-AUTH-122",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Forgot",
+    "feature": "Forgot Password Flow",
+    "reqId": "REQ-SAN-080",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Server running",
+    "testData": "email:admin@test.com",
+    "endpoint": "POST /api/forgot-password",
+    "method": "POST",
+    "headers": "Content-Type:application/json",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com"
+    },
+    "steps": [
+      "Send POST to /api/forgot-password"
+    ],
+    "expectedResponse": "Status 200, message contains reset",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Reset link sent",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,auth"
+  },
+  {
+    "id": "Sanity-AUTH-123",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Reset",
+    "feature": "Reset Password Flow",
+    "reqId": "REQ-SAN-081",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Valid reset token",
+    "testData": "resetToken, newPassword",
+    "endpoint": "POST /api/reset-password",
+    "method": "POST",
+    "headers": "Content-Type:application/json",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "token": "{resetToken}",
+      "newPassword": "newPass123"
+    },
+    "steps": [
+      "Send POST to /api/reset-password"
+    ],
+    "expectedResponse": "Status 200, message contains reset",
+    "expectedDB": "Password changed in DB",
+    "expectedBiz": "Password reset",
+    "cleanup": "Revert password",
+    "autoCandidate": "Yes",
+    "tags": "sanity,auth"
+  },
+  {
+    "id": "Sanity-AUTH-124",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Change",
+    "feature": "Change Password Flow",
+    "reqId": "REQ-SAN-082",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated with valid password",
+    "testData": "accessToken, currentPassword, newPassword",
+    "endpoint": "POST /api/change-password",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "currentPassword": "password123",
+      "newPassword": "newPass123"
+    },
+    "steps": [
+      "Send POST to /api/change-password"
+    ],
+    "expectedResponse": "Status 200, message Password changed",
+    "expectedDB": "Password updated in DB",
+    "expectedBiz": "Password changed",
+    "cleanup": "Revert password",
+    "autoCandidate": "Yes",
+    "tags": "sanity,auth"
+  },
+  {
+    "id": "Sanity-CUST-125",
+    "type": "Sanity",
+    "module": "CUST",
+    "submodule": "FullProfile",
+    "feature": "Customer Full Profile",
+    "reqId": "REQ-SAN-090",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; customer exists",
+    "testData": "customerId, accessToken",
+    "endpoint": "GET /api/customers/{id}/full-profile",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{customerId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "Send GET to /api/customers/{id}/full-profile"
+    ],
+    "expectedResponse": "Status 200, body.data contains customer,contacts,addresses,orders,invoices,payments,tickets",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Full profile loaded",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,customers,aggregation"
+  },
+  {
+    "id": "Sanity-CUST-126",
+    "type": "Sanity",
+    "module": "CUST",
+    "submodule": "Timeline",
+    "feature": "Customer Timeline",
+    "reqId": "REQ-SAN-091",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; customer exists",
+    "testData": "customerId, accessToken",
+    "endpoint": "GET /api/customers/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{customerId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "Send GET to /api/customers/{id}/timeline"
+    ],
+    "expectedResponse": "Status 200, body.data is array sorted by date",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline loaded",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,customers,aggregation"
+  },
+  {
+    "id": "Sanity-TICK-127",
+    "type": "Sanity",
+    "module": "TICK",
+    "submodule": "Timeline",
+    "feature": "Ticket Timeline",
+    "reqId": "REQ-SAN-092",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; ticket exists",
+    "testData": "ticketId, accessToken",
+    "endpoint": "GET /api/tickets/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{ticketId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "Send GET to /api/tickets/{id}/timeline"
+    ],
+    "expectedResponse": "Status 200, body.data is array",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline loaded",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tickets,aggregation"
+  },
+  {
+    "id": "Sanity-LEADS-128",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Timeline",
+    "feature": "Lead Timeline",
+    "reqId": "REQ-SAN-093",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; lead exists",
+    "testData": "leadId, accessToken",
+    "endpoint": "GET /api/leads/{id}/timeline",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{leadId}"
+      }
+    ],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Send GET to /api/leads/{id}/timeline"
+    ],
+    "expectedResponse": "Status 200, body.data is array",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Timeline loaded",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,aggregation"
+  },
+  {
+    "id": "Sanity-AUTH-129",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Pagination",
+    "feature": "Pagination Metadata",
+    "reqId": "REQ-SAN-100",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?page=1&size=10",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "page",
+        "value": "1"
+      },
+      {
+        "key": "size",
+        "value": "10"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Send GET with page=1&size=10"
+    ],
+    "expectedResponse": "Status 200, body.pagination.page=1, size=10, totalElements>0",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Pagination working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,pagination"
+  },
+  {
+    "id": "Sanity-AUTH-130",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Sorting",
+    "feature": "Sorting Results",
+    "reqId": "REQ-SAN-101",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?sort=firstName&order=asc",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "sort",
+        "value": "firstName"
+      },
+      {
+        "key": "order",
+        "value": "asc"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Send GET with sort=firstName&order=asc"
+    ],
+    "expectedResponse": "Status 200, data sorted ascending by firstName",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Sorting working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,pagination"
+  },
+  {
+    "id": "Sanity-AUTH-131",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Filtering",
+    "feature": "Filtering by Status",
+    "reqId": "REQ-SAN-102",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?status=ACTIVE",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "status",
+        "value": "ACTIVE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Send GET with status=ACTIVE"
+    ],
+    "expectedResponse": "Status 200, all returned users have status=ACTIVE",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filtering working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,filtering"
+  },
+  {
+    "id": "Sanity-AUTH-132",
+    "type": "Sanity",
+    "module": "AUTH",
+    "submodule": "Search",
+    "feature": "Search Functionality",
+    "reqId": "REQ-SAN-103",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken, searchTerm",
+    "endpoint": "GET /api/users?search=admin",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "search",
+        "value": "admin"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Send GET with search=admin"
+    ],
+    "expectedResponse": "Status 200, results matching search term",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Search working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,search"
+  },
+  {
+    "id": "Sanity-CUST-133",
+    "type": "Sanity",
+    "module": "CUST",
+    "submodule": "History",
+    "feature": "Customer History",
+    "reqId": "REQ-SAN-110",
+    "priority": "P1",
+    "severity": "Low",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; customer exists",
+    "testData": "customerId, accessToken",
+    "endpoint": "GET /api/customers/{id}/history",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [
+      {
+        "key": "id",
+        "value": "{customerId}"
+      }
+    ],
+    "payload": {},
+    "steps": [
+      "Send GET to /api/customers/{id}/history"
+    ],
+    "expectedResponse": "Status 200, body.data is array of audit entries",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Audit history loaded",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,audit"
+  },
+  {
+    "id": "Sanity-AUDIT-134",
+    "type": "Sanity",
+    "module": "AUDIT",
+    "submodule": "Filter",
+    "feature": "Audit Log Filtering",
+    "reqId": "REQ-SAN-120",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/audit-logs?action=CREATE&resourceType=Customer",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "action",
+        "value": "CREATE"
+      },
+      {
+        "key": "resourceType",
+        "value": "Customer"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Send GET with action and resourceType filters"
+    ],
+    "expectedResponse": "Status 200, filtered audit log results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Audit filtering working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,audit"
+  },
+  {
+    "id": "Sanity-LOGIN-135",
+    "type": "Sanity",
+    "module": "LOGIN",
+    "submodule": "Filter",
+    "feature": "Login History Filtering",
+    "reqId": "REQ-SAN-130",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/login-history?status=SUCCESS",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "status",
+        "value": "SUCCESS"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "email": "admin@test.com",
+      "password": "password123"
+    },
+    "steps": [
+      "Send GET with status filter"
+    ],
+    "expectedResponse": "Status 200, filtered login history",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Login history working",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,login"
+  },
+  {
+    "id": "Sanity-NOTES-136",
+    "type": "Sanity",
+    "module": "NOTES",
+    "submodule": "CRUD",
+    "feature": "Notes CRUD",
+    "reqId": "REQ-SAN-140",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/notes",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "customerId": "CUST_ID",
+      "title": "Test Note",
+      "content": "Test content"
+    },
+    "steps": [
+      "Create note",
+      "Get note",
+      "Update note",
+      "Delete note"
+    ],
+    "expectedResponse": "All CRUD operations return expected status codes",
+    "expectedDB": "Note created/updated/deleted",
+    "expectedBiz": "Notes CRUD working",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "sanity,notes"
+  },
+  {
+    "id": "Sanity-USERS-137",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Filter",
+    "feature": "User Filter by Role",
+    "reqId": "REQ-SAN-150",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?role=ADMIN",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "role",
+        "value": "ADMIN"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test User",
+      "email": "test@test.com",
+      "role": "VIEWER",
+      "department": "Engineering",
+      "status": "ACTIVE"
+    },
+    "steps": [
+      "Filter users by role=ADMIN"
+    ],
+    "expectedResponse": "Status 200, all returned users have role=ADMIN",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by role works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,users,filter"
+  },
+  {
+    "id": "Sanity-USERS-138",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Filter",
+    "feature": "User Filter by Department",
+    "reqId": "REQ-SAN-151",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?department=Sales",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "department",
+        "value": "Sales"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test User",
+      "email": "test@test.com",
+      "role": "VIEWER",
+      "department": "Engineering",
+      "status": "ACTIVE"
+    },
+    "steps": [
+      "Filter users by department=Sales"
+    ],
+    "expectedResponse": "Status 200, all returned users have department=Sales",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by department works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,users,filter"
+  },
+  {
+    "id": "Sanity-USERS-139",
+    "type": "Sanity",
+    "module": "USERS",
+    "submodule": "Sort",
+    "feature": "User Sort by Name",
+    "reqId": "REQ-SAN-152",
+    "priority": "P1",
+    "severity": "Medium",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/users?sort=firstName&order=asc",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "sort",
+        "value": "firstName"
+      },
+      {
+        "key": "order",
+        "value": "asc"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test User",
+      "email": "test@test.com",
+      "role": "VIEWER",
+      "department": "Engineering",
+      "status": "ACTIVE"
+    },
+    "steps": [
+      "Get users sorted by firstName ascending"
+    ],
+    "expectedResponse": "Status 200, results sorted alphabetically",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Sort by name works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,users,sort"
+  },
+  {
+    "id": "Sanity-CUST-140",
+    "type": "Sanity",
+    "module": "CUST",
+    "submodule": "Filter",
+    "feature": "Customer Filter by Industry",
+    "reqId": "REQ-SAN-153",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/customers?industry=Technology",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "industry",
+        "value": "Technology"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Filter customers by industry=Technology"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by industry works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,customers,filter"
+  },
+  {
+    "id": "Sanity-CUST-141",
+    "type": "Sanity",
+    "module": "CUST",
+    "submodule": "Filter",
+    "feature": "Customer Filter by Source",
+    "reqId": "REQ-SAN-154",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/customers?source=WEBSITE",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "source",
+        "value": "WEBSITE"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Filter customers by source=WEBSITE"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by source works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,customers,filter"
+  },
+  {
+    "id": "Sanity-LEADS-142",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Filter",
+    "feature": "Lead Filter by Status",
+    "reqId": "REQ-SAN-155",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/leads?status=NEW",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "status",
+        "value": "NEW"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Filter leads by status=NEW"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by status works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,filter"
+  },
+  {
+    "id": "Sanity-LEADS-143",
+    "type": "Sanity",
+    "module": "LEADS",
+    "submodule": "Search",
+    "feature": "Lead Search by Email",
+    "reqId": "REQ-SAN-156",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/leads?search=@test.com",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "search",
+        "value": "@test.com"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "firstName": "Lead",
+      "lastName": "Test",
+      "email": "lead@test.com",
+      "source": "WEBSITE",
+      "status": "NEW"
+    },
+    "steps": [
+      "Search leads by email domain"
+    ],
+    "expectedResponse": "Status 200, matching results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Search by email works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,leads,search"
+  },
+  {
+    "id": "Sanity-ORDS-144",
+    "type": "Sanity",
+    "module": "ORDS",
+    "submodule": "Filter",
+    "feature": "Order Filter by Status",
+    "reqId": "REQ-SAN-157",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/orders?status=PENDING",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "status",
+        "value": "PENDING"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Filter orders by status=PENDING"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by status works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,orders,filter"
+  },
+  {
+    "id": "Sanity-TICK-145",
+    "type": "Sanity",
+    "module": "TICK",
+    "submodule": "Filter",
+    "feature": "Ticket Filter by Priority",
+    "reqId": "REQ-SAN-158",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "GET /api/tickets?priority=HIGH",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "priority",
+        "value": "HIGH"
+      }
+    ],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "Filter tickets by priority=HIGH"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by priority works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tickets,filter"
+  },
+  {
+    "id": "Sanity-TASK-146",
+    "type": "Sanity",
+    "module": "TASK",
+    "submodule": "Filter",
+    "feature": "Task Filter by Assignee",
+    "reqId": "REQ-SAN-159",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; user exists",
+    "testData": "userId, accessToken",
+    "endpoint": "GET /api/tasks?assignee={userId}",
+    "method": "GET",
+    "headers": "Authorization:Bearer {token}",
+    "queryParams": [
+      {
+        "key": "assignee",
+        "value": "{userId}"
+      }
+    ],
+    "pathParams": [],
+    "payload": {
+      "name": "Test",
+      "description": "Auto-generated test data"
+    },
+    "steps": [
+      "Filter tasks by assignee"
+    ],
+    "expectedResponse": "Status 200, filtered results",
+    "expectedDB": "No DB change",
+    "expectedBiz": "Filter by assignee works",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,tasks,filter"
+  },
+  {
+    "id": "Sanity-PROD-147",
+    "type": "Sanity",
+    "module": "PROD",
+    "submodule": "CRUD",
+    "feature": "Product CRUD with Inventory Tracking",
+    "reqId": "REQ-SAN-160",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated",
+    "testData": "accessToken",
+    "endpoint": "POST /api/products",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test Product",
+      "sku": "TST-001",
+      "price": 29.99,
+      "cost": 15,
+      "category": "Software"
+    },
+    "steps": [
+      "Create product",
+      "Get product by SKU",
+      "Update price",
+      "Delete product"
+    ],
+    "expectedResponse": "All CRUD operations succeed",
+    "expectedDB": "Product created/updated/deleted",
+    "expectedBiz": "Inventory CRUD works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "sanity,products,crud"
+  },
+  {
+    "id": "Sanity-ROLES-148",
+    "type": "Sanity",
+    "module": "ROLES",
+    "submodule": "CRUD",
+    "feature": "Roles and Permissions CRUD",
+    "reqId": "REQ-SAN-170",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated as admin",
+    "testData": "accessToken",
+    "endpoint": "POST /api/roles",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "TestRole",
+      "description": "Test role for sanity"
+    },
+    "steps": [
+      "Create role",
+      "Get role",
+      "Update role",
+      "Delete role"
+    ],
+    "expectedResponse": "All CRUD operations succeed",
+    "expectedDB": "Role created/updated/deleted",
+    "expectedBiz": "Role management works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "sanity,roles,crud"
+  },
+  {
+    "id": "Sanity-TEAMS-149",
+    "type": "Sanity",
+    "module": "TEAMS",
+    "submodule": "CRUD",
+    "feature": "Teams CRUD with Members",
+    "reqId": "REQ-SAN-180",
+    "priority": "P1",
+    "severity": "High",
+    "testType": "Sanity",
+    "preconditions": "Authenticated; users exist",
+    "testData": "userIds, accessToken",
+    "endpoint": "POST /api/teams",
+    "method": "POST",
+    "headers": "Content-Type:application/json,Authorization:Bearer {token}",
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {
+      "name": "Test Team",
+      "department": "Engineering",
+      "members": []
+    },
+    "steps": [
+      "Create team",
+      "Add members",
+      "Update team",
+      "Delete team"
+    ],
+    "expectedResponse": "All CRUD operations succeed",
+    "expectedDB": "Team created/updated/deleted",
+    "expectedBiz": "Team management works",
+    "cleanup": "Cleanup",
+    "autoCandidate": "Yes",
+    "tags": "sanity,teams,crud"
+  },
+  {
+    "id": "Sanity-STST-150",
+    "type": "Sanity",
+    "module": "STST",
+    "submodule": "Health",
+    "feature": "Full System Health Check",
+    "reqId": "REQ-SAN-190",
+    "priority": "P1",
+    "severity": "Critical",
+    "testType": "Sanity",
+    "preconditions": "Server running",
+    "testData": [],
+    "endpoint": "GET /api/health",
+    "method": "GET",
+    "headers": [],
+    "queryParams": [],
+    "pathParams": [],
+    "payload": {},
+    "steps": [
+      "GET /api/health"
+    ],
+    "expectedResponse": "Status 200, body contains status=healthy, uptime, timestamp, database status",
+    "expectedDB": "No DB change",
+    "expectedBiz": "System healthy",
+    "cleanup": "None",
+    "autoCandidate": "Yes",
+    "tags": "sanity,system,health"
+  }
+]

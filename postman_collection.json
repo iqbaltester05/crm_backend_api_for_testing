@@ -1,0 +1,319 @@
+{
+  "info": {
+    "name": "CRM Mock Backend API",
+    "description": "Complete collection for testing the CRM Mock Backend with 200+ REST endpoints. Includes authentication, pagination, filtering, sorting, nested resources, and business workflows.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "crm-mock"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('accessToken', jsonData.data.accessToken);",
+                  "pm.collectionVariables.set('refreshToken', jsonData.data.refreshToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/login", "host": ["{{baseUrl}}"], "path": ["api", "login"] }
+          }
+        },
+        { "name": "Logout", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/logout", "host": ["{{baseUrl}}"], "path": ["api", "logout"] } } },
+        { "name": "Refresh Token", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }, "url": { "raw": "{{baseUrl}}/api/refresh-token", "host": ["{{baseUrl}}"], "path": ["api", "refresh-token"] } } },
+        { "name": "Get Current User", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/me", "host": ["{{baseUrl}}"], "path": ["api", "me"] } } },
+        { "name": "Change Password", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"password123\",\n  \"newPassword\": \"newpassword123\"\n}" }, "url": { "raw": "{{baseUrl}}/api/change-password", "host": ["{{baseUrl}}"], "path": ["api", "change-password"] } } },
+        { "name": "Forgot Password", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\"\n}" }, "url": { "raw": "{{baseUrl}}/api/forgot-password", "host": ["{{baseUrl}}"], "path": ["api", "forgot-password"] } } },
+        { "name": "Reset Password", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\n  \"token\": \"jwt-token-here\",\n  \"newPassword\": \"newpassword123\"\n}" }, "url": { "raw": "{{baseUrl}}/api/reset-password", "host": ["{{baseUrl}}"], "path": ["api", "reset-password"] } } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [{ "name": "Get Dashboard", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "dashboard"] } } }]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List Users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users?page=1&size=20&sort=firstName&order=asc", "host": ["{{baseUrl}}"], "path": ["api", "users"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "sort", "value": "firstName" }, { "key": "order", "value": "asc" }] } } },
+        { "name": "Search Users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users?search=john&status=ACTIVE", "host": ["{{baseUrl}}"], "path": ["api", "users"], "query": [{ "key": "search", "value": "john" }, { "key": "status", "value": "ACTIVE" }] } } },
+        { "name": "Filter by Department", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users?department=Sales&role=SALES_REP", "host": ["{{baseUrl}}"], "path": ["api", "users"], "query": [{ "key": "department", "value": "Sales" }, { "key": "role", "value": "SALES_REP" }] } } },
+        { "name": "Create User", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"jdoe\",\n  \"email\": \"jdoe@example.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"role\": \"SALES_REP\",\n  \"department\": \"Sales\",\n  \"phone\": \"+1234567890\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] } } },
+        { "name": "Get User by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID_HERE" }] } } },
+        { "name": "Update User", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"role\": \"MANAGER\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID_HERE" }] } } },
+        { "name": "Patch User", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACTIVE\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID_HERE" }] } } },
+        { "name": "Delete User", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        { "name": "List Roles", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/roles", "host": ["{{baseUrl}}"], "path": ["api", "roles"] } } },
+        { "name": "Create Role", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"SUPER_ADMIN\",\n  \"description\": \"Super admin with all permissions\",\n  \"permissions\": [\"ALL\"]\n}" }, "url": { "raw": "{{baseUrl}}/api/roles", "host": ["{{baseUrl}}"], "path": ["api", "roles"] } } }
+      ]
+    },
+    {
+      "name": "Permissions",
+      "item": [
+        { "name": "List Permissions", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/permissions", "host": ["{{baseUrl}}"], "path": ["api", "permissions"] } } },
+        { "name": "Create Permission", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"EXPORT_DATA\",\n  \"description\": \"Export data to CSV/Excel\",\n  \"resource\": \"reports\"\n}" }, "url": { "raw": "{{baseUrl}}/api/permissions", "host": ["{{baseUrl}}"], "path": ["api", "permissions"] } } }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        { "name": "List Departments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/departments", "host": ["{{baseUrl}}"], "path": ["api", "departments"] } } },
+        { "name": "Create Department", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Research\",\n  \"code\": \"R&D\"\n}" }, "url": { "raw": "{{baseUrl}}/api/departments", "host": ["{{baseUrl}}"], "path": ["api", "departments"] } } }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        { "name": "List Teams", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/teams", "host": ["{{baseUrl}}"], "path": ["api", "teams"] } } },
+        { "name": "Create Team", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Cloud Sales\",\n  \"department\": \"Sales\",\n  \"members\": []\n}" }, "url": { "raw": "{{baseUrl}}/api/teams", "host": ["{{baseUrl}}"], "path": ["api", "teams"] } } }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "List Customers", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers?page=1&size=20&sort=name", "host": ["{{baseUrl}}"], "path": ["api", "customers"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "sort", "value": "name" }] } } },
+        { "name": "Search Customers", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers?search=tech&status=ACTIVE&industry=Technology", "host": ["{{baseUrl}}"], "path": ["api", "customers"], "query": [{ "key": "search", "value": "tech" }, { "key": "status", "value": "ACTIVE" }, { "key": "industry", "value": "Technology" }] } } },
+        { "name": "Create Customer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Acme Corp\",\n  \"email\": \"contact@acme.com\",\n  \"phone\": \"+1234567890\",\n  \"company\": \"Acme Corporation\",\n  \"industry\": \"Technology\",\n  \"status\": \"ACTIVE\",\n  \"source\": \"WEBSITE\"\n}" }, "url": { "raw": "{{baseUrl}}/api/customers", "host": ["{{baseUrl}}"], "path": ["api", "customers"] } } },
+        { "name": "Get Customer by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Update Customer", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Acme Corp Updated\",\n  \"status\": \"VIP\"\n}" }, "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Delete Customer", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Full Profile", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/full-profile", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "full-profile"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Contacts", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/contacts", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "contacts"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Addresses", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/addresses", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "addresses"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Orders", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/orders", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "orders"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Invoices", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/invoices", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "invoices"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Payments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/payments", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "payments"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Tickets", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/tickets", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "tickets"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer Timeline", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/timeline", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "timeline"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } },
+        { "name": "Get Customer History", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customers/:id/history", "host": ["{{baseUrl}}"], "path": ["api", "customers", ":id", "history"], "variable": [{ "key": "id", "value": "CUSTOMER_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        { "name": "List Contacts", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/contacts?page=1&size=20", "host": ["{{baseUrl}}"], "path": ["api", "contacts"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }] } } },
+        { "name": "Create Contact", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"+1234567890\",\n  \"jobTitle\": \"CTO\",\n  \"isPrimary\": true\n}" }, "url": { "raw": "{{baseUrl}}/api/contacts", "host": ["{{baseUrl}}"], "path": ["api", "contacts"] } } },
+        { "name": "Get Contact by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/contacts/:id", "host": ["{{baseUrl}}"], "path": ["api", "contacts", ":id"], "variable": [{ "key": "id", "value": "CONTACT_ID_HERE" }] } } },
+        { "name": "Update Contact", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"jobTitle\": \"CEO\",\n  \"isDecisionMaker\": true\n}" }, "url": { "raw": "{{baseUrl}}/api/contacts/:id", "host": ["{{baseUrl}}"], "path": ["api", "contacts", ":id"], "variable": [{ "key": "id", "value": "CONTACT_ID_HERE" }] } } },
+        { "name": "Delete Contact", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/contacts/:id", "host": ["{{baseUrl}}"], "path": ["api", "contacts", ":id"], "variable": [{ "key": "id", "value": "CONTACT_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "item": [
+        { "name": "List Addresses", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/addresses", "host": ["{{baseUrl}}"], "path": ["api", "addresses"] } } },
+        { "name": "Create Address", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"type\": \"BILLING\",\n  \"addressLine1\": \"123 Main St\",\n  \"city\": \"San Francisco\",\n  \"state\": \"CA\",\n  \"zipCode\": \"94105\",\n  \"country\": \"USA\"\n}" }, "url": { "raw": "{{baseUrl}}/api/addresses", "host": ["{{baseUrl}}"], "path": ["api", "addresses"] } } }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        { "name": "List Leads", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads?page=1&size=20&status=NEW", "host": ["{{baseUrl}}"], "path": ["api", "leads"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "NEW" }] } } },
+        { "name": "Search Leads", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads?search=john&source=WEBSITE", "host": ["{{baseUrl}}"], "path": ["api", "leads"], "query": [{ "key": "search", "value": "john" }, { "key": "source", "value": "WEBSITE" }] } } },
+        { "name": "Create Lead", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Smith\",\n  \"email\": \"bob@example.com\",\n  \"phone\": \"+1234567890\",\n  \"company\": \"TechStartup Inc\",\n  \"source\": \"WEBSITE\",\n  \"status\": \"NEW\",\n  \"expectedRevenue\": 50000,\n  \"score\": 75\n}" }, "url": { "raw": "{{baseUrl}}/api/leads", "host": ["{{baseUrl}}"], "path": ["api", "leads"] } } },
+        { "name": "Get Lead by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads/:id", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Update Lead", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"QUALIFIED\",\n  \"score\": 85\n}" }, "url": { "raw": "{{baseUrl}}/api/leads/:id", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Delete Lead", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/leads/:id", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Assign Lead", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ownerId\": \"USER_ID_HERE\"\n}" }, "url": { "raw": "{{baseUrl}}/api/leads/:id/assign", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "assign"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Convert Lead", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/leads/:id/convert", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "convert"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Merge Leads", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"targetLeadId\": \"TARGET_LEAD_ID\"\n}" }, "url": { "raw": "{{baseUrl}}/api/leads/:id/merge", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "merge"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Duplicate Check", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads/:id/duplicate-check", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "duplicate-check"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Lead Timeline", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads/:id/timeline", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "timeline"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } },
+        { "name": "Lead History", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/leads/:id/history", "host": ["{{baseUrl}}"], "path": ["api", "leads", ":id", "history"], "variable": [{ "key": "id", "value": "LEAD_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Opportunities",
+      "item": [
+        { "name": "List Opportunities", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/opportunities?stage=Proposal", "host": ["{{baseUrl}}"], "path": ["api", "opportunities"], "query": [{ "key": "stage", "value": "Proposal" }] } } },
+        { "name": "Create Opportunity", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Acme Corp - Cloud Deal\",\n  \"customerId\": \"CUSTOMER_ID\",\n  \"stage\": \"Qualified\",\n  \"amount\": 150000,\n  \"probability\": 30,\n  \"expectedCloseDate\": \"2025-06-30T00:00:00.000Z\"\n}" }, "url": { "raw": "{{baseUrl}}/api/opportunities", "host": ["{{baseUrl}}"], "path": ["api", "opportunities"] } } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List Products", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/products?page=1&size=20&category=Software", "host": ["{{baseUrl}}"], "path": ["api", "products"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "category", "value": "Software" }] } } },
+        { "name": "Create Product", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Enterprise License\",\n  \"sku\": \"ENT-LIC-001\",\n  \"category\": \"Software\",\n  \"price\": 9999.99,\n  \"costPrice\": 5000,\n  \"stock\": 100,\n  \"taxRate\": 18,\n  \"description\": \"Enterprise license with full features\"\n}" }, "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] } } },
+        { "name": "Get Product by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/products/:id", "host": ["{{baseUrl}}"], "path": ["api", "products", ":id"], "variable": [{ "key": "id", "value": "PRODUCT_ID_HERE" }] } } },
+        { "name": "Update Product", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"price\": 12999.99,\n  \"stock\": 200\n}" }, "url": { "raw": "{{baseUrl}}/api/products/:id", "host": ["{{baseUrl}}"], "path": ["api", "products", ":id"], "variable": [{ "key": "id", "value": "PRODUCT_ID_HERE" }] } } },
+        { "name": "Delete Product", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/products/:id", "host": ["{{baseUrl}}"], "path": ["api", "products", ":id"], "variable": [{ "key": "id", "value": "PRODUCT_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Quotes",
+      "item": [
+        { "name": "List Quotes", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/quotes", "host": ["{{baseUrl}}"], "path": ["api", "quotes"] } } },
+        { "name": "Create Quote", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"items\": [\n    {\"productId\": \"PROD_ID\", \"productName\": \"Service A\", \"quantity\": 10, \"unitPrice\": 100, \"discount\": 50, \"tax\": 180, \"total\": 1130}\n  ],\n  \"status\": \"DRAFT\"\n}" }, "url": { "raw": "{{baseUrl}}/api/quotes", "host": ["{{baseUrl}}"], "path": ["api", "quotes"] } } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        { "name": "List Orders", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/orders?page=1&size=20&status=PENDING", "host": ["{{baseUrl}}"], "path": ["api", "orders"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "PENDING" }] } } },
+        { "name": "Create Order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"items\": [\n    {\"productId\": \"PROD_ID\", \"productName\": \"Product A\", \"sku\": \"SKU001\", \"quantity\": 2, \"unitPrice\": 100, \"discount\": 10, \"tax\": 34.2, \"totalPrice\": 124.2}\n  ],\n  \"subtotal\": 200,\n  \"discount\": 10,\n  \"tax\": 34.2,\n  \"shippingCost\": 15,\n  \"total\": 239.2,\n  \"paymentMethod\": \"Credit Card\"\n}" }, "url": { "raw": "{{baseUrl}}/api/orders", "host": ["{{baseUrl}}"], "path": ["api", "orders"] } } },
+        { "name": "Get Order by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/orders/:id", "host": ["{{baseUrl}}"], "path": ["api", "orders", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } } },
+        { "name": "Update Order", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"paymentStatus\": \"PAID\"\n}" }, "url": { "raw": "{{baseUrl}}/api/orders/:id", "host": ["{{baseUrl}}"], "path": ["api", "orders", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } } },
+        { "name": "Delete Order", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/orders/:id", "host": ["{{baseUrl}}"], "path": ["api", "orders", ":id"], "variable": [{ "key": "id", "value": "ORDER_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "item": [
+        { "name": "List Shipments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/shipments", "host": ["{{baseUrl}}"], "path": ["api", "shipments"] } } },
+        { "name": "Create Shipment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"orderId\": \"ORDER_ID\",\n  \"carrier\": \"FedEx\",\n  \"trackingNumber\": \"FX1234567890\",\n  \"status\": \"PENDING\"\n}" }, "url": { "raw": "{{baseUrl}}/api/shipments", "host": ["{{baseUrl}}"], "path": ["api", "shipments"] } } }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        { "name": "List Invoices", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/invoices?page=1&size=20&status=DRAFT", "host": ["{{baseUrl}}"], "path": ["api", "invoices"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "DRAFT" }] } } },
+        { "name": "Create Invoice", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"orderId\": \"ORDER_ID\",\n  \"items\": [{\"description\": \"Service Fee\", \"quantity\": 1, \"unitPrice\": 5000, \"discount\": 0, \"tax\": 900, \"total\": 5900}],\n  \"subtotal\": 5000,\n  \"discount\": 0,\n  \"tax\": 900,\n  \"gst\": 450,\n  \"cgst\": 225,\n  \"sgst\": 225,\n  \"total\": 5900,\n  \"issueDate\": \"2024-06-01\",\n  \"dueDate\": \"2024-07-01\"\n}" }, "url": { "raw": "{{baseUrl}}/api/invoices", "host": ["{{baseUrl}}"], "path": ["api", "invoices"] } } },
+        { "name": "Get Invoice by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/invoices/:id", "host": ["{{baseUrl}}"], "path": ["api", "invoices", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } } },
+        { "name": "Update Invoice", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"SENT\"\n}" }, "url": { "raw": "{{baseUrl}}/api/invoices/:id", "host": ["{{baseUrl}}"], "path": ["api", "invoices", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } } },
+        { "name": "Delete Invoice", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/invoices/:id", "host": ["{{baseUrl}}"], "path": ["api", "invoices", ":id"], "variable": [{ "key": "id", "value": "INVOICE_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "List Payments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/payments?page=1&size=20&mode=UPI", "host": ["{{baseUrl}}"], "path": ["api", "payments"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "mode", "value": "UPI" }] } } },
+        { "name": "Record Payment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"invoiceId\": \"INVOICE_ID\",\n  \"amount\": 5900,\n  \"mode\": \"UPI\",\n  \"status\": \"SUCCESS\",\n  \"transactionId\": \"TXN1234567890\",\n  \"upiId\": \"merchant@upi\"\n}" }, "url": { "raw": "{{baseUrl}}/api/payments", "host": ["{{baseUrl}}"], "path": ["api", "payments"] } } },
+        { "name": "Get Payment by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/payments/:id", "host": ["{{baseUrl}}"], "path": ["api", "payments", ":id"], "variable": [{ "key": "id", "value": "PAYMENT_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        { "name": "List Tasks", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tasks?page=1&size=20&status=TODO&priority=HIGH", "host": ["{{baseUrl}}"], "path": ["api", "tasks"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "TODO" }, { "key": "priority", "value": "HIGH" }] } } },
+        { "name": "Create Task", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Follow up with Acme Corp\",\n  \"description\": \"Call the client for quarterly review\",\n  \"priority\": \"HIGH\",\n  \"status\": \"TODO\",\n  \"dueDate\": \"2024-07-01T00:00:00.000Z\",\n  \"category\": \"Call\"\n}" }, "url": { "raw": "{{baseUrl}}/api/tasks", "host": ["{{baseUrl}}"], "path": ["api", "tasks"] } } },
+        { "name": "Get Task by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tasks/:id", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } },
+        { "name": "Update Task", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"priority\": \"URGENT\"\n}" }, "url": { "raw": "{{baseUrl}}/api/tasks/:id", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } },
+        { "name": "Assign Task", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"assignee\": \"USER_ID_HERE\"\n}" }, "url": { "raw": "{{baseUrl}}/api/tasks/:id/assign", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id", "assign"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } },
+        { "name": "Close Task", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/tasks/:id/close", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id", "close"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } },
+        { "name": "Get Task Comments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tasks/:id/comments", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id", "comments"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } },
+        { "name": "Delete Task", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/tasks/:id", "host": ["{{baseUrl}}"], "path": ["api", "tasks", ":id"], "variable": [{ "key": "id", "value": "TASK_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Meetings",
+      "item": [
+        { "name": "List Meetings", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/meetings", "host": ["{{baseUrl}}"], "path": ["api", "meetings"] } } },
+        { "name": "Schedule Meeting", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Q3 Review with Client\",\n  \"description\": \"Quarterly business review\",\n  \"type\": \"CLIENT\",\n  \"startTime\": \"2024-07-15T10:00:00.000Z\",\n  \"endTime\": \"2024-07-15T11:00:00.000Z\",\n  \"attendees\": [{\"userId\": \"USER_ID\", \"name\": \"John Doe\", \"email\": \"john@example.com\"}]\n}" }, "url": { "raw": "{{baseUrl}}/api/meetings", "host": ["{{baseUrl}}"], "path": ["api", "meetings"] } } }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "item": [
+        { "name": "List Events", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/calendarEvents", "host": ["{{baseUrl}}"], "path": ["api", "calendarEvents"] } } },
+        { "name": "Create Event", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Team Standup\",\n  \"startDate\": \"2024-07-01T09:00:00.000Z\",\n  \"endDate\": \"2024-07-01T09:30:00.000Z\",\n  \"type\": \"MEETING\"\n}" }, "url": { "raw": "{{baseUrl}}/api/calendarEvents", "host": ["{{baseUrl}}"], "path": ["api", "calendarEvents"] } } }
+      ]
+    },
+    {
+      "name": "Support Tickets",
+      "item": [
+        { "name": "List Tickets", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tickets?page=1&size=20&status=OPEN&priority=CRITICAL", "host": ["{{baseUrl}}"], "path": ["api", "tickets"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "OPEN" }, { "key": "priority", "value": "CRITICAL" }] } } },
+        { "name": "Create Ticket", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Unable to login to dashboard\",\n  \"description\": \"User is getting 500 error when trying to login\",\n  \"priority\": \"HIGH\",\n  \"category\": \"TECHNICAL\",\n  \"source\": \"EMAIL\"\n}" }, "url": { "raw": "{{baseUrl}}/api/tickets", "host": ["{{baseUrl}}"], "path": ["api", "tickets"] } } },
+        { "name": "Get Ticket by ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tickets/:id", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } },
+        { "name": "Update Ticket", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"assignee\": \"USER_ID_HERE\"\n}" }, "url": { "raw": "{{baseUrl}}/api/tickets/:id", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } },
+        { "name": "Escalate Ticket", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/tickets/:id/escalate", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id", "escalate"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } },
+        { "name": "Get Ticket Comments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tickets/:id/comments", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id", "comments"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } },
+        { "name": "Get Ticket Timeline", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/tickets/:id/timeline", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id", "timeline"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } },
+        { "name": "Delete Ticket", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/tickets/:id", "host": ["{{baseUrl}}"], "path": ["api", "tickets", ":id"], "variable": [{ "key": "id", "value": "TICKET_ID_HERE" }] } } }
+      ]
+    },
+    {
+      "name": "Activities",
+      "item": [
+        { "name": "List Activities", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/activities?page=1&size=20&type=CALL", "host": ["{{baseUrl}}"], "path": ["api", "activities"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "type", "value": "CALL" }] } } },
+        { "name": "Create Activity", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"type\": \"CALL\",\n  \"subject\": \"Discovery call with prospect\",\n  \"customerId\": \"CUSTOMER_ID\",\n  \"description\": \"Discussed requirements and budget\",\n  \"status\": \"COMPLETED\",\n  \"outcome\": \"Follow-up Required\",\n  \"duration\": 45\n}" }, "url": { "raw": "{{baseUrl}}/api/activities", "host": ["{{baseUrl}}"], "path": ["api", "activities"] } } }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        { "name": "List Notes", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/notes", "host": ["{{baseUrl}}"], "path": ["api", "notes"] } } },
+        { "name": "Create Note", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"title\": \"Meeting Notes\",\n  \"content\": \"Client requested proposal for Q3\",\n  \"type\": \"GENERAL\"\n}" }, "url": { "raw": "{{baseUrl}}/api/notes", "host": ["{{baseUrl}}"], "path": ["api", "notes"] } } }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "item": [
+        { "name": "List Campaigns", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/campaigns?status=ACTIVE", "host": ["{{baseUrl}}"], "path": ["api", "campaigns"], "query": [{ "key": "status", "value": "ACTIVE" }] } } },
+        { "name": "Create Campaign", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Summer Sale 2024\",\n  \"type\": \"EMAIL\",\n  \"status\": \"PLANNING\",\n  \"budget\": 10000,\n  \"startDate\": \"2024-07-01T00:00:00.000Z\",\n  \"endDate\": \"2024-08-31T00:00:00.000Z\"\n}" }, "url": { "raw": "{{baseUrl}}/api/campaigns", "host": ["{{baseUrl}}"], "path": ["api", "campaigns"] } } }
+      ]
+    },
+    {
+      "name": "Email Templates",
+      "item": [
+        { "name": "List Templates", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/emailTemplates", "host": ["{{baseUrl}}"], "path": ["api", "emailTemplates"] } } },
+        { "name": "Create Template", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Welcome Email\",\n  \"subject\": \"Welcome {{firstName}}! Thank you for joining\",\n  \"body\": \"Dear {{firstName}},\\n\\nWelcome to our platform!\\n\\nBest regards,\\nThe Team\",\n  \"category\": \"Transactional\"\n}" }, "url": { "raw": "{{baseUrl}}/api/emailTemplates", "host": ["{{baseUrl}}"], "path": ["api", "emailTemplates"] } } }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        { "name": "List Notifications", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/notifications?page=1&size=20&read=false", "host": ["{{baseUrl}}"], "path": ["api", "notifications"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "read", "value": "false" }] } } },
+        { "name": "Create Notification", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"userId\": \"USER_ID\",\n  \"title\": \"New Lead Assigned\",\n  \"message\": \"A new lead has been assigned to you\",\n  \"type\": \"INFO\",\n  \"category\": \"LEAD\"\n}" }, "url": { "raw": "{{baseUrl}}/api/notifications", "host": ["{{baseUrl}}"], "path": ["api", "notifications"] } } }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        { "name": "List Comments", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/comments", "host": ["{{baseUrl}}"], "path": ["api", "comments"] } } },
+        { "name": "Create Comment", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"parentId\": \"TICKET_OR_TASK_ID\",\n  \"parentType\": \"ticket\",\n  \"content\": \"This issue has been resolved. Please verify.\"\n}" }, "url": { "raw": "{{baseUrl}}/api/comments", "host": ["{{baseUrl}}"], "path": ["api", "comments"] } } }
+      ]
+    },
+    {
+      "name": "Attachments",
+      "item": [
+        { "name": "Upload File", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": null }] }, "url": { "raw": "{{baseUrl}}/api/attachments/upload", "host": ["{{baseUrl}}"], "path": ["api", "attachments", "upload"] } } },
+        { "name": "Upload Multiple Files", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [{ "key": "files", "type": "file", "src": null }] }, "url": { "raw": "{{baseUrl}}/api/attachments/upload-multiple", "host": ["{{baseUrl}}"], "path": ["api", "attachments", "upload-multiple"] } } },
+        { "name": "Download Attachment", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/attachments/:id/download", "host": ["{{baseUrl}}"], "path": ["api", "attachments", ":id", "download"], "variable": [{ "key": "id", "value": "ATTACHMENT_ID" }] } } },
+        { "name": "Delete Attachment", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/attachments/:id", "host": ["{{baseUrl}}"], "path": ["api", "attachments", ":id"], "variable": [{ "key": "id", "value": "ATTACHMENT_ID" }] } } }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        { "name": "List Audit Logs", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/audit-logs?page=1&size=20&action=CREATE", "host": ["{{baseUrl}}"], "path": ["api", "audit-logs"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "action", "value": "CREATE" }] } } }
+      ]
+    },
+    {
+      "name": "Login History",
+      "item": [
+        { "name": "List Login History", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/login-history?page=1&size=20&status=SUCCESS", "host": ["{{baseUrl}}"], "path": ["api", "login-history"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "20" }, { "key": "status", "value": "SUCCESS" }] } } }
+      ]
+    },
+    {
+      "name": "Bulk Operations",
+      "item": [
+        { "name": "Bulk Delete", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ids\": [\"id1\", \"id2\", \"id3\"],\n  \"action\": \"delete\"\n}" }, "url": { "raw": "{{baseUrl}}/api/bulk/customers", "host": ["{{baseUrl}}"], "path": ["api", "bulk", "customers"] } } },
+        { "name": "Bulk Update", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ids\": [\"id1\", \"id2\"],\n  \"action\": \"update\",\n  \"data\": {\"status\": \"ACTIVE\"}\n}" }, "url": { "raw": "{{baseUrl}}/api/bulk/tasks", "host": ["{{baseUrl}}"], "path": ["api", "bulk", "tasks"] } } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "crm-mock-backend",
+  "version": "1.0.0",
+  "description": "Production-grade Mock CRM Backend for API Automation Testing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed/seed.js",
+    "dev": "node server.js",
+    "swagger": "node -e \"console.log('Swagger available at /api-docs')\""
+  },
+  "keywords": [
+    "crm",
+    "mock",
+    "api",
+    "automation",
+    "testing",
+    "restassured"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@faker-js/faker": "^8.0.2",
+    "bcryptjs": "^2.4.3",
+    "chalk": "^4.1.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0",
+    "uuid": "^9.0.0",
+    "xlsx": "^0.18.5",
+    "yaml": "^2.3.4"
+  }
+}

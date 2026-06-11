@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": ["customerId", "items", "total"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "orderNumber": { "type": "string" },
+    "customerId": { "type": "string" },
+    "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED", "RETURNED", "REFUNDED"] },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productId": { "type": "string" },
+          "productName": { "type": "string" },
+          "sku": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "unitPrice": { "type": "number" },
+          "discount": { "type": "number" },
+          "tax": { "type": "number" },
+          "totalPrice": { "type": "number" }
+        }
+      }
+    },
+    "shippingAddress": { "type": "object" },
+    "billingAddress": { "type": "object" },
+    "paymentMethod": { "type": "string" },
+    "paymentStatus": { "type": "string" },
+    "subtotal": { "type": "number" },
+    "discount": { "type": "number" },
+    "tax": { "type": "number" },
+    "shippingCost": { "type": "number" },
+    "total": { "type": "number" },
+    "currency": { "type": "string" },
+    "notes": { "type": "string" },
+    "trackingNumber": { "type": "string" },
+    "shippedDate": { "type": "string", "format": "date-time" },
+    "deliveredDate": { "type": "string", "format": "date-time" },
+    "createdBy": { "type": "string" },
+    "modifiedBy": { "type": "string" },
+    "createdDate": { "type": "string", "format": "date-time" },
+    "modifiedDate": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer" }
+  }
+}

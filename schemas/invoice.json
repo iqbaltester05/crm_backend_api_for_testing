@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "required": ["customerId", "orderId", "total", "dueDate"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "invoiceNumber": { "type": "string" },
+    "customerId": { "type": "string" },
+    "orderId": { "type": "string" },
+    "status": { "type": "string", "enum": ["DRAFT", "SENT", "PAID", "PARTIALLY_PAID", "OVERDUE", "CANCELLED", "REFUNDED", "WRITTEN_OFF"] },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "unitPrice": { "type": "number" },
+          "discount": { "type": "number" },
+          "tax": { "type": "number" },
+          "total": { "type": "number" }
+        }
+      }
+    },
+    "subtotal": { "type": "number" },
+    "discount": { "type": "number" },
+    "tax": { "type": "number" },
+    "gst": { "type": "number" },
+    "cgst": { "type": "number" },
+    "sgst": { "type": "number" },
+    "igst": { "type": "number" },
+    "total": { "type": "number" },
+    "amountPaid": { "type": "number" },
+    "amountDue": { "type": "number" },
+    "currency": { "type": "string" },
+    "issueDate": { "type": "string", "format": "date" },
+    "dueDate": { "type": "string", "format": "date" },
+    "paidDate": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" },
+    "terms": { "type": "string" },
+    "createdBy": { "type": "string" },
+    "modifiedBy": { "type": "string" },
+    "createdDate": { "type": "string", "format": "date-time" },
+    "modifiedDate": { "type": "string", "format": "date-time" },
+    "version": { "type": "integer" }
+  }
+}
