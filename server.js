@@ -9,7 +9,9 @@ const multer = require('multer');
 const swaggerUi = require('swagger-ui-express');
 const YAML = require('yaml');
 
-const { authenticate, requireRole, generateTokens, tokens, JWT_SECRET } = require('./middleware/auth');
+const { authenticate, requireRole, generateTokens, tokens, JWT_SECRET,
+  generateOAuthAccessToken,
+  oauthClients, CONSUMER_KEY, CONSUMER_SECRET } = require('./middleware/auth');
 const logger = require('./middleware/logger');
 const { validate, schemas } = require('./middleware/validation');
 const { paginate, paginatedResponse } = require('./middleware/pagination');
@@ -60,6 +62,10 @@ loadDatabase();
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true }));
+app.use((req, res, next) => {
+  req.app.locals.db = db;
+  next();
+});
 app.use(logger);
 app.use(authenticate);
 
@@ -385,7 +391,126 @@ app.post('/api/reset-password', (req, res) => {
     saveDatabase();
     res.json({ data: null, message: 'Password reset successfully', timestamp: now() });
   } catch (err) {
-    res.status(400).json(errorResponse(400, 'Bad Request', 'Invalid or expired reset token', req));
+    res.status(500).json(errorResponse(500, 'Internal Server Error', err.message, req));
+  }
+});
+
+// ─── OAUTH 2.0 / KEYCLOAK-STYLE TOKEN ENDPOINT ──────────────────────────────
+
+app.post('/api/oauth/token', (req, res) => {
+  try {
+    const contentType = req.headers['content-type'] || '';
+    let grant_type, client_id, client_secret, username, password, refresh_token, scope;
+
+    if (contentType.includes('application/x-www-form-urlencoded')) {
+      grant_type = req.body.grant_type;
+      client_id = req.body.client_id;
+      client_secret = req.body.client_secret;
+      username = req.body.username;
+      password = req.body.password;
+      refresh_token = req.body.refresh_token;
+      scope = req.body.scope;
+    } else {
+      grant_type = req.body.grant_type || 'password';
+      client_id = req.body.client_id || req.body.consumerKey;
+      client_secret = req.body.client_secret || req.body.consumerSecret;
+      username = req.body.username;
+      password = req.body.password;
+      refresh_token = req.body.refresh_token;
+      scope = req.body.scope;
+    }
+
+    if (!grant_type) {
+      return res.status(400).json({ error: 'invalid_request', error_description: 'Missing grant_type' });
+    }
+
+    // Validate client credentials if provided
+    if (client_id || client_secret) {
+      const cId = client_id || CONSUMER_KEY;
+      const cSecret = client_secret || CONSUMER_SECRET;
+      const client = oauthClients[cId];
+      if (!client || client.consumerSecret !== cSecret) {
+        return res.status(401).json({ error: 'unauthorized_client', error_description: 'Invalid client credentials' });
+      }
+    }
+
+    if (grant_type === 'password') {
+      if (!username || !password) {
+        return res.status(400).json({ error: 'invalid_request', error_description: 'Missing username or password' });
+      }
+      const user = (db.users || []).find(u => u.username === username || u.email === username);
+      if (!user || !bcrypt.compareSync(password, user.password)) {
+        return res.status(401).json({ error: 'invalid_grant', error_description: 'Invalid username or password' });
+      }
+      if (user.status === 'SUSPENDED' || user.status === 'LOCKED') {
+        return res.status(403).json({ error: 'invalid_grant', error_description: 'Account is suspended or locked' });
+      }
+      const oauthResult = generateOAuthAccessToken(user);
+      const jwtResult = generateTokens(user);
+      return res.json({
+        access_token: jwtResult.accessToken,
+        expires_in: jwtResult.expiresIn,
+        refresh_expires_in: 0,
+        refresh_token: jwtResult.refreshToken,
+        token_type: 'Bearer',
+        'not-before-policy': 0,
+        session_state: uuidv4().slice(0, 8),
+        scope: scope || 'openid profile email',
+        oauth_token: oauthResult.oauthToken,
+        oauth_token_secret: oauthResult.oauthTokenSecret
+      });
+    }
+
+    if (grant_type === 'refresh_token') {
+      if (!refresh_token) {
+        return res.status(400).json({ error: 'invalid_request', error_description: 'Missing refresh_token' });
+      }
+      const stored = tokens[refresh_token];
+      if (!stored || stored.expiresAt < Date.now()) {
+        return res.status(401).json({ error: 'invalid_grant', error_description: 'Invalid or expired refresh token' });
+      }
+      const user = (db.users || []).find(u => u.id === stored.userId);
+      if (!user) {
+        return res.status(401).json({ error: 'invalid_grant', error_description: 'User not found' });
+      }
+      const jwtResult = generateTokens(user);
+      return res.json({
+        access_token: jwtResult.accessToken,
+        expires_in: jwtResult.expiresIn,
+        refresh_expires_in: 0,
+        refresh_token: jwtResult.refreshToken,
+        token_type: 'Bearer',
+        'not-before-policy': 0,
+        session_state: uuidv4().slice(0, 8),
+        scope: scope || 'openid profile email'
+      });
+    }
+
+    if (grant_type === 'client_credentials') {
+      if (!client_id) {
+        return res.status(400).json({ error: 'invalid_request', error_description: 'Missing client_id' });
+      }
+      const client = oauthClients[client_id];
+      if (!client) {
+        return res.status(401).json({ error: 'unauthorized_client', error_description: 'Unknown client' });
+      }
+      const adminUser = (db.users || []).find(u => u.role === 'ADMIN');
+      const jwtResult = adminUser ? generateTokens(adminUser) : { accessToken: '', refreshToken: '', expiresIn: 0 };
+      return res.json({
+        access_token: jwtResult.accessToken,
+        expires_in: jwtResult.expiresIn,
+        refresh_expires_in: 0,
+        refresh_token: jwtResult.refreshToken,
+        token_type: 'Bearer',
+        'not-before-policy': 0,
+        session_state: uuidv4().slice(0, 8),
+        scope: scope || 'openid profile email'
+      });
+    }
+
+    return res.status(400).json({ error: 'unsupported_grant_type', error_description: `Grant type '${grant_type}' not supported` });
+  } catch (err) {
+    res.status(500).json({ error: 'server_error', error_description: err.message });
   }
 });
 

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: CRM Mock Backend API
-  description: Production-grade mock CRM backend for API automation testing. Supports 200+ REST endpoints for practicing RestAssured + Cucumber automation frameworks.
+  description: Production-grade mock CRM backend for API automation testing. Supports OAuth 1.0 and JWT authentication with 200+ REST endpoints for practicing RestAssured + Cucumber automation frameworks.
   version: 1.0.0
   contact:
     name: API Support
@@ -21,159 +21,446 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    OAuth1:
+      type: http
+      scheme: oauth
+      description: OAuth 1.0 Authorization header - `OAuth oauth_consumer_key="...", oauth_token="...", oauth_signature_method="HMAC-SHA1", oauth_timestamp="...", oauth_nonce="...", oauth_signature="..."`
 
   schemas:
     Error:
       type: object
       properties:
-        timestamp: { type: string, format: date-time }
-        status: { type: integer }
-        error: { type: string }
-        message: { type: string }
-        path: { type: string }
-        traceId: { type: string, format: uuid }
+        timestamp: { type: string, format: date-time, example: "2024-01-15T10:30:00.000Z" }
+        status: { type: integer, example: 404 }
+        error: { type: string, example: "Not Found" }
+        message: { type: string, example: "Resource not found" }
+        path: { type: string, example: "/api/customers/123" }
+        traceId: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440000" }
 
     Pagination:
       type: object
       properties:
-        page: { type: integer }
-        size: { type: integer }
-        totalElements: { type: integer }
-        totalPages: { type: integer }
-        offset: { type: integer }
-        sort: { type: string }
-        order: { type: string }
-        first: { type: boolean }
-        last: { type: boolean }
-        empty: { type: boolean }
+        page: { type: integer, example: 1 }
+        size: { type: integer, example: 20 }
+        totalElements: { type: integer, example: 500 }
+        totalPages: { type: integer, example: 25 }
+        offset: { type: integer, example: 0 }
+        sort: { type: string, example: "createdDate" }
+        order: { type: string, enum: [asc, desc], example: "desc" }
+        first: { type: boolean, example: true }
+        last: { type: boolean, example: false }
+        empty: { type: boolean, example: false }
 
     User:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        username: { type: string }
-        email: { type: string, format: email }
-        firstName: { type: string }
-        lastName: { type: string }
-        role: { type: string, enum: [ADMIN, MANAGER, SALES_REP, SUPPORT, VIEWER] }
-        department: { type: string }
-        status: { type: string, enum: [ACTIVE, INACTIVE, SUSPENDED, LOCKED] }
-        createdDate: { type: string, format: date-time }
-        modifiedDate: { type: string, format: date-time }
-        version: { type: integer }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440001" }
+        username: { type: string, example: "jdoe" }
+        email: { type: string, format: email, example: "john.doe@example.com" }
+        firstName: { type: string, example: "John" }
+        lastName: { type: string, example: "Doe" }
+        role: { type: string, enum: [ADMIN, MANAGER, SALES_REP, SUPPORT, VIEWER], example: "SALES_REP" }
+        department: { type: string, example: "Sales" }
+        status: { type: string, enum: [ACTIVE, INACTIVE, SUSPENDED, LOCKED], example: "ACTIVE" }
+        phone: { type: string, example: "+1-555-0123" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Customer:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        email: { type: string }
-        phone: { type: string }
-        company: { type: string }
-        industry: { type: string }
-        status: { type: string, enum: [ACTIVE, INACTIVE, LEAD, VIP, BLOCKED] }
-        source: { type: string }
-        ownerId: { type: string }
-        createdDate: { type: string, format: date-time }
-        modifiedDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440002" }
+        name: { type: string, example: "Acme Corporation" }
+        email: { type: string, example: "contact@acme.com" }
+        phone: { type: string, example: "+1-555-0199" }
+        company: { type: string, example: "Acme Corporation" }
+        industry: { type: string, example: "Technology" }
+        status: { type: string, enum: [ACTIVE, INACTIVE, LEAD, VIP, BLOCKED], example: "ACTIVE" }
+        source: { type: string, example: "website" }
+        ownerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        website: { type: string, example: "https://acme.com" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Lead:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        firstName: { type: string }
-        lastName: { type: string }
-        email: { type: string }
-        phone: { type: string }
-        company: { type: string }
-        source: { type: string }
-        status: { type: string, enum: [NEW, CONTACTED, QUALIFIED, PROPOSAL, NEGOTIATION, WON, LOST, DISQUALIFIED] }
-        owner: { type: string }
-        expectedRevenue: { type: number }
-        score: { type: integer }
-        convertedToCustomerId: { type: string }
-        createdDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440003" }
+        firstName: { type: string, example: "Jane" }
+        lastName: { type: string, example: "Smith" }
+        email: { type: string, example: "jane.smith@example.com" }
+        phone: { type: string, example: "+1-555-0144" }
+        company: { type: string, example: "TechStart Inc" }
+        source: { type: string, example: "referral" }
+        status: { type: string, enum: [NEW, CONTACTED, QUALIFIED, PROPOSAL, NEGOTIATION, WON, LOST, DISQUALIFIED], example: "NEW" }
+        owner: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        expectedRevenue: { type: number, example: 50000 }
+        score: { type: integer, example: 85 }
+        convertedToCustomerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Order:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        orderNumber: { type: string }
-        customerId: { type: string }
-        status: { type: string }
-        items: { type: array, items: { $ref: '#/components/schemas/OrderItem' } }
-        subtotal: { type: number }
-        discount: { type: number }
-        tax: { type: number }
-        total: { type: number }
-        createdDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440004" }
+        orderNumber: { type: string, example: "ORD-2024-0001" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        status: { type: string, enum: [PENDING, CONFIRMED, PROCESSING, SHIPPED, DELIVERED, CANCELLED, REFUNDED], example: "PENDING" }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/OrderItem' }
+        subtotal: { type: number, example: 1000.00 }
+        discount: { type: number, example: 50.00 }
+        tax: { type: number, example: 95.00 }
+        total: { type: number, example: 1045.00 }
+        createdDate: { type: string, format: date-time, example: "2024-01-10T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-12T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     OrderItem:
       type: object
       properties:
-        productId: { type: string }
-        productName: { type: string }
-        quantity: { type: integer }
-        unitPrice: { type: number }
-        discount: { type: number }
-        tax: { type: number }
-        totalPrice: { type: number }
+        productId: { type: string, example: "550e8400-e29b-41d4-a716-446655440005" }
+        productName: { type: string, example: "Widget Pro" }
+        quantity: { type: integer, example: 10 }
+        unitPrice: { type: number, example: 100.00 }
+        discount: { type: number, example: 5.00 }
+        tax: { type: number, example: 9.50 }
+        totalPrice: { type: number, example: 104.50 }
 
     Invoice:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        invoiceNumber: { type: string }
-        customerId: { type: string }
-        status: { type: string }
-        total: { type: number }
-        amountPaid: { type: number }
-        amountDue: { type: number }
-        issueDate: { type: string, format: date }
-        dueDate: { type: string, format: date }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440006" }
+        invoiceNumber: { type: string, example: "INV-2024-0001" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        status: { type: string, enum: [DRAFT, SENT, PAID, PARTIALLY_PAID, OVERDUE, CANCELLED, REFUNDED], example: "PAID" }
+        total: { type: number, example: 1045.00 }
+        amountPaid: { type: number, example: 1045.00 }
+        amountDue: { type: number, example: 0.00 }
+        issueDate: { type: string, format: date, example: "2024-01-10" }
+        dueDate: { type: string, format: date, example: "2024-02-10" }
+        createdDate: { type: string, format: date-time, example: "2024-01-10T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Product:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        sku: { type: string }
-        category: { type: string }
-        price: { type: number }
-        stock: { type: integer }
-        status: { type: string }
-        createdDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440005" }
+        name: { type: string, example: "Widget Pro" }
+        sku: { type: string, example: "WGT-PRO-001" }
+        category: { type: string, example: "Electronics" }
+        price: { type: number, example: 100.00 }
+        cost: { type: number, example: 60.00 }
+        stock: { type: integer, example: 500 }
+        status: { type: string, enum: [ACTIVE, INACTIVE, DISCONTINUED], example: "ACTIVE" }
+        description: { type: string, example: "High-quality widget for professional use" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Contact:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440007" }
+        firstName: { type: string, example: "Alice" }
+        lastName: { type: string, example: "Johnson" }
+        email: { type: string, example: "alice.johnson@acme.com" }
+        phone: { type: string, example: "+1-555-0177" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        title: { type: string, example: "CTO" }
+        department: { type: string, example: "Engineering" }
+        isPrimary: { type: boolean, example: true }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Address:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440008" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        addressLine1: { type: string, example: "123 Main Street" }
+        addressLine2: { type: string, example: "Suite 400" }
+        city: { type: string, example: "San Francisco" }
+        state: { type: string, example: "CA" }
+        country: { type: string, example: "USA" }
+        zipCode: { type: string, example: "94105" }
+        type: { type: string, enum: [BILLING, SHIPPING, OFFICE], example: "BILLING" }
+        isDefault: { type: boolean, example: true }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+
+    Note:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440009" }
+        title: { type: string, example: "Follow-up call notes" }
+        content: { type: string, example: "Discussed product requirements and timeline. Customer interested in Q2 pilot." }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        createdBy: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T10:30:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T10:30:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Activity:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440010" }
+        subject: { type: string, example: "Product Demo Call" }
+        description: { type: string, example: "Demonstrated new features to the client team" }
+        type: { type: string, enum: [CALL, MEETING, EMAIL, TASK, NOTE], example: "CALL" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        assignedTo: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        status: { type: string, enum: [PLANNED, COMPLETED, CANCELLED], example: "COMPLETED" }
+        startDate: { type: string, format: date-time, example: "2024-01-15T14:00:00.000Z" }
+        endDate: { type: string, format: date-time, example: "2024-01-15T15:00:00.000Z" }
+        createdDate: { type: string, format: date-time, example: "2024-01-14T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Ticket:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        ticketNumber: { type: string }
-        subject: { type: string }
-        status: { type: string }
-        priority: { type: string }
-        customerId: { type: string }
-        assignee: { type: string }
-        createdDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440011" }
+        ticketNumber: { type: string, example: "TKT-2024-0001" }
+        subject: { type: string, example: "Login issue with dashboard" }
+        description: { type: string, example: "User unable to access the analytics dashboard after password reset" }
+        status: { type: string, enum: [OPEN, IN_PROGRESS, WAITING_ON_CUSTOMER, RESOLVED, CLOSED, ESCALATED], example: "OPEN" }
+        priority: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL], example: "HIGH" }
+        category: { type: string, example: "technical" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        customerName: { type: string, example: "Acme Corporation" }
+        customerEmail: { type: string, example: "contact@acme.com" }
+        assignee: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        escalationLevel: { type: integer, example: 0 }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T08:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-15T08:00:00.000Z" }
+        version: { type: integer, example: 1 }
 
     Task:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        title: { type: string }
-        status: { type: string }
-        priority: { type: string }
-        assignee: { type: string }
-        dueDate: { type: string, format: date-time }
-        createdDate: { type: string, format: date-time }
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440012" }
+        title: { type: string, example: "Prepare quarterly report" }
+        description: { type: string, example: "Compile sales data for Q1 review meeting" }
+        status: { type: string, enum: [TODO, IN_PROGRESS, DONE, CANCELLED], example: "TODO" }
+        priority: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL], example: "HIGH" }
+        assignee: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        assigneeName: { type: string, example: "John Doe" }
+        dueDate: { type: string, format: date-time, example: "2024-02-01T00:00:00.000Z" }
+        completedDate: { type: string, format: date-time, example: null }
+        createdDate: { type: string, format: date-time, example: "2024-01-10T00:00:00.000Z" }
+        modifiedDate: { type: string, format: date-time, example: "2024-01-10T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Payment:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440013" }
+        paymentNumber: { type: string, example: "PAY-2024-0001" }
+        transactionId: { type: string, example: "txn_8sd7f89sdf" }
+        invoiceId: { type: string, example: "550e8400-e29b-41d4-a716-446655440006" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        amount: { type: number, example: 1045.00 }
+        mode: { type: string, enum: [CREDIT_CARD, BANK_TRANSFER, CHECK, CASH, ONLINE], example: "CREDIT_CARD" }
+        status: { type: string, enum: [PENDING, COMPLETED, FAILED, REFUNDED], example: "COMPLETED" }
+        paymentDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Opportunity:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440014" }
+        name: { type: string, example: "Enterprise License Deal" }
+        customerName: { type: string, example: "Acme Corporation" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        stage: { type: string, enum: [PROSPECTING, QUALIFICATION, NEEDS_ANALYSIS, PROPOSAL, NEGOTIATION, CLOSED_WON, CLOSED_LOST], example: "PROPOSAL" }
+        amount: { type: number, example: 100000 }
+        probability: { type: integer, example: 60 }
+        owner: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Quote:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440015" }
+        quoteNumber: { type: string, example: "QTE-2024-0001" }
+        customerName: { type: string, example: "Acme Corporation" }
+        customerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        status: { type: string, enum: [DRAFT, SENT, ACCEPTED, REJECTED, EXPIRED], example: "SENT" }
+        total: { type: number, example: 1045.00 }
+        validUntil: { type: string, format: date, example: "2024-02-15" }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Shipment:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440016" }
+        shipmentNumber: { type: string, example: "SHP-2024-0001" }
+        orderNumber: { type: string, example: "ORD-2024-0001" }
+        trackingNumber: { type: string, example: "1Z999AA10123456784" }
+        carrier: { type: string, example: "UPS" }
+        status: { type: string, enum: [PENDING, PICKED, SHIPPED, IN_TRANSIT, DELIVERED, RETURNED], example: "SHIPPED" }
+        estimatedDelivery: { type: string, format: date, example: "2024-01-20" }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Campaign:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440017" }
+        name: { type: string, example: "Q1 Email Campaign" }
+        type: { type: string, enum: [EMAIL, SOCIAL, ADS, EVENT, WEBINAR], example: "EMAIL" }
+        status: { type: string, enum: [DRAFT, ACTIVE, PAUSED, COMPLETED, CANCELLED], example: "ACTIVE" }
+        budget: { type: number, example: 10000 }
+        spent: { type: number, example: 4500 }
+        startDate: { type: string, format: date, example: "2024-01-01" }
+        endDate: { type: string, format: date, example: "2024-03-31" }
+        createdDate: { type: string, format: date-time, example: "2023-12-15T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Meeting:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440018" }
+        title: { type: string, example: "Project Kickoff" }
+        description: { type: string, example: "Initial meeting to discuss project scope and timeline" }
+        startTime: { type: string, format: date-time, example: "2024-01-20T10:00:00.000Z" }
+        endTime: { type: string, format: date-time, example: "2024-01-20T11:00:00.000Z" }
+        attendees: { type: array, items: { type: string }, example: ["john@example.com", "jane@example.com"] }
+        location: { type: string, example: "Conference Room A" }
+        createdDate: { type: string, format: date-time, example: "2024-01-10T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    CalendarEvent:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440019" }
+        title: { type: string, example: "Team Standup" }
+        description: { type: string, example: "Daily team sync-up call" }
+        startDate: { type: string, format: date-time, example: "2024-01-16T09:00:00.000Z" }
+        endDate: { type: string, format: date-time, example: "2024-01-16T09:30:00.000Z" }
+        type: { type: string, example: "recurring" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Comment:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440020" }
+        content: { type: string, example: "This issue has been resolved in the latest deployment." }
+        parentId: { type: string, example: "550e8400-e29b-41d4-a716-446655440011" }
+        parentType: { type: string, enum: [task, ticket], example: "ticket" }
+        createdBy: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T12:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    EmailTemplate:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440021" }
+        name: { type: string, example: "Welcome Email" }
+        subject: { type: string, example: "Welcome to our platform!" }
+        body: { type: string, example: "<h1>Welcome!</h1><p>Thank you for joining...</p>" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Notification:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440022" }
+        title: { type: string, example: "New Lead Assigned" }
+        message: { type: string, example: "Lead Jane Smith has been assigned to you." }
+        recipientId: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        read: { type: boolean, example: false }
+        createdDate: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+
+    Attachment:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440023" }
+        originalName: { type: string, example: "report.pdf" }
+        filename: { type: string, example: "1705315200000-report.pdf" }
+        mimetype: { type: string, example: "application/pdf" }
+        size: { type: integer, example: 102400 }
+        path: { type: string, example: "/uploads/1705315200000-report.pdf" }
+        uploadedBy: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        uploadedAt: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+
+    AuditLog:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440024" }
+        action: { type: string, enum: [CREATE, UPDATE, DELETE, LOGIN, LOGOUT], example: "CREATE" }
+        resourceType: { type: string, example: "Customer" }
+        resourceId: { type: string, example: "550e8400-e29b-41d4-a716-446655440002" }
+        performedBy: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        details: { type: string, example: "Created new customer: Acme Corporation" }
+        timestamp: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+
+    LoginHistoryEntry:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440025" }
+        userId: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+        email: { type: string, example: "john.doe@example.com" }
+        ip: { type: string, example: "192.168.1.100" }
+        userAgent: { type: string, example: "Mozilla/5.0..." }
+        browser: { type: string, example: "Chrome" }
+        os: { type: string, example: "Linux" }
+        location: { type: string, example: "San Francisco, US" }
+        status: { type: string, enum: [SUCCESS, FAILED], example: "SUCCESS" }
+        loginTime: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+        logoutTime: { type: string, format: date-time, example: null }
+
+    Role:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440026" }
+        name: { type: string, example: "SALES_REP" }
+        description: { type: string, example: "Sales Representative role with lead management permissions" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+        version: { type: integer, example: 1 }
+
+    Permission:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440027" }
+        name: { type: string, example: "lead.create" }
+        description: { type: string, example: "Permission to create leads" }
+        resource: { type: string, example: "leads" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+
+    Department:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440028" }
+        name: { type: string, example: "Sales" }
+        code: { type: string, example: "SALES" }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
+
+    Team:
+      type: object
+      properties:
+        id: { type: string, format: uuid, example: "550e8400-e29b-41d4-a716-446655440029" }
+        name: { type: string, example: "Enterprise Sales" }
+        department: { type: string, example: "Sales" }
+        memberCount: { type: integer, example: 8 }
+        createdDate: { type: string, format: date-time, example: "2024-01-01T00:00:00.000Z" }
 
     LoginRequest:
       type: object
       required: [password]
       properties:
-        email: { type: string, format: email }
-        username: { type: string }
-        password: { type: string, format: password }
+        email: { type: string, format: email, example: "john.doe@example.com" }
+        username: { type: string, example: "jdoe" }
+        password: { type: string, format: password, example: "password123" }
 
     LoginResponse:
       type: object
@@ -181,11 +468,50 @@ components:
         data:
           type: object
           properties:
-            accessToken: { type: string }
-            refreshToken: { type: string }
-            expiresIn: { type: integer }
-            tokenType: { type: string }
+            accessToken: { type: string, example: "eyJhbGciOiJIUzI1NiIs..." }
+            refreshToken: { type: string, example: "550e8400-e29b-41d4-a716-446655440030" }
+            expiresIn: { type: integer, example: 3600 }
+            tokenType: { type: string, example: "Bearer" }
             user: { $ref: '#/components/schemas/User' }
+        message: { type: string, example: "Login successful" }
+        timestamp: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+
+    RefreshTokenRequest:
+      type: object
+      properties:
+        refreshToken: { type: string, example: "550e8400-e29b-41d4-a716-446655440030" }
+
+    RefreshTokenResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            accessToken: { type: string, example: "eyJhbGciOiJIUzI1NiIs..." }
+            refreshToken: { type: string, example: "550e8400-e29b-41d4-a716-446655440033" }
+            expiresIn: { type: integer, example: 3600 }
+            tokenType: { type: string, example: "Bearer" }
+        message: { type: string, example: "Token refreshed successfully" }
+        timestamp: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
+
+    ChangePasswordRequest:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword: { type: string, format: password, example: "password123" }
+        newPassword: { type: string, format: password, example: "newPassword456" }
+
+    ForgotPasswordRequest:
+      type: object
+      properties:
+        email: { type: string, format: email, example: "john.doe@example.com" }
+
+    ResetPasswordRequest:
+      type: object
+      required: [token, newPassword]
+      properties:
+        token: { type: string, example: "eyJhbGciOiJIUzI1NiIs..." }
+        newPassword: { type: string, format: password, example: "resetPassword789" }
 
     DashboardResponse:
       type: object
@@ -196,38 +522,126 @@ components:
             summary:
               type: object
               properties:
-                totalRevenue: { type: number }
-                totalCustomers: { type: integer }
-                totalLeads: { type: integer }
-                conversionRate: { type: number }
-                openTickets: { type: integer }
-                pendingTasks: { type: integer }
-            topSales: { type: array, items: { type: object } }
-            topProducts: { type: array, items: { type: object } }
-            monthlyRevenue: { type: array, items: { type: object } }
-            quarterlyRevenue: { type: array, items: { type: object } }
-            yearlyRevenue: { type: array, items: { type: object } }
+                totalRevenue: { type: number, example: 2500000.00 }
+                totalCustomers: { type: integer, example: 1000 }
+                totalLeads: { type: integer, example: 2000 }
+                conversionRate: { type: number, example: 25.5 }
+                openTickets: { type: integer, example: 45 }
+                pendingTasks: { type: integer, example: 128 }
+                totalOrders: { type: integer, example: 2000 }
+                totalProducts: { type: integer, example: 500 }
+                activeUsers: { type: integer, example: 450 }
+            topSales:
+              type: array
+              items:
+                type: object
+                properties:
+                  userId: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
+                  name: { type: string, example: "John Doe" }
+                  revenue: { type: number, example: 250000.00 }
+            topProducts:
+              type: array
+              items:
+                type: object
+                properties:
+                  name: { type: string, example: "Widget Pro" }
+                  quantity: { type: integer, example: 500 }
+            monthlyRevenue:
+              type: array
+              items:
+                type: object
+                properties:
+                  month: { type: string, example: "Jan" }
+                  revenue: { type: number, example: 210000.00 }
+            quarterlyRevenue:
+              type: array
+              items:
+                type: object
+                properties:
+                  quarter: { type: string, example: "Q1" }
+                  revenue: { type: number, example: 625000.00 }
+            yearlyRevenue:
+              type: array
+              items:
+                type: object
+                properties:
+                  year: { type: string, example: "2024" }
+                  revenue: { type: number, example: 2500000.00 }
+
+    BulkOperationRequest:
+      type: object
+      required: [ids, action]
+      properties:
+        ids:
+          type: array
+          items: { type: string }
+          example: ["550e8400-e29b-41d4-a716-446655440002", "550e8400-e29b-41d4-a716-446655440003"]
+        action:
+          type: string
+          enum: [delete, update]
+          example: "delete"
+        data:
+          type: object
+          example: { "status": "INACTIVE" }
+
+    BulkOperationResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            success:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: { type: string }
+                  action: { type: string }
+            failed:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: { type: string }
+                  reason: { type: string }
+        totalRequested: { type: integer, example: 2 }
+        successCount: { type: integer, example: 2 }
+        failedCount: { type: integer, example: 0 }
+        timestamp: { type: string, format: date-time, example: "2024-01-15T10:00:00.000Z" }
 
 security:
   - BearerAuth: []
 
 paths:
+  # ─── SYSTEM ────────────────────────────────────────────────────────────────
   /api/health:
     get:
       tags: [System]
-      summary: Health check
+      summary: Health check endpoint
+      description: Returns system health status with uptime, memory usage, and database record counts
+      security: []
       responses:
         '200':
-          description: System healthy
+          description: System is healthy
           content:
             application/json:
               schema:
                 type: object
+                properties:
+                  status: { type: string, example: "healthy" }
+                  uptime: { type: number, example: 3600.5 }
+                  timestamp: { type: string, format: date-time }
+                  database:
+                    type: object
+                    example: { "users": 500, "customers": 1000, "leads": 2000 }
 
+  # ─── AUTHENTICATION (JWT) ─────────────────────────────────────────────────
   /api/login:
     post:
       tags: [Authentication]
-      summary: Login with credentials
+      summary: Login with email/username and password
+      description: Authenticate user and receive JWT access token and refresh token
+      security: []
       requestBody:
         required: true
         content:
@@ -241,6 +655,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: Bad request - missing credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '401':
           description: Invalid credentials
           content:
@@ -251,125 +671,366 @@ paths:
   /api/logout:
     post:
       tags: [Authentication]
-      summary: Logout and invalidate token
-      responses:
-        '200':
-          description: Logout successful
-
-  /api/refresh-token:
-    post:
-      tags: [Authentication]
-      summary: Refresh access token
+      summary: Logout and invalidate refresh token
+      description: Invalidates the provided refresh token
+      security: []
       requestBody:
         content:
           application/json:
             schema:
               type: object
               properties:
-                refreshToken: { type: string }
+                refreshToken:
+                  type: string
+                  example: "550e8400-e29b-41d4-a716-446655440030"
       responses:
         '200':
-          description: Token refreshed
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: null, example: null }
+                  message: { type: string, example: "Logout successful" }
+                  timestamp: { type: string, format: date-time }
+
+  /api/refresh-token:
+    post:
+      tags: [Authentication]
+      summary: Refresh JWT access token
+      description: Exchange a valid refresh token for a new access/refresh token pair
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshTokenResponse'
+        '401':
+          description: Invalid or expired refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /api/me:
     get:
       tags: [Authentication]
       summary: Get current user profile
+      description: Returns the profile of the currently authenticated user
       responses:
         '200':
-          description: User profile
+          description: User profile retrieved
           content:
             application/json:
               schema:
                 type: object
                 properties:
                   data: { $ref: '#/components/schemas/User' }
+                  timestamp: { type: string, format: date-time }
+        '401':
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /api/change-password:
     post:
       tags: [Authentication]
-      summary: Change password
+      summary: Change current user password
+      description: Authenticated user can change their password by providing current and new password
       requestBody:
+        required: true
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                currentPassword: { type: string }
-                newPassword: { type: string }
+              $ref: '#/components/schemas/ChangePasswordRequest'
       responses:
         '200':
-          description: Password changed
+          description: Password changed successfully
+        '400':
+          description: Incorrect current password
+        '401':
+          description: Not authenticated
+        '422':
+          description: Password too short
 
   /api/forgot-password:
     post:
       tags: [Authentication]
-      summary: Request password reset
+      summary: Request password reset link
+      description: Request a password reset token via email (mock - always returns success)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
       responses:
         '200':
-          description: Reset link sent
+          description: Reset link sent if email exists
 
   /api/reset-password:
     post:
       tags: [Authentication]
-      summary: Reset password with token
+      summary: Reset password using reset token
+      description: Reset password using the token received via forgot-password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
       responses:
         '200':
-          description: Password reset
+          description: Password reset successfully
+        '400':
+          description: Invalid or expired token
 
+  # ─── OAUTH 1.0 ────────────────────────────────────────────────────────────
+  /api/oauth/token:
+    post:
+      tags: [OAuth 2.0]
+      summary: Get access token (Keycloak-style)
+      description: "Keycloak-compatible OAuth 2.0 token endpoint. Supports `grant_type=password` (username/password) and `grant_type=refresh_token`. Accepts `application/x-www-form-urlencoded` (preferred) or `application/json`. Returns a standard OAuth 2.0 response with Bearer JWT."
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                grant_type:
+                  type: string
+                  enum: [password, refresh_token, client_credentials]
+                  example: password
+                  description: OAuth 2.0 grant type
+                client_id:
+                  type: string
+                  example: crm-mock-consumer
+                  description: OAuth 2.0 client identifier
+                client_secret:
+                  type: string
+                  example: crm-mock-consumer-secret
+                  description: OAuth 2.0 client secret
+                username:
+                  type: string
+                  example: myrtle.streich1
+                  description: Username or email (for password grant)
+                password:
+                  type: string
+                  format: password
+                  example: password123
+                  description: User password (for password grant)
+                refresh_token:
+                  type: string
+                  example: "550e8400-e29b-41d4-a716-446655440030"
+                  description: Refresh token (for refresh_token grant)
+                scope:
+                  type: string
+                  example: openid profile email
+                  description: Requested scope
+          application/json:
+            schema:
+              type: object
+              properties:
+                grant_type:
+                  type: string
+                  enum: [password, refresh_token, client_credentials]
+                  example: password
+                client_id:
+                  type: string
+                  example: crm-mock-consumer
+                client_secret:
+                  type: string
+                  example: crm-mock-consumer-secret
+                username:
+                  type: string
+                  example: myrtle.streich1
+                password:
+                  type: string
+                  format: password
+                  example: password123
+                refresh_token:
+                  type: string
+                scope:
+                  type: string
+                  example: openid profile email
+      responses:
+        '200':
+          description: Token granted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIs..."
+                  expires_in:
+                    type: integer
+                    example: 3600
+                  refresh_expires_in:
+                    type: integer
+                    example: 0
+                  refresh_token:
+                    type: string
+                    example: "550e8400-e29b-41d4-a716-446655440030"
+                  token_type:
+                    type: string
+                    example: "Bearer"
+                  not-before-policy:
+                    type: integer
+                    example: 0
+                  session_state:
+                    type: string
+                    example: "a1b2c3d4"
+                  scope:
+                    type: string
+                    example: "openid profile email"
+                  oauth_token:
+                    type: string
+                    example: "550e8400-e29b-41d4-a716-446655440100"
+                    description: "OAuth 1.0 access token (for backward compat)"
+                  oauth_token_secret:
+                    type: string
+                    example: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
+                    description: "OAuth 1.0 token secret (for backward compat)"
+        '400':
+          description: Bad request (missing/invalid parameters)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: invalid_request
+                  error_description:
+                    type: string
+                    example: Missing grant_type
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: invalid_grant
+                  error_description:
+                    type: string
+                    example: Invalid username or password
+        '403':
+          description: Account suspended or locked
+
+  # ─── DASHBOARD ─────────────────────────────────────────────────────────────
   /api/dashboard:
     get:
       tags: [Dashboard]
-      summary: Get dashboard summary
+      summary: Get dashboard summary with KPIs
+      description: Returns aggregated sales data, revenue breakdown, top performers, and recent activities
       responses:
         '200':
-          description: Dashboard data
+          description: Dashboard data retrieved
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/DashboardResponse'
 
+  # ─── USERS ─────────────────────────────────────────────────────────────────
   /api/users:
     get:
       tags: [Users]
-      summary: List users with pagination, filtering, search
+      summary: List users with pagination and filtering
+      description: Retrieve paginated list of users with search, filter by status/role/department
       parameters:
-        - { name: page, in: query, schema: { type: integer, default: 1 } }
-        - { name: size, in: query, schema: { type: integer, default: 20 } }
-        - { name: sort, in: query, schema: { type: string, default: createdDate } }
-        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
-        - { name: search, in: query, schema: { type: string } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: role, in: query, schema: { type: string } }
-        - { name: department, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 }, description: "Page number" }
+        - { name: size, in: query, schema: { type: integer, default: 20 }, description: "Items per page (max 100)" }
+        - { name: sort, in: query, schema: { type: string, default: createdDate }, description: "Sort field" }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc }, description: "Sort order" }
+        - { name: search, in: query, schema: { type: string }, description: "Search across username, email, firstName, lastName, phone" }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: ACTIVE, INACTIVE, SUSPENDED, LOCKED" }
+        - { name: role, in: query, schema: { type: string }, description: "Filter by role: ADMIN, MANAGER, SALES_REP, SUPPORT, VIEWER" }
+        - { name: department, in: query, schema: { type: string }, description: "Filter by department" }
       responses:
         '200':
           description: Paginated users list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/User' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Users]
-      summary: Create user
+      summary: Create a new user
+      description: Create a new user with the provided data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
       responses:
         '201':
-          description: User created
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+                  message: { type: string, example: "users created successfully" }
 
   '/api/users/{id}':
     get:
       tags: [Users]
       summary: Get user by ID
       parameters:
-        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid }, example: "550e8400-e29b-41d4-a716-446655440001" }
       responses:
         '200':
           description: User details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+        '404':
+          description: User not found
     put:
       tags: [Users]
-      summary: Update user
+      summary: Update user completely
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
       responses:
         '200':
           description: User updated
     patch:
       tags: [Users]
-      summary: Partial update user
+      summary: Partially update user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
       responses:
         '200':
           description: User patched
@@ -380,39 +1041,74 @@ paths:
         '200':
           description: User deleted
 
+  # ─── CUSTOMERS ─────────────────────────────────────────────────────────────
   '/api/customers':
     get:
       tags: [Customers]
-      summary: List customers
+      summary: List customers with pagination and filtering
+      description: Retrieve paginated list of customers with search and status/industry filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: sort, in: query, schema: { type: string } }
-        - { name: search, in: query, schema: { type: string } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: industry, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: sort, in: query, schema: { type: string, default: createdDate } }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
+        - { name: search, in: query, schema: { type: string }, description: "Search by name, email, phone, company, industry" }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: ACTIVE, INACTIVE, LEAD, VIP, BLOCKED" }
+        - { name: industry, in: query, schema: { type: string }, description: "Filter by industry" }
       responses:
         '200':
-          description: Paginated customers
+          description: Paginated customers list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Customer' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Customers]
-      summary: Create customer
+      summary: Create a new customer
+      description: Create a new customer record
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
       responses:
         '201':
           description: Customer created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Customer' }
 
   '/api/customers/{id}':
     get:
       tags: [Customers]
       summary: Get customer by ID
       parameters:
-        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid }, example: "550e8400-e29b-41d4-a716-446655440002" }
       responses:
         '200':
           description: Customer details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Customer' }
+        '404':
+          description: Customer not found
     put:
       tags: [Customers]
       summary: Update customer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
       responses:
         '200':
           description: Customer updated
@@ -426,67 +1122,165 @@ paths:
   '/api/customers/{id}/full-profile':
     get:
       tags: [Customers]
-      summary: Get full customer profile with all nested resources
+      summary: Get full customer profile with nested resources
+      description: Returns customer with all associated contacts, addresses, notes, activities, orders, invoices, payments, and tickets
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Full customer profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      customer: { $ref: '#/components/schemas/Customer' }
+                      contacts: { type: array, items: { $ref: '#/components/schemas/Contact' } }
+                      addresses: { type: array, items: { $ref: '#/components/schemas/Address' } }
+                      notes: { type: array, items: { $ref: '#/components/schemas/Note' } }
+                      activities: { type: array, items: { $ref: '#/components/schemas/Activity' } }
+                      orders: { type: array, items: { $ref: '#/components/schemas/Order' } }
+                      invoices: { type: array, items: { $ref: '#/components/schemas/Invoice' } }
+                      payments: { type: array, items: { $ref: '#/components/schemas/Payment' } }
+                      tickets: { type: array, items: { $ref: '#/components/schemas/Ticket' } }
 
   '/api/customers/{id}/contacts':
     get:
       tags: [Customers]
-      summary: Get customer contacts
+      summary: Get contacts for a customer
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer contacts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Contact' } }
 
   '/api/customers/{id}/addresses':
     get:
       tags: [Customers]
-      summary: Get customer addresses
+      summary: Get addresses for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer addresses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Address' } }
+
+  '/api/customers/{id}/notes':
+    get:
+      tags: [Customers]
+      summary: Get notes for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Customer notes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Note' } }
+
+  '/api/customers/{id}/activities':
+    get:
+      tags: [Customers]
+      summary: Get activities for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Customer activities
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Activity' } }
 
   '/api/customers/{id}/orders':
     get:
       tags: [Customers]
-      summary: Get customer orders
+      summary: Get orders for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Order' } }
 
   '/api/customers/{id}/invoices':
     get:
       tags: [Customers]
-      summary: Get customer invoices
+      summary: Get invoices for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Invoice' } }
 
   '/api/customers/{id}/payments':
     get:
       tags: [Customers]
-      summary: Get customer payments
+      summary: Get payments for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Payment' } }
 
   '/api/customers/{id}/tickets':
     get:
       tags: [Customers]
-      summary: Get customer support tickets
+      summary: Get support tickets for a customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer tickets
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Ticket' } }
 
   '/api/customers/{id}/timeline':
     get:
       tags: [Customers]
-      summary: Get customer timeline
+      summary: Get customer timeline with all activities
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer timeline
@@ -495,24 +1289,49 @@ paths:
     get:
       tags: [Customers]
       summary: Get customer audit history
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Customer audit history
 
+  '/api/customers/{id}/documents':
+    get:
+      tags: [Customers]
+      summary: Get customer documents
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Customer documents
+
+  # ─── CONTACTS ──────────────────────────────────────────────────────────────
   '/api/contacts':
     get:
       tags: [Contacts]
-      summary: List contacts
+      summary: List contacts with pagination
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: search, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: search, in: query, schema: { type: string }, description: "Search by firstName, lastName, email, phone" }
       responses:
         '200':
           description: Paginated contacts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Contact' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Contacts]
-      summary: Create contact
+      summary: Create a new contact
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact'
       responses:
         '201':
           description: Contact created
@@ -526,9 +1345,20 @@ paths:
       responses:
         '200':
           description: Contact details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Contact' }
     put:
       tags: [Contacts]
       summary: Update contact
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact'
       responses:
         '200':
           description: Contact updated
@@ -539,16 +1369,32 @@ paths:
         '200':
           description: Contact deleted
 
+  # ─── ADDRESSES ─────────────────────────────────────────────────────────────
   '/api/addresses':
     get:
       tags: [Addresses]
       summary: List addresses
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated addresses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Address' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Addresses]
-      summary: Create address
+      summary: Create a new address
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Address'
       responses:
         '201':
           description: Address created
@@ -562,6 +1408,12 @@ paths:
       responses:
         '200':
           description: Address details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Address' }
     delete:
       tags: [Addresses]
       summary: Delete address
@@ -569,23 +1421,36 @@ paths:
         '200':
           description: Address deleted
 
+  # ─── LEADS ─────────────────────────────────────────────────────────────────
   '/api/leads':
     get:
       tags: [Leads]
       summary: List leads with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: search, in: query, schema: { type: string } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: source, in: query, schema: { type: string } }
-        - { name: owner, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: search, in: query, schema: { type: string }, description: "Search by firstName, lastName, email, phone, company" }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: NEW, CONTACTED, QUALIFIED, PROPOSAL, NEGOTIATION, WON, LOST, DISQUALIFIED" }
+        - { name: source, in: query, schema: { type: string }, description: "Filter by source" }
+        - { name: owner, in: query, schema: { type: string }, description: "Filter by owner ID" }
       responses:
         '200':
           description: Paginated leads
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Lead' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Leads]
-      summary: Create lead
+      summary: Create a new lead
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lead'
       responses:
         '201':
           description: Lead created
@@ -599,20 +1464,56 @@ paths:
       responses:
         '200':
           description: Lead details
-
-  '/api/leads/{id}/assign':
-    post:
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Lead' }
+    put:
       tags: [Leads]
-      summary: Assign lead to user
-      parameters:
-        - { name: id, in: path, required: true, schema: { type: string } }
+      summary: Update lead
       requestBody:
         content:
           application/json:
             schema:
+              $ref: '#/components/schemas/Lead'
+      responses:
+        '200':
+          description: Lead updated
+    patch:
+      tags: [Leads]
+      summary: Partially update lead
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lead'
+      responses:
+        '200':
+          description: Lead patched
+    delete:
+      tags: [Leads]
+      summary: Delete lead
+      responses:
+        '200':
+          description: Lead deleted
+
+  '/api/leads/{id}/assign':
+    post:
+      tags: [Leads]
+      summary: Assign lead to a user
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
               type: object
+              required: [ownerId]
               properties:
-                ownerId: { type: string }
+                ownerId: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
       responses:
         '200':
           description: Lead assigned
@@ -621,25 +1522,38 @@ paths:
     post:
       tags: [Leads]
       summary: Convert lead to customer
+      description: Converts a qualified lead into a customer and marks the lead as WON
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Lead converted to customer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      lead: { $ref: '#/components/schemas/Lead' }
+                      customer: { $ref: '#/components/schemas/Customer' }
 
   '/api/leads/{id}/merge':
     post:
       tags: [Leads]
-      summary: Merge leads
+      summary: Merge two leads
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               type: object
+              required: [targetLeadId]
               properties:
-                targetLeadId: { type: string }
+                targetLeadId: { type: string, example: "550e8400-e29b-41d4-a716-446655440003" }
       responses:
         '200':
           description: Leads merged
@@ -647,17 +1561,27 @@ paths:
   '/api/leads/{id}/duplicate-check':
     get:
       tags: [Leads]
-      summary: Check for duplicate leads
+      summary: Check for duplicate leads by email/phone
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Duplicate check result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      isDuplicate: { type: boolean }
+                      duplicates: { type: array, items: { $ref: '#/components/schemas/Lead' } }
 
   '/api/leads/{id}/timeline':
     get:
       tags: [Leads]
-      summary: Get lead timeline
+      summary: Get lead timeline with activities and notes
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
@@ -667,23 +1591,39 @@ paths:
   '/api/leads/{id}/history':
     get:
       tags: [Leads]
-      summary: Get lead history
+      summary: Get lead audit history
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Lead history
 
+  # ─── OPPORTUNITIES ────────────────────────────────────────────────────────
   '/api/opportunities':
     get:
       tags: [Opportunities]
       summary: List opportunities
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated opportunities
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Opportunity' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Opportunities]
       summary: Create opportunity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
       responses:
         '201':
           description: Opportunity created
@@ -697,9 +1637,20 @@ paths:
       responses:
         '200':
           description: Opportunity details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Opportunity' }
     put:
       tags: [Opportunities]
       summary: Update opportunity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
       responses:
         '200':
           description: Opportunity updated
@@ -710,21 +1661,34 @@ paths:
         '200':
           description: Opportunity deleted
 
+  # ─── PRODUCTS ──────────────────────────────────────────────────────────────
   '/api/products':
     get:
       tags: [Products]
-      summary: List products
+      summary: List products with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: category, in: query, schema: { type: string } }
-        - { name: search, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: category, in: query, schema: { type: string }, description: "Filter by category" }
+        - { name: search, in: query, schema: { type: string }, description: "Search by name, sku, category" }
       responses:
         '200':
           description: Paginated products
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Product' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Products]
-      summary: Create product
+      summary: Create a new product
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
       responses:
         '201':
           description: Product created
@@ -738,9 +1702,20 @@ paths:
       responses:
         '200':
           description: Product details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Product' }
     put:
       tags: [Products]
       summary: Update product
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
       responses:
         '200':
           description: Product updated
@@ -751,16 +1726,32 @@ paths:
         '200':
           description: Product deleted
 
+  # ─── QUOTES ────────────────────────────────────────────────────────────────
   '/api/quotes':
     get:
       tags: [Quotes]
       summary: List quotes
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated quotes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Quote' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Quotes]
-      summary: Create quote
+      summary: Create a new quote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quote'
       responses:
         '201':
           description: Quote created
@@ -774,9 +1765,20 @@ paths:
       responses:
         '200':
           description: Quote details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Quote' }
     put:
       tags: [Quotes]
       summary: Update quote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quote'
       responses:
         '200':
           description: Quote updated
@@ -787,21 +1789,34 @@ paths:
         '200':
           description: Quote deleted
 
+  # ─── ORDERS ────────────────────────────────────────────────────────────────
   '/api/orders':
     get:
       tags: [Orders]
       summary: List orders with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: search, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: PENDING, CONFIRMED, PROCESSING, SHIPPED, DELIVERED, CANCELLED, REFUNDED" }
+        - { name: search, in: query, schema: { type: string }, description: "Search by orderNumber, customerId" }
       responses:
         '200':
           description: Paginated orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Order' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Orders]
-      summary: Create order
+      summary: Create a new order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
       responses:
         '201':
           description: Order created
@@ -815,9 +1830,20 @@ paths:
       responses:
         '200':
           description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Order' }
     put:
       tags: [Orders]
       summary: Update order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
       responses:
         '200':
           description: Order updated
@@ -828,16 +1854,32 @@ paths:
         '200':
           description: Order deleted
 
+  # ─── SHIPMENTS ────────────────────────────────────────────────────────────
   '/api/shipments':
     get:
       tags: [Shipments]
       summary: List shipments
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated shipments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Shipment' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Shipments]
-      summary: Create shipment
+      summary: Create a new shipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Shipment'
       responses:
         '201':
           description: Shipment created
@@ -851,9 +1893,20 @@ paths:
       responses:
         '200':
           description: Shipment details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Shipment' }
     put:
       tags: [Shipments]
       summary: Update shipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Shipment'
       responses:
         '200':
           description: Shipment updated
@@ -864,20 +1917,33 @@ paths:
         '200':
           description: Shipment deleted
 
+  # ─── INVOICES ──────────────────────────────────────────────────────────────
   '/api/invoices':
     get:
       tags: [Invoices]
-      summary: List invoices
+      summary: List invoices with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: status, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: DRAFT, SENT, PAID, PARTIALLY_PAID, OVERDUE, CANCELLED, REFUNDED" }
       responses:
         '200':
           description: Paginated invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Invoice' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Invoices]
-      summary: Create invoice
+      summary: Create a new invoice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invoice'
       responses:
         '201':
           description: Invoice created
@@ -891,9 +1957,20 @@ paths:
       responses:
         '200':
           description: Invoice details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Invoice' }
     put:
       tags: [Invoices]
       summary: Update invoice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invoice'
       responses:
         '200':
           description: Invoice updated
@@ -904,21 +1981,34 @@ paths:
         '200':
           description: Invoice deleted
 
+  # ─── PAYMENTS ──────────────────────────────────────────────────────────────
   '/api/payments':
     get:
       tags: [Payments]
-      summary: List payments
+      summary: List payments with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: mode, in: query, schema: { type: string } }
-        - { name: status, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: mode, in: query, schema: { type: string }, description: "Filter by payment mode: CREDIT_CARD, BANK_TRANSFER, CHECK, CASH, ONLINE" }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: PENDING, COMPLETED, FAILED, REFUNDED" }
       responses:
         '200':
           description: Paginated payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Payment' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Payments]
-      summary: Record payment
+      summary: Record a new payment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
       responses:
         '201':
           description: Payment recorded
@@ -932,23 +2022,42 @@ paths:
       responses:
         '200':
           description: Payment details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Payment' }
 
+  # ─── TASKS ─────────────────────────────────────────────────────────────────
   '/api/tasks':
     get:
       tags: [Tasks]
-      summary: List tasks
+      summary: List tasks with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: priority, in: query, schema: { type: string } }
-        - { name: assignee, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: TODO, IN_PROGRESS, DONE, CANCELLED" }
+        - { name: priority, in: query, schema: { type: string }, description: "Filter by priority: LOW, MEDIUM, HIGH, CRITICAL" }
+        - { name: assignee, in: query, schema: { type: string }, description: "Filter by assignee ID" }
       responses:
         '200':
           description: Paginated tasks
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Task' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Tasks]
-      summary: Create task
+      summary: Create a new task
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
       responses:
         '201':
           description: Task created
@@ -962,9 +2071,20 @@ paths:
       responses:
         '200':
           description: Task details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Task' }
     put:
       tags: [Tasks]
       summary: Update task
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
       responses:
         '200':
           description: Task updated
@@ -978,17 +2098,34 @@ paths:
   '/api/tasks/{id}/assign':
     post:
       tags: [Tasks]
-      summary: Assign task to user
+      summary: Assign task to a user
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [assignee]
+              properties:
+                assignee: { type: string, example: "550e8400-e29b-41d4-a716-446655440001" }
       responses:
         '200':
           description: Task assigned
 
+  '/api/tasks/{id}/reassign':
+    post:
+      tags: [Tasks]
+      summary: Reassign task (alias for assign)
+      responses:
+        '200':
+          description: Task reassigned
+
   '/api/tasks/{id}/close':
     post:
       tags: [Tasks]
-      summary: Close task
+      summary: Close a task (set status to DONE)
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
@@ -998,29 +2135,48 @@ paths:
   '/api/tasks/{id}/comments':
     get:
       tags: [Tasks]
-      summary: Get task comments
+      summary: Get comments for a task
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Task comments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Comment' } }
 
+  # ─── SUPPORT TICKETS ───────────────────────────────────────────────────────
   '/api/tickets':
     get:
       tags: [Support Tickets]
-      summary: List support tickets
+      summary: List support tickets with filtering
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: status, in: query, schema: { type: string } }
-        - { name: priority, in: query, schema: { type: string } }
-        - { name: category, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: OPEN, IN_PROGRESS, WAITING_ON_CUSTOMER, RESOLVED, CLOSED, ESCALATED" }
+        - { name: priority, in: query, schema: { type: string }, description: "Filter by priority: LOW, MEDIUM, HIGH, CRITICAL" }
+        - { name: category, in: query, schema: { type: string }, description: "Filter by category" }
       responses:
         '200':
           description: Paginated tickets
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Ticket' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Support Tickets]
-      summary: Create ticket
+      summary: Create a new ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ticket'
       responses:
         '201':
           description: Ticket created
@@ -1034,9 +2190,20 @@ paths:
       responses:
         '200':
           description: Ticket details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Ticket' }
     put:
       tags: [Support Tickets]
       summary: Update ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ticket'
       responses:
         '200':
           description: Ticket updated
@@ -1050,7 +2217,7 @@ paths:
   '/api/tickets/{id}/escalate':
     post:
       tags: [Support Tickets]
-      summary: Escalate ticket
+      summary: Escalate ticket priority
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
@@ -1060,33 +2227,55 @@ paths:
   '/api/tickets/{id}/comments':
     get:
       tags: [Support Tickets]
-      summary: Get ticket comments
+      summary: Get comments for a ticket
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Ticket comments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Comment' } }
 
   '/api/tickets/{id}/timeline':
     get:
       tags: [Support Tickets]
-      summary: Get ticket timeline
+      summary: Get ticket timeline with comments and audit logs
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Ticket timeline
 
+  # ─── ACTIVITIES ────────────────────────────────────────────────────────────
   '/api/activities':
     get:
       tags: [Activities]
       summary: List activities
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated activities
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Activity' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Activities]
-      summary: Create activity
+      summary: Create a new activity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
       responses:
         '201':
           description: Activity created
@@ -1100,9 +2289,20 @@ paths:
       responses:
         '200':
           description: Activity details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Activity' }
     put:
       tags: [Activities]
       summary: Update activity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
       responses:
         '200':
           description: Activity updated
@@ -1113,16 +2313,32 @@ paths:
         '200':
           description: Activity deleted
 
+  # ─── NOTES ─────────────────────────────────────────────────────────────────
   '/api/notes':
     get:
       tags: [Notes]
       summary: List notes
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated notes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Note' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Notes]
-      summary: Create note
+      summary: Create a new note
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
       responses:
         '201':
           description: Note created
@@ -1136,9 +2352,20 @@ paths:
       responses:
         '200':
           description: Note details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Note' }
     put:
       tags: [Notes]
       summary: Update note
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
       responses:
         '200':
           description: Note updated
@@ -1149,16 +2376,32 @@ paths:
         '200':
           description: Note deleted
 
+  # ─── CAMPAIGNS ─────────────────────────────────────────────────────────────
   '/api/campaigns':
     get:
       tags: [Campaigns]
       summary: List campaigns
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated campaigns
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Campaign' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Campaigns]
-      summary: Create campaign
+      summary: Create a new campaign
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
       responses:
         '201':
           description: Campaign created
@@ -1172,9 +2415,20 @@ paths:
       responses:
         '200':
           description: Campaign details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Campaign' }
     put:
       tags: [Campaigns]
       summary: Update campaign
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Campaign'
       responses:
         '200':
           description: Campaign updated
@@ -1185,16 +2439,32 @@ paths:
         '200':
           description: Campaign deleted
 
+  # ─── EMAIL TEMPLATES ───────────────────────────────────────────────────────
   '/api/emailTemplates':
     get:
       tags: [Email Templates]
       summary: List email templates
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated templates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/EmailTemplate' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Email Templates]
       summary: Create email template
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailTemplate'
       responses:
         '201':
           description: Template created
@@ -1208,9 +2478,20 @@ paths:
       responses:
         '200':
           description: Template details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/EmailTemplate' }
     put:
       tags: [Email Templates]
       summary: Update template
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailTemplate'
       responses:
         '200':
           description: Template updated
@@ -1221,20 +2502,33 @@ paths:
         '200':
           description: Template deleted
 
+  # ─── NOTIFICATIONS ─────────────────────────────────────────────────────────
   '/api/notifications':
     get:
       tags: [Notifications]
       summary: List notifications
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: read, in: query, schema: { type: boolean } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: read, in: query, schema: { type: boolean }, description: "Filter by read status" }
       responses:
         '200':
           description: Paginated notifications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Notification' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Notifications]
-      summary: Create notification
+      summary: Create a new notification
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
       responses:
         '201':
           description: Notification created
@@ -1248,9 +2542,20 @@ paths:
       responses:
         '200':
           description: Notification details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Notification' }
     put:
       tags: [Notifications]
       summary: Update notification
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
       responses:
         '200':
           description: Notification updated
@@ -1261,16 +2566,32 @@ paths:
         '200':
           description: Notification deleted
 
+  # ─── MEETINGS ──────────────────────────────────────────────────────────────
   '/api/meetings':
     get:
       tags: [Meetings]
       summary: List meetings
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated meetings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Meeting' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Meetings]
-      summary: Schedule meeting
+      summary: Schedule a meeting
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Meeting'
       responses:
         '201':
           description: Meeting scheduled
@@ -1284,9 +2605,20 @@ paths:
       responses:
         '200':
           description: Meeting details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Meeting' }
     put:
       tags: [Meetings]
       summary: Update meeting
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Meeting'
       responses:
         '200':
           description: Meeting updated
@@ -1297,16 +2629,32 @@ paths:
         '200':
           description: Meeting cancelled
 
+  # ─── CALENDAR ──────────────────────────────────────────────────────────────
   '/api/calendarEvents':
     get:
       tags: [Calendar]
       summary: List calendar events
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/CalendarEvent' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Calendar]
-      summary: Create event
+      summary: Create calendar event
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarEvent'
       responses:
         '201':
           description: Event created
@@ -1320,9 +2668,20 @@ paths:
       responses:
         '200':
           description: Event details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/CalendarEvent' }
     put:
       tags: [Calendar]
       summary: Update event
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalendarEvent'
       responses:
         '200':
           description: Event updated
@@ -1333,16 +2692,32 @@ paths:
         '200':
           description: Event deleted
 
+  # ─── COMMENTS ──────────────────────────────────────────────────────────────
   '/api/comments':
     get:
       tags: [Comments]
       summary: List comments
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated comments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Comments]
-      summary: Create comment
+      summary: Create a new comment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Comment'
       responses:
         '201':
           description: Comment created
@@ -1356,9 +2731,20 @@ paths:
       responses:
         '200':
           description: Comment details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Comment' }
     put:
       tags: [Comments]
       summary: Update comment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Comment'
       responses:
         '200':
           description: Comment updated
@@ -1369,11 +2755,13 @@ paths:
         '200':
           description: Comment deleted
 
+  # ─── ATTACHMENTS ───────────────────────────────────────────────────────────
   '/api/attachments/upload':
     post:
       tags: [Attachments]
-      summary: Upload file attachment
+      summary: Upload single file (max 10MB)
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
@@ -1382,15 +2770,23 @@ paths:
                 file:
                   type: string
                   format: binary
+                  description: File to upload (max 10MB)
       responses:
         '201':
           description: File uploaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Attachment' }
 
   '/api/attachments/upload-multiple':
     post:
       tags: [Attachments]
-      summary: Upload multiple files
+      summary: Upload multiple files (max 10 files)
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
@@ -1401,6 +2797,7 @@ paths:
                   items:
                     type: string
                     format: binary
+                  description: Files to upload (max 10)
       responses:
         '201':
           description: Files uploaded
@@ -1408,7 +2805,7 @@ paths:
   '/api/attachments/{id}/download':
     get:
       tags: [Attachments]
-      summary: Download attachment
+      summary: Download an attachment
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
@@ -1418,23 +2815,39 @@ paths:
   '/api/attachments/{id}':
     delete:
       tags: [Attachments]
-      summary: Delete attachment
+      summary: Delete an attachment
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '200':
           description: Attachment deleted
 
+  # ─── ROLES ─────────────────────────────────────────────────────────────────
   '/api/roles':
     get:
       tags: [Roles]
       summary: List roles
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated roles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Role' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Roles]
       summary: Create role
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
       responses:
         '201':
           description: Role created
@@ -1448,9 +2861,20 @@ paths:
       responses:
         '200':
           description: Role details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Role' }
     put:
       tags: [Roles]
       summary: Update role
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
       responses:
         '200':
           description: Role updated
@@ -1461,16 +2885,32 @@ paths:
         '200':
           description: Role deleted
 
+  # ─── PERMISSIONS ───────────────────────────────────────────────────────────
   '/api/permissions':
     get:
       tags: [Permissions]
       summary: List permissions
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated permissions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Permission' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Permissions]
       summary: Create permission
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Permission'
       responses:
         '201':
           description: Permission created
@@ -1484,9 +2924,20 @@ paths:
       responses:
         '200':
           description: Permission details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Permission' }
     put:
       tags: [Permissions]
       summary: Update permission
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Permission'
       responses:
         '200':
           description: Permission updated
@@ -1497,16 +2948,32 @@ paths:
         '200':
           description: Permission deleted
 
+  # ─── DEPARTMENTS ───────────────────────────────────────────────────────────
   '/api/departments':
     get:
       tags: [Departments]
       summary: List departments
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated departments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Department' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Departments]
       summary: Create department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
       responses:
         '201':
           description: Department created
@@ -1520,9 +2987,20 @@ paths:
       responses:
         '200':
           description: Department details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Department' }
     put:
       tags: [Departments]
       summary: Update department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
       responses:
         '200':
           description: Department updated
@@ -1533,16 +3011,32 @@ paths:
         '200':
           description: Department deleted
 
+  # ─── TEAMS ─────────────────────────────────────────────────────────────────
   '/api/teams':
     get:
       tags: [Teams]
       summary: List teams
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
       responses:
         '200':
           description: Paginated teams
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Team' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
     post:
       tags: [Teams]
       summary: Create team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
       responses:
         '201':
           description: Team created
@@ -1556,9 +3050,20 @@ paths:
       responses:
         '200':
           description: Team details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Team' }
     put:
       tags: [Teams]
       summary: Update team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
       responses:
         '200':
           description: Team updated
@@ -1569,50 +3074,70 @@ paths:
         '200':
           description: Team deleted
 
+  # ─── AUDIT LOGS ────────────────────────────────────────────────────────────
   '/api/audit-logs':
     get:
       tags: [Audit Logs]
-      summary: List audit logs
+      summary: List audit logs with filtering
+      description: Retrieve paginated audit logs filterable by action, resource type, performer, and date range
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: action, in: query, schema: { type: string } }
-        - { name: resourceType, in: query, schema: { type: string } }
-        - { name: performedBy, in: query, schema: { type: string } }
-        - { name: startDate, in: query, schema: { type: string, format: date } }
-        - { name: endDate, in: query, schema: { type: string, format: date } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: action, in: query, schema: { type: string }, description: "Filter by action: CREATE, UPDATE, DELETE, LOGIN, LOGOUT" }
+        - { name: resourceType, in: query, schema: { type: string }, description: "Filter by resource type (e.g. Customer, Lead, Order)" }
+        - { name: performedBy, in: query, schema: { type: string }, description: "Filter by user ID who performed the action" }
+        - { name: startDate, in: query, schema: { type: string, format: date }, description: "Start date filter" }
+        - { name: endDate, in: query, schema: { type: string, format: date }, description: "End date filter" }
       responses:
         '200':
           description: Paginated audit logs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/AuditLog' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
 
+  # ─── LOGIN HISTORY ─────────────────────────────────────────────────────────
   '/api/login-history':
     get:
       tags: [Login History]
       summary: List login history
       parameters:
-        - { name: page, in: query, schema: { type: integer } }
-        - { name: size, in: query, schema: { type: integer } }
-        - { name: userId, in: query, schema: { type: string } }
-        - { name: status, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: userId, in: query, schema: { type: string }, description: "Filter by user ID" }
+        - { name: status, in: query, schema: { type: string }, description: "Filter by status: SUCCESS, FAILED" }
       responses:
         '200':
           description: Paginated login history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/LoginHistoryEntry' } }
+                  pagination: { $ref: '#/components/schemas/Pagination' }
 
+  # ─── BULK OPERATIONS ───────────────────────────────────────────────────────
   '/api/bulk/{resource}':
     post:
       tags: [Bulk Operations]
-      summary: Bulk operation on resources
+      summary: Perform bulk delete or update on resources
+      description: Delete or update multiple resources by their IDs
       parameters:
-        - { name: resource, in: path, required: true, schema: { type: string } }
+        - { name: resource, in: path, required: true, schema: { type: string }, description: "Resource name (e.g. customers, leads, tasks)" }
       requestBody:
+        required: true
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                ids: { type: array, items: { type: string } }
-                action: { type: string, enum: [delete, update] }
-                data: { type: object }
+              $ref: '#/components/schemas/BulkOperationRequest'
       responses:
         '200':
           description: Bulk operation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkOperationResponse'
